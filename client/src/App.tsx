@@ -28,7 +28,6 @@ import Coupons from './screens/customer/Coupons';
 import ItemDetails from './screens/customer/ItemDetails';
 import CustomerCrud from './screens/admin/CustomerCrud';
 import Dashboard from './screens/admin/Dashboard';
-import { SalesAnalytics } from './screens/admin/SalesAnalytics';
 import Chatbot from './components/Chatbot';
 import { apiGetCustomers } from './services/customerApi';
 import { apiGetOrders, apiGetCoupons, apiCreateOrder, apiUpdateOrderStatus } from './services/orderApi';
@@ -42,6 +41,7 @@ function AppContent() {
   const [customers, setCustomers] = useState<Customer[] | null>();
   const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
+  const [selectedCustomerId, setSelectedCustomerId] = useState<string>('c1');
   
   useEffect(() => {
     apiGetCustomers()
@@ -71,7 +71,7 @@ function AppContent() {
   
   const [cart, setCart] = useState<{ vinyl: Vinyl; quantity: number }[]>([]);
 
-  const diogoUser = customers?.[0] || INITIAL_CUSTOMERS[0]; 
+  const diogoUser = customers?.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS[0]; 
 
   const handleAddToCart = (product: Vinyl, qtyToAdd = 1) => {
     if (product.stock <= 0) {
@@ -242,10 +242,10 @@ function AppContent() {
           
           {/* Logo & title */}
           <Link to="/" className="flex items-center gap-3 select-none hover:opacity-90 transition">
-            <img 
-              src="/logo.png" 
-              alt="Liverpool Discos Logo" 
-              className="w-12 h-12 object-contain" 
+            <img
+              src="/logo.png"
+              alt="Liverpool Discos Logo"
+              className="w-12 h-12 object-contain"
             />
             <div className="text-left">
               <h1 className="font-serif font-bold text-2xl tracking-tight text-paper-white">
@@ -256,6 +256,26 @@ function AppContent() {
               </span>
             </div>
           </Link>
+
+          {/* Customer Selector */}
+          {!isAdmin && (
+            <select
+              value={selectedCustomerId}
+              onChange={(e) => setSelectedCustomerId(e.target.value)}
+              className="px-3 py-2 rounded-lg bg-white/10 border border-warm-amber/40 text-paper-white text-sm font-bold focus:outline-none focus:border-warm-amber transition"
+            >
+              {INITIAL_CUSTOMERS.map(cust => (
+                <option key={cust.id} value={cust.id} className="bg-vinyl-black">
+                  {cust.name}
+                </option>
+              ))}
+              {customers && customers.map(cust => (
+                <option key={cust.id} value={cust.id} className="bg-vinyl-black">
+                  {cust.name}
+                </option>
+              ))}
+            </select>
+          )}
 
           {/* Navigation Links based on role */}
           <nav className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider">
@@ -310,19 +330,11 @@ function AppContent() {
                 <NavLink
                   to="/admin"
                   end
-                  className={({ isActive }) => 
-                    `px-3 py-2 transition rounded-xl ${isActive ? 'text-warm-amber bg-white/5' : 'text-faded-olive hover:text-paper-white'}`
-                  }
-                >
-                  Painel Geral
-                </NavLink>
-                <NavLink
-                  to="/admin/sales-analytics"
                   className={({ isActive }) =>
                     `px-3 py-2 transition rounded-xl ${isActive ? 'text-warm-amber bg-white/5' : 'text-faded-olive hover:text-paper-white'}`
                   }
                 >
-                  Análise de Vendas
+                  Painel Geral
                 </NavLink>
                 <NavLink
                   to="/admin/customers"
@@ -387,12 +399,11 @@ function AppContent() {
               />
             }
           />
-          <Route path="/admin/sales-analytics" element={<SalesAnalytics />} />
         </Routes>
       </main>
 
       {/* Floating Chatbot widget (only on customer routes) */}
-      {!isAdmin && <Chatbot vinyls={vinyls} onAddProductToCart={handleAddToCart} />}
+      {!isAdmin && <Chatbot customerId={selectedCustomerId} onAddProductToCart={handleAddToCart} />}
 
       {/* FOOTER */}
       <footer className="border-t border-faded-olive/15 bg-white/40 py-8 text-center text-xs text-faded-olive">

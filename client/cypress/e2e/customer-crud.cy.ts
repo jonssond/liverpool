@@ -19,7 +19,7 @@ const testCustomerCpf = generateValidCPF();
 
 let createdCustomers: any[] = [];
 
-describe('Customer CRUD - Painel de Clientes', () => {
+describe('Gerenciamento de Clientes - CRUD', () => {
   beforeEach(() => {
     cy.intercept('GET', '/api/customers', (req) => {
       req.reply((res) => {
@@ -92,8 +92,8 @@ describe('Customer CRUD - Painel de Clientes', () => {
     cy.visit('/admin/customers');
   });
 
-  describe('Table Display', () => {
-    it('should display correct table headers and structure', () => {
+  describe('Exibição da Tabela', () => {
+    it('deve exibir cabeçalhos e estrutura corretos', () => {
       cy.get('[data-cy="page-title"]').should('contain.text', 'Painel de Clientes');
       cy.get('[data-cy="customers-table"]').should('be.visible');
 
@@ -107,8 +107,8 @@ describe('Customer CRUD - Painel de Clientes', () => {
     });
   });
 
-  describe('Input Masking', () => {
-    it('should apply masks to CPF, phone, CEP, and card number in real-time', () => {
+  describe('Máscaras de Entrada', () => {
+    it('deve aplicar máscaras em tempo real (CPF, telefone, CEP, cartão)', () => {
       cy.get('[data-cy="btn-new-customer"]').click();
       cy.get('[data-cy="input-cpf"]').should('be.visible');
 
@@ -128,8 +128,8 @@ describe('Customer CRUD - Painel de Clientes', () => {
     });
   });
 
-  describe('Input Validation', () => {
-    it('should validate CPF, phone, and card number formats', () => {
+  describe('Validação de Entrada', () => {
+    it('deve validar formatos de CPF, telefone e cartão', () => {
       cy.get('[data-cy="btn-new-customer"]').click();
       cy.get('[data-cy="input-cpf"]').should('be.visible');
 
@@ -151,8 +151,8 @@ describe('Customer CRUD - Painel de Clientes', () => {
     });
   });
 
-  describe('Customer Creation', () => {
-    it('should create new customer and show success modal', () => {
+  describe('Criação de Cliente', () => {
+    it('deve criar novo cliente e exibir modal de sucesso', () => {
       const alertSpy = cy.spy();
       cy.on('window:alert', alertSpy);
 
@@ -198,8 +198,8 @@ describe('Customer CRUD - Painel de Clientes', () => {
     });
   });
 
-  describe('Customer Update', () => {
-    it('should update customer data and show success modal', () => {
+  describe('Atualização de Cliente', () => {
+    it('deve atualizar dados do cliente e exibir modal de sucesso', () => {
       cy.get('[data-cy="customers-tbody"]').contains(testCustomerName).parents('tr').within(() => {
         cy.contains('Alterar').click();
       });
@@ -221,8 +221,8 @@ describe('Customer CRUD - Painel de Clientes', () => {
     });
   });
 
-  describe('Customer Deactivation', () => {
-    it('should deactivate customer with required justification', () => {
+  describe('Desativação de Cliente', () => {
+    it('deve desativar cliente com justificativa obrigatória', () => {
       cy.get('[data-cy="customers-tbody"]').contains(`${testCustomerName} Atualizado`).parents('tr').within(() => {
         cy.contains('Inativar').click();
       });
@@ -247,8 +247,8 @@ describe('Customer CRUD - Painel de Clientes', () => {
     });
   });
 
-  describe('Customer Reactivation', () => {
-    it('should reactivate inactive customer and show success modal', () => {
+  describe('Reativação de Cliente', () => {
+    it('deve reativar cliente inativo e exibir modal de sucesso', () => {
       cy.get('[data-cy="customers-tbody"]').contains(`${testCustomerName} Atualizado`).parents('tr').within(() => {
         cy.contains('Reativar').click();
       });

@@ -6,7 +6,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "concurrently -n \"SERVER,CLIENT\" -c \"blue,green\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:health": "node -e \"const pg = require('pg'); const client = new pg.Client({host:'localhost',port:5432,user:'postgres',password:'postgres',database:'liverpool'}); client.connect().then(() => { console.log('✅ Banco pronto'); process.exit(0); }).catch(e => { console.error('❌ Banco offline'); process.exit(1); });\"",
+    "db:reset": "npm run db:reset --prefix server",
+    "db:drop": "npm run db:drop --prefix server",
+    "demo:check": "node -e \"console.log('✅ Setup pronto. Rode: npm run dev')\""
   },
   "keywords": [],
   "author": "",

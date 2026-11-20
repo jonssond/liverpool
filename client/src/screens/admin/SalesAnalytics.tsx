@@ -15,14 +15,14 @@ import Button from "../../components/Button";
 import { Input } from "../../components/Input";
 
 const COLORS = [
-  "#8884d8",
-  "#82ca9d",
-  "#ffc658",
-  "#ff7c7c",
-  "#8dd1e1",
-  "#d084d0",
-  "#a4de6c",
-  "#ffa07a",
+  "#B85D43",
+  "#D97724",
+  "#F97316",
+  "#7C3AED",
+  "#06B6D4",
+  "#10B981",
+  "#EC4899",
+  "#F59E0B",
 ];
 
 export function SalesAnalytics() {
@@ -132,156 +132,160 @@ export function SalesAnalytics() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <div className="mx-auto max-w-7xl">
-        <h1 className="mb-8 text-3xl font-bold text-gray-900">
-          Análise de Vendas
-        </h1>
-
-        {/* Filters Section */}
-        <div className="mb-8 rounded-lg bg-white p-6 shadow-md">
-          <h2 className="mb-4 text-xl font-semibold text-gray-800">Filtros</h2>
-
-          <div className="mb-6 grid gap-4 md:grid-cols-2">
-            <Input
-              label="Data Inicial"
-              type="date"
-              value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
-            />
-            <Input
-              label="Data Final"
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-            />
+    <div>
+      <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-sm mb-8">
+        <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6">
+          <div>
+            <h3 className="font-serif font-bold text-2xl text-vinyl-black">Análise de Vendas</h3>
+            <p className="text-xs text-faded-olive mt-1">Faturamento por categorias (Gêneros de Vinil)</p>
           </div>
-
-          {/* Categories Selection */}
-          <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700">
-              Categorias
-            </label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {availableCategories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => toggleCategory(category)}
-                  className={`rounded-full px-4 py-2 font-medium transition-colors ${
-                    selectedCategories.includes(category)
-                      ? "bg-blue-600 text-white"
-                      : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <Button
-            onClick={handleAnalyze}
-            disabled={loading}
-            className="w-full bg-blue-600 py-3 font-bold text-white hover:bg-blue-700 disabled:bg-gray-400"
-          >
-            {loading ? "Analisando..." : "Analisar Vendas"}
-          </Button>
         </div>
 
-        {/* Error Message */}
-        {error && (
-          <div className="mb-6 rounded-lg bg-red-50 p-4 text-red-700 border border-red-200">
-            {error}
+        <div className="mb-6 grid gap-4 md:grid-cols-2">
+          <Input
+            label="Data Inicial"
+            type="date"
+            value={startDate}
+            onChange={(e) => setStartDate(e.target.value)}
+          />
+          <Input
+            label="Data Final"
+            type="date"
+            value={endDate}
+            onChange={(e) => setEndDate(e.target.value)}
+          />
+        </div>
+
+        <div className="mb-6">
+          <label className="block text-sm font-bold text-faded-olive mb-3">
+            Categorias
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {availableCategories.map((category) => (
+              <button
+                key={category}
+                onClick={() => toggleCategory(category)}
+                className={`rounded-full px-4 py-2 font-medium transition-all transform ${
+                  selectedCategories.includes(category)
+                    ? "bg-warm-amber text-white shadow-md scale-105"
+                    : "bg-gray-200 text-vinyl-black hover:bg-gray-300"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
           </div>
-        )}
+        </div>
 
-        {/* Response Time */}
-        {responseTime > 0 && (
-          <div className="mb-6 rounded-lg bg-green-50 p-4 text-green-700 border border-green-200">
-            Tempo de resposta: {responseTime}ms
-          </div>
-        )}
+        <Button
+          onClick={handleAnalyze}
+          disabled={loading}
+          className="w-full bg-warm-amber hover:bg-soft-terracotta py-3 font-bold text-white disabled:bg-gray-400 transition-all"
+        >
+          {loading ? "Analisando..." : "Analisar Vendas"}
+        </Button>
+      </div>
 
-        {/* Chart Section */}
-        {data.length > 0 && (
-          <div className="rounded-lg bg-white p-6 shadow-md">
-            <h2 className="mb-4 text-xl font-semibold text-gray-800">
-              Histórico de Vendas por Categoria
-            </h2>
+      {error && (
+        <div className="mb-6 rounded-lg bg-red-50 p-4 text-red-700 border border-red-200">
+          {error}
+        </div>
+      )}
 
-            <ResponsiveContainer width="100%" height={400}>
+      {responseTime > 0 && (
+        <div className="mb-6 rounded-lg bg-green-50 p-4 text-green-700 border border-green-200">
+          Tempo de resposta: {responseTime}ms
+        </div>
+      )}
+
+      {data.length > 0 && (
+        <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-sm">
+          <h3 className="font-serif font-bold text-2xl text-vinyl-black mb-6">
+            Histórico de Vendas
+          </h3>
+
+          <div className="relative border border-faded-olive/15 rounded-2xl bg-paper-white p-4 overflow-x-auto">
+            <ResponsiveContainer width="100%" height={380}>
               <LineChart
                 data={data}
-                margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
+                margin={{ top: 10, right: 30, left: 0, bottom: 50 }}
               >
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#4A5844" strokeOpacity="0.1" />
                 <XAxis
                   dataKey="month"
-                  label={{ value: "Mês/Ano", position: "insideBottomRight", offset: -5 }}
+                  label={{ value: "Mês/Ano", position: "insideBottomRight", offset: -10 }}
+                  stroke="#4A5844"
                 />
                 <YAxis
                   label={{ value: "Vendas (R$)", angle: -90, position: "insideLeft" }}
+                  stroke="#4A5844"
                 />
                 <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#121212",
+                    border: "none",
+                    borderRadius: "8px",
+                    boxShadow: "0 4px 6px rgba(0,0,0,0.3)",
+                  }}
+                  labelStyle={{ color: "#F4EFE6" }}
                   formatter={(value) => {
                     if (typeof value === "number") {
-                      return `R$ ${value.toFixed(2)}`;
+                      return `R$ ${value.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
                     }
                     return value;
                   }}
                 />
-                <Legend />
+                <Legend wrapperStyle={{ paddingTop: "20px" }} />
                 {selectedCategories.map((category, index) => (
                   <Line
                     key={category}
                     type="monotone"
                     dataKey={category}
                     stroke={COLORS[index % COLORS.length]}
+                    strokeWidth={3}
+                    dot={{ fill: COLORS[index % COLORS.length], r: 5 }}
+                    activeDot={{ r: 7 }}
                     connectNulls
                   />
                 ))}
               </LineChart>
             </ResponsiveContainer>
+          </div>
 
-            {/* Data Summary Table */}
-            <div className="mt-8 overflow-x-auto">
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr className="border-b bg-gray-100">
-                    <th className="px-4 py-3 text-left font-semibold">Mês</th>
+          <div className="mt-8 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-faded-olive/20 text-faded-olive font-bold text-xs uppercase tracking-wider">
+                  <th className="pb-3 text-left">Mês</th>
+                  {selectedCategories.map((category) => (
+                    <th key={category} className="pb-3 text-right">
+                      {category}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-faded-olive/10">
+                {data.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-faded-olive/5 transition">
+                    <td className="py-4 font-bold text-vinyl-black">{row.month}</td>
                     {selectedCategories.map((category) => (
-                      <th
-                        key={category}
-                        className="px-4 py-3 text-right font-semibold"
+                      <td
+                        key={`${idx}-${category}`}
+                        className="py-4 text-right text-warm-amber font-semibold"
                       >
-                        {category}
-                      </th>
+                        R${" "}
+                        {typeof row[category] === "number"
+                          ? row[category].toLocaleString("pt-BR", { minimumFractionDigits: 2 })
+                          : "0,00"}
+                      </td>
                     ))}
                   </tr>
-                </thead>
-                <tbody>
-                  {data.map((row, idx) => (
-                    <tr key={idx} className="border-b hover:bg-gray-50">
-                      <td className="px-4 py-3">{row.month}</td>
-                      {selectedCategories.map((category) => (
-                        <td
-                          key={`${idx}-${category}`}
-                          className="px-4 py-3 text-right"
-                        >
-                          R${" "}
-                          {typeof row[category] === "number"
-                            ? row[category].toFixed(2)
-                            : "0.00"}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

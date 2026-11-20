@@ -1,18 +1,29 @@
 import { useState, useRef, useEffect } from 'react';
-import type { Vinyl } from '../mockData';
+import { sendChatMessage, rateChatMessage, ChatResponse } from '../services/chatApi';
+
+interface Vinyl {
+  id: string;
+  title: string;
+  artist: string;
+  genre: string;
+  price: number;
+  coverUrl: string;
+}
 
 interface ChatbotProps {
-  vinyls: Vinyl[];
+  customerId: string;
   onAddProductToCart: (product: Vinyl) => void;
 }
 
 interface Message {
+  id?: string;
   sender: 'user' | 'bot';
   text: string;
   suggestedVinyls?: Vinyl[];
+  rating?: 'helpful' | 'not_helpful' | null;
 }
 
-export default function Chatbot({ vinyls, onAddProductToCart }: ChatbotProps) {
+export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
@@ -21,6 +32,7 @@ export default function Chatbot({ vinyls, onAddProductToCart }: ChatbotProps) {
       text: 'Olá! Sou o assistente virtual da Liverpool Discos. 🎧 Que tipo de som você gostaria de ouvir hoje? Posso sugerir alguns discos incríveis do nosso catálogo!'
     }
   ]);
+  const [loading, setLoading] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -32,45 +44,55 @@ export default function Chatbot({ vinyls, onAddProductToCart }: ChatbotProps) {
     scrollToBottom();
   }, [messages, isOpen]);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
+  const handleSend = async () => {
+    if (!input.trim() || loading) return;
 
     const userText = input.trim();
     setInput('');
 
-    // Add user message
-    const updatedMessages = [...messages, { sender: 'user' as const, text: userText }];
-    setMessages(updatedMessages);
+    setMessages(prev => [...prev, { sender: 'user', text: userText }]);
+    setLoading(true);
 
-    // Simulate AI thinking and reply
-    setTimeout(() => {
-      let replyText = 'Não entendi muito bem. Você prefere algo voltado para Jazz, Rock clássico ou Pop eletrônico?';
-      let suggestions: Vinyl[] = [];
-
-      const query = userText.toLowerCase();
-      if (query.includes('jazz') || query.includes('miles') || query.includes('instrumental') || query.includes('blues')) {
-        replyText = 'Para curtir um Jazz clássico e refinado, o incomparável "Kind of Blue" de Miles Davis é a escolha perfeita. Ele combina com uma noite calma e intimista.';
-        suggestions = vinyls.filter(v => v.genre === 'Jazz');
-      } else if (query.includes('rock') || query.includes('pink floyd') || query.includes('beatles') || query.includes('progressivo')) {
-        replyText = 'Se você curte rock, temos verdadeiras obras-primas como "The Dark Side of the Moon" do Pink Floyd e "Abbey Road" dos Beatles. Qual deles você gostaria de rodar no prato hoje?';
-        suggestions = vinyls.filter(v => v.genre.includes('Rock') || v.genre === 'Classic Rock' || v.genre === 'Progressive Rock');
-      } else if (query.includes('pop') || query.includes('michael') || query.includes('eletronico') || query.includes('daft') || query.includes('dançar')) {
-        replyText = 'Para agitar o ambiente e colocar um som moderno, recomendo o eletrônico melódico "Random Access Memories" do Daft Punk, ou o maior clássico pop de todos os tempos, "Thriller" de Michael Jackson!';
-        suggestions = vinyls.filter(v => v.genre === 'Electronic' || v.genre === 'Pop');
-      } else if (query.includes('recomenda') || query.includes('sugere') || query.includes('dica') || query.includes('ajuda')) {
-        replyText = 'Com certeza! Aqui estão algumas das joias em vinil mais vendidas em nossa loja neste momento. Escolha o seu favorito para ver os detalhes:';
-        suggestions = vinyls.slice(0, 3);
-      } else {
-        replyText = 'Que excelente bom gosto! O vinil traz aquela fidelidade analógica única. Experimente me perguntar sobre "Rock", "Jazz" ou "Eletrônico" para ver indicações especiais!';
-        suggestions = [vinyls[0] as Vinyl];
-      }
-
+    try {
+      const response: ChatResponse = await sendChatMessage(customerId, userText);
       setMessages(prev => [...prev, {
         sender: 'bot',
-        text: replyText,
-        suggestedVinyls: suggestions.length > 0 ? suggestions : undefined
+        text: response.message,
+        suggestedVinyls: response.suggestedVinyls.map(v => ({
+          id: v.id,
+          title: v.title,
+          artist: v.artist,
+          genre: v.genre,
+          price: v.price,
+          coverUrl: v.coverUrl
+        })),
+        rating: null
       }]);
-    }, 1000);
+    } catch (error) {
+      setMessages(prev => [...prev, {
+        sender: 'bot',
+        text: 'Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente mais tarde.'
+      }]);
+      console.error('Chat error:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRate = async (messageIndex: number, rating: 'helpful' | 'not_helpful') => {
+    const message = messages[messageIndex];
+    if (!message.id) return;
+
+    try {
+      await rateChatMessage(customerId, message.id, rating);
+      setMessages(prev => {
+        const updated = [...prev];
+        updated[messageIndex].rating = rating;
+        return updated;
+      });
+    } catch (error) {
+      console.error('Rating error:', error);
+    }
   };
 
   return (
@@ -89,8 +111,8 @@ export default function Chatbot({ vinyls, onAddProductToCart }: ChatbotProps) {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-[360px] md:w-[400px] h-[500px] rounded-3xl bg-[#121212] border border-[#4A5844]/40 flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
-          
+        <div className="w-[360px] md:w-[400px] h-[600px] rounded-3xl bg-[#121212] border border-[#4A5844]/40 flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
+
           {/* Header */}
           <div className="bg-[#4A5844] px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -119,29 +141,51 @@ export default function Chatbot({ vinyls, onAddProductToCart }: ChatbotProps) {
             {messages.map((msg, i) => (
               <div key={i} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
                 <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                  msg.sender === 'user' 
-                    ? 'bg-[#D97724] text-[#F4EFE6] rounded-tr-none' 
+                  msg.sender === 'user'
+                    ? 'bg-[#D97724] text-[#F4EFE6] rounded-tr-none'
                     : 'bg-[#4A5844]/20 border border-[#4A5844]/30 text-[#F4EFE6] rounded-tl-none'
                 }`}>
                   <p>{msg.text}</p>
                 </div>
-                
-                {/* Suggestions display inside chat */}
-                {msg.suggestedVinyls && (
+
+                {msg.sender === 'bot' && msg.rating === null && (
+                  <div className="flex gap-2 mt-2">
+                    <button
+                      onClick={() => handleRate(i, 'helpful')}
+                      className="text-xs px-2 py-1 rounded-lg bg-[#4A5844]/20 hover:bg-[#4A5844]/40 text-[#F4EFE6] transition"
+                    >
+                      👍 Útil
+                    </button>
+                    <button
+                      onClick={() => handleRate(i, 'not_helpful')}
+                      className="text-xs px-2 py-1 rounded-lg bg-[#4A5844]/20 hover:bg-[#4A5844]/40 text-[#F4EFE6] transition"
+                    >
+                      👎 Não útil
+                    </button>
+                  </div>
+                )}
+
+                {msg.sender === 'bot' && msg.rating && (
+                  <div className="mt-2 text-xs text-[#F4EFE6]/50">
+                    {msg.rating === 'helpful' ? '👍 Obrigado!' : '👎 Anotado'}
+                  </div>
+                )}
+
+                {msg.suggestedVinyls && msg.suggestedVinyls.length > 0 && (
                   <div className="w-full mt-3 grid grid-cols-1 gap-2">
                     {msg.suggestedVinyls.map(vinyl => (
-                      <div 
-                        key={vinyl.id} 
+                      <div
+                        key={vinyl.id}
                         className="bg-[#121212] border border-[#4A5844]/30 rounded-xl p-3 flex gap-3 items-center hover:border-[#D97724]/40 transition group"
                       >
-                        <img 
-                          src={vinyl.coverUrl} 
-                          alt={vinyl.title} 
-                          className="w-12 h-12 rounded-lg object-cover bg-black" 
+                        <img
+                          src={vinyl.coverUrl}
+                          alt={vinyl.title}
+                          className="w-12 h-12 rounded-lg object-cover bg-black"
                         />
                         <div className="flex-1 min-w-0">
                           <h5 className="font-serif font-bold text-xs text-[#F4EFE6] truncate leading-tight">{vinyl.title}</h5>
-                          <p className="text-[10px] text-[#F4EFE6]/60 truncate mt-0.5">{vinyl.artist} &bull; {vinyl.genre}</p>
+                          <p className="text-[10px] text-[#F4EFE6]/60 truncate mt-0.5">{vinyl.artist} • {vinyl.genre}</p>
                           <p className="text-xs text-[#D97724] font-bold mt-1">R$ {vinyl.price.toFixed(2)}</p>
                         </div>
                         <button
@@ -156,6 +200,15 @@ export default function Chatbot({ vinyls, onAddProductToCart }: ChatbotProps) {
                 )}
               </div>
             ))}
+
+            {loading && (
+              <div className="flex gap-1 justify-start">
+                <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0s' }} />
+                <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0.2s' }} />
+                <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0.4s' }} />
+              </div>
+            )}
+
             <div ref={messagesEndRef} />
           </div>
 
@@ -167,11 +220,13 @@ export default function Chatbot({ vinyls, onAddProductToCart }: ChatbotProps) {
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleSend()}
               placeholder="Digite sua dúvida ou estilo musical..."
-              className="flex-1 bg-[#121212] border border-[#4A5844]/30 rounded-xl px-4 py-2 text-sm text-[#F4EFE6] focus:outline-none focus:border-[#D97724] transition font-sans"
+              disabled={loading}
+              className="flex-1 bg-[#121212] border border-[#4A5844]/30 rounded-xl px-4 py-2 text-sm text-[#F4EFE6] focus:outline-none focus:border-[#D97724] transition font-sans disabled:opacity-50"
             />
             <button
               onClick={handleSend}
-              className="bg-[#D97724] hover:bg-[#D97724]/90 text-[#F4EFE6] p-2.5 rounded-xl transition cursor-pointer flex items-center justify-center active:scale-95"
+              disabled={loading}
+              className="bg-[#D97724] hover:bg-[#D97724]/90 text-[#F4EFE6] p-2.5 rounded-xl transition cursor-pointer flex items-center justify-center active:scale-95 disabled:opacity-50"
             >
               <svg className="w-5 h-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />

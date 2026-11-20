@@ -64,7 +64,7 @@ const mockCoupons = [
   { id: 'cp7', code: 'TROCA_DIOGO_300', value: 300.00, type: 'troca', active: true }
 ];
 
-describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
+describe('Fluxo de E-Commerce e Checkout', () => {
   beforeEach(() => {
     cy.intercept('GET', '/api/customers', {
       statusCode: 200,
@@ -108,8 +108,8 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
     cy.visit('/');
   });
 
-  describe('Shopping Cart Operations', () => {
-    it('should add multiple items and adjust quantities (RF0031, RF0032, RN0031)', () => {
+  describe('Operações do Carrinho de Compras', () => {
+    it('deve adicionar múltiplos itens e ajustar quantidades', () => {
       cy.get('[data-cy="btn-buy-v1"]').click();
       cy.url().should('include', '/checkout');
       cy.get('[data-cy="cart-title"]').should('contain.text', 'Seu Carrinho de Compras');
@@ -139,8 +139,8 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
     });
   });
 
-  describe('Checkout with Saved Address & Card', () => {
-    it('should complete purchase with existing address and card (RF0033, RF0035, RF0036, RF0038)', () => {
+  describe('Checkout com Endereço e Cartão Salvos', () => {
+    it('deve completar compra com endereço e cartão existentes', () => {
       cy.get('[data-cy="btn-buy-v3"]').click();
       cy.url().should('include', '/checkout');
 
@@ -156,8 +156,8 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
     });
   });
 
-  describe('Checkout with New Address & Card', () => {
-    it('should complete purchase with new address and card (RN0023, RN0024, RN0025, RF0035, RF0036)', () => {
+  describe('Checkout com Novo Endereço e Cartão', () => {
+    it('deve completar compra com novo endereço e cartão', () => {
       cy.get('[data-cy="btn-buy-v4"]').click();
       cy.url().should('include', '/checkout');
 
@@ -195,8 +195,8 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
     });
   });
 
-  describe('Multi-Card Payment', () => {
-    it('should enforce minimum card amount validation (RN0034)', () => {
+  describe('Pagamento com Múltiplos Cartões', () => {
+    it('deve validar valor mínimo por cartão', () => {
       cy.get('[data-cy="btn-buy-v1"]').click();
       cy.url().should('include', '/checkout');
 
@@ -213,7 +213,7 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
       cy.on('window:alert', alertStub);
 
       cy.get('[data-cy="btn-finish-checkout"]').click().then(() => {
-        expect(alertStub).to.be.calledWithMatch(/RN0034.*R\$ 10,00/);
+        expect(alertStub).to.be.calledWithMatch(/R\$ 10,00/);
       });
 
       cy.get('[data-cy="input-card-amount-card1"]').clear().type('100.00');
@@ -230,8 +230,8 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
     });
   });
 
-  describe('Coupon Handling', () => {
-    it('should allow sub-minimum card payment with coupons (RN0035)', () => {
+  describe('Manipulação de Cupons', () => {
+    it('deve permitir pagamento abaixo do mínimo com cupons', () => {
       cy.get('[data-cy="btn-buy-v6"]').click();
       cy.url().should('include', '/checkout');
 
@@ -260,7 +260,7 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
       });
     });
 
-    it('should generate exchange coupon when exceeding purchase value (RN0036)', () => {
+    it('deve gerar cupom de troca quando cupom excede valor da compra', () => {
       cy.get('[data-cy="btn-buy-v5"]').click();
       cy.url().should('include', '/checkout');
 
@@ -273,7 +273,7 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
 
       cy.scrollTo('bottom');
       cy.get('[data-cy="chk-coupon-VINYL20"]').check();
-      cy.get('[data-cy="coupon-error-banner"]', { timeout: 10000 }).should('be.visible').and('contain.text', 'RN0036');
+      cy.get('[data-cy="coupon-error-banner"]', { timeout: 10000 }).should('be.visible');
       cy.get('[data-cy="btn-finish-checkout"]').should('be.disabled');
 
       cy.get('[data-cy="chk-coupon-VINYL20"]').uncheck();
@@ -289,8 +289,8 @@ describe('E-Commerce Flow & Checkout (RF0031-RF0038, RN0023-RN0036)', () => {
     });
   });
 
-  describe('Admin Dashboard', () => {
-    it('should display order with correct status in admin panel (RF0038)', () => {
+  describe('Painel Administrativo', () => {
+    it('deve exibir pedido com status correto no painel admin', () => {
       cy.visit('/admin');
       cy.get('h3').should('contain.text', 'Painel de Gerenciamento de Pedidos');
       cy.get('tbody tr').first().within(() => {

@@ -6,6 +6,10 @@ import { CreditCard } from "../entities/CreditCard.entity.js";
 import { Order } from "../entities/Order.entity.js";
 import { Coupon } from "../entities/Coupon.entity.js";
 import { AuditLog } from "../entities/AuditLog.entity.js";
+import { Vinyl } from "../entities/Vinyl.entity.js";
+import { ChatMessage } from "../entities/ChatMessage.entity.js";
+import { CustomerPreference } from "../entities/CustomerPreference.entity.js";
+import { seedVinyls } from "./seed-vinyls.js";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -16,7 +20,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME || "liverpool",
   synchronize: true,
   logging: false,
-  entities: [Customer, Address, CreditCard, Order, Coupon, AuditLog],
+  entities: [Customer, Address, CreditCard, Order, Coupon, AuditLog, Vinyl, ChatMessage, CustomerPreference],
   migrations: [],
   subscribers: [],
 });
@@ -204,5 +208,8 @@ async function seedInitialData() {
     await couponRepo.save(coupons);
     console.log("Initial coupons seeded successfully.");
   }
+
+  // Seed vinyls do catálogo
+  await seedVinyls();
 }
 
