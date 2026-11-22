@@ -122,9 +122,7 @@ describe('Fluxo de E-Commerce e Checkout', () => {
       cy.contains('Discos').click();
       cy.url().should('eq', `${Cypress.config().baseUrl}/`);
 
-      cy.get('[data-cy="product-card"]').eq(1).within(() => {
-        cy.get('a').contains('a', /./).first().click();
-      });
+      cy.get('[data-cy^="btn-buy-"]').eq(1).click();
       cy.url().should('include', '/item/');
 
       cy.get('[data-cy="btn-increase-qty"]').click();
@@ -295,9 +293,7 @@ describe('Fluxo de E-Commerce e Checkout', () => {
     it('deve exibir pedido com status correto no painel admin', () => {
       // Create an order first
       cy.visit('/');
-      cy.get('[data-cy="product-card"]').first().within(() => {
-        cy.contains('button', 'Adicionar').click();
-      });
+      cy.get('[data-cy^="btn-buy-"]').first().click();
 
       cy.contains('a', 'CARRINHO').click();
       cy.get('[data-cy="address-select"]').select('a1');

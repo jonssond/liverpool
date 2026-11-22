@@ -163,7 +163,7 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
 
   describe("Acesso e Permissões", () => {
     it("deve exibir análise apenas para administrador", () => {
-      cy.url().should("include", "/admin/sales-analytics");
+      cy.url().should("include", "/admin");
       cy.contains("Análise de Vendas").should("exist");
       cy.contains("Filtros").should("exist");
 
@@ -171,7 +171,7 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
       cy.contains("Painel ADM").click();
       cy.url().should("include", "/admin");
 
-      cy.visit("/admin/sales-analytics");
+      cy.visit("/admin");
       cy.contains("Análise de Vendas").should("exist");
     });
   });
