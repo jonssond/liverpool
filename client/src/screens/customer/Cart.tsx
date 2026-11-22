@@ -46,7 +46,6 @@ export default function Cart({
   onRemoveItem,
   onCheckout,
 }: CartProps) {
-  // Address selection state
   const [selectedAddressId, setSelectedAddressId] = useState<string>(
     customer.addresses.find(a => a.type === 'entrega')?.id || customer.addresses[0]?.id || ''
   );
@@ -92,11 +91,9 @@ export default function Cart({
 
   const orderGrossTotal = subtotal + freight;
 
-  // Coupon selection state: support multiple coupons (RN0033, RN0035, RN0036)
   const [selectedCouponCodes, setSelectedCouponCodes] = useState<string[]>([]);
   const [couponError, setCouponError] = useState<string | null>(null);
 
-  // Split Credit Cards payment
   const [selectedCards, setSelectedCards] = useState<{ [cardId: string]: boolean }>({});
   const [cardAmounts, setCardAmounts] = useState<{ [cardId: string]: string }>({});
   const [showNewCardForm, setShowNewCardForm] = useState(false);
@@ -108,19 +105,15 @@ export default function Cart({
     cvv: '',
   });
 
-  // Calculate applied coupons and surplus according to DRS RN0033, RN0035, RN0036
   const couponAnalysis = useMemo(() => {
     setCouponError(null);
-    // Preserve selection order by mapping selectedCouponCodes to coupons
     const chosen = selectedCouponCodes
       .map(code => coupons.find(c => c.code === code))
       .filter((c): c is Coupon => c !== undefined);
-    
-    // Check RN0033: only one promotional coupon
+
     const promoCount = chosen.filter(c => c.type === 'promocional').length;
     let promoError = promoCount > 1 ? 'RN0033: Apenas um cupom promocional pode ser utilizado por compra.' : null;
 
-    // Check RN0036: prevent unnecessary surplus coupons
     let sum = 0;
     let unnecessary = false;
     let unnecessaryMessage = '';

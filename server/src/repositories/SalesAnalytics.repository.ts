@@ -25,13 +25,11 @@ export class SalesAnalyticsRepository {
     const result: Map<string, number> = new Map();
 
     orders.forEach((order) => {
-      // Filter by date in memory (TypeORM limitations with custom types)
       if (order.createdAt < startDate || order.createdAt > endDate) {
         return;
       }
 
       order.items.forEach((item) => {
-        // Filter by selected categories
         if (!categories.includes(item.category)) {
           return;
         }

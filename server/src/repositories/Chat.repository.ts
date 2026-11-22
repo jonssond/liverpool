@@ -6,8 +6,6 @@ export class ChatRepository {
   private messageRepo = AppDataSource.getRepository(ChatMessage);
   private preferenceRepo = AppDataSource.getRepository(CustomerPreference);
 
-  // ===== ChatMessage methods =====
-
   async saveMessage(message: ChatMessage): Promise<ChatMessage> {
     return this.messageRepo.save(message);
   }
@@ -37,8 +35,6 @@ export class ChatRepository {
       order: { createdAt: "DESC" },
     });
   }
-
-  // ===== CustomerPreference methods =====
 
   async getOrCreatePreference(customerId: string): Promise<CustomerPreference> {
     let pref = await this.preferenceRepo.findOne({ where: { customerId } });
