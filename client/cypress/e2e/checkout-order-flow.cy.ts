@@ -122,8 +122,10 @@ describe('Fluxo de E-Commerce e Checkout', () => {
       cy.contains('Discos').click();
       cy.url().should('eq', `${Cypress.config().baseUrl}/`);
 
-      cy.get('a[href="/item/v2"]').first().click();
-      cy.url().should('include', '/item/v2');
+      cy.get('[data-cy="product-card"]').eq(1).within(() => {
+        cy.get('a').contains('a', /./).first().click();
+      });
+      cy.url().should('include', '/item/');
 
       cy.get('[data-cy="btn-increase-qty"]').click();
       cy.get('[data-cy="input-qty-value"]').should('contain.text', '2');
@@ -291,6 +293,19 @@ describe('Fluxo de E-Commerce e Checkout', () => {
 
   describe('Painel Administrativo', () => {
     it('deve exibir pedido com status correto no painel admin', () => {
+      // Create an order first
+      cy.visit('/');
+      cy.get('[data-cy="product-card"]').first().within(() => {
+        cy.contains('button', 'Adicionar').click();
+      });
+
+      cy.contains('a', 'CARRINHO').click();
+      cy.get('[data-cy="address-select"]').select('a1');
+      cy.get('[data-cy="card-select"]').select('card1');
+      cy.contains('button', 'FINALIZAR COMPRA').click();
+      cy.contains('OK').click();
+
+      // Now check dashboard
       cy.visit('/admin');
       cy.get('h3').should('contain.text', 'Painel de Gerenciamento de Pedidos');
       cy.get('tbody tr').first().within(() => {

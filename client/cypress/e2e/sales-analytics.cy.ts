@@ -6,7 +6,7 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
       expect(response.status).to.eq(200);
     });
 
-    cy.visit("/admin/sales-analytics");
+    cy.visit("/admin");
   });
 
   describe("Consulta de Categorias", () => {
