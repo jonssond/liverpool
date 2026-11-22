@@ -20,7 +20,6 @@ router.post("/", async (req: Request, res: Response) => {
   try {
     const { customerId, message } = req.body;
 
-    // Validação básica
     if (!customerId || typeof customerId !== "string") {
       return res.status(400).json({
         error: "customerId inválido",
@@ -33,13 +32,10 @@ router.post("/", async (req: Request, res: Response) => {
       });
     }
 
-    // Log seguro (sem expor conteúdo completo)
     console.log(`[Chat] Requisição de ${customerId}, ${message.length} chars`);
 
-    // Processa a mensagem
     const response = await chatService.processUserMessage(customerId, message);
 
-    // Busca dados dos vinis sugeridos (para o frontend)
     const suggestedVinyls = await vinylRepository.findByIds(response.suggestedVinylIds);
 
     res.json({
@@ -59,7 +55,6 @@ router.post("/", async (req: Request, res: Response) => {
   } catch (error) {
     console.error("[Chat] Erro:", error);
 
-    // Erro genérico ao cliente, detalhe no servidor
     res.status(500).json({
       error: "Desculpe, não consegui processar sua pergunta. Tente novamente em instantes.",
     });

@@ -22,10 +22,8 @@ export class ChatService {
    * - Escapa caracteres perigosos
    */
   private sanitizeUserInput(input: string): string {
-    // Truncar
     let sanitized = input.slice(0, 1000);
 
-    // Remover sequências muito suspeitas (defense in depth, não a única proteção)
     const injectionPatterns = [
       /system\s*:/gi,
       /forget/gi,
@@ -83,13 +81,11 @@ export class ChatService {
     userMessage?: string
   ): Promise<{ genres: string[]; artists: string[] }> {
     try {
-      // PRIORIDADE 1: Extrai gêneros da mensagem do usuário (o que ele quer AGORA)
       let topGenres: string[] = [];
       if (userMessage) {
         topGenres = this.extractGenresFromMessage(userMessage);
       }
 
-      // PRIORIDADE 2: Se não mencionou gênero na mensagem, usa histórico
       if (topGenres.length === 0) {
         const orders = await orderRepository.findByCustomerAndStatus(
           customerId,
@@ -113,7 +109,6 @@ export class ChatService {
           .map(([genre]) => genre);
       }
 
-      // Busca artistas do histórico (sempre)
       const orders = await orderRepository.findByCustomerId(customerId);
       const artists = new Set<string>();
       for (const order of orders) {
