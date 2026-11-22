@@ -41,7 +41,7 @@ function AppContent() {
   const [vinyls, setVinyls] = useState<Vinyl[]>(INITIAL_VINYLS);
   const [customers, setCustomers] = useState<Customer[] | null>();
   const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
-  const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
+  const [orders, setOrders] = useState<Order[]>([]);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>('c1');
   
   useEffect(() => {

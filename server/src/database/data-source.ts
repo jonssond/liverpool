@@ -171,5 +171,111 @@ async function seedInitialData() {
 
   // Seed vinyls do catálogo
   await seedVinyls();
+
+  // Seed analytics data (jan-nov sales history)
+  await seedAnalyticsOrders();
+}
+
+async function seedAnalyticsOrders() {
+  const orderRepo = AppDataSource.getRepository(Order);
+  const count = await orderRepo.count();
+
+  if (count > 0) {
+    console.log("✓ Orders already exist, skipping analytics seed");
+    return;
+  }
+
+  console.log("Seeding analytics orders (jan-nov)...");
+
+  const categories = ["Rock", "Jazz", "Pop", "Electronic", "Classical"];
+  const baseDate = new Date("2026-01-09");
+  const orders: Partial<Order>[] = [];
+
+  const categoryBasePrice: Record<string, number> = {
+    Rock: 89,
+    Jazz: 95,
+    Pop: 79,
+    Electronic: 85,
+    Classical: 110,
+  };
+
+  for (let monthOffset = 0; monthOffset < 11; monthOffset++) {
+    const monthDate = new Date(baseDate);
+    monthDate.setMonth(monthDate.getMonth() + monthOffset);
+    const daysInMonth = 28;
+
+    for (let catIndex = 0; catIndex < categories.length; catIndex++) {
+      const category = categories[catIndex];
+      const basePrice = categoryBasePrice[category];
+
+      for (let dayOffset = 0; dayOffset < daysInMonth; dayOffset++) {
+        const dayOfMonth = dayOffset + 1;
+        const shouldCreateOrder = Math.random() > 0.4;
+
+        if (!shouldCreateOrder) continue;
+
+        const orderDate = new Date(monthDate);
+        orderDate.setDate(dayOfMonth);
+        orderDate.setHours(Math.floor(Math.random() * 24));
+        orderDate.setMinutes(Math.floor(Math.random() * 60));
+
+        const quantityMultiplier = Math.random() > 0.7 ? 2 : 1;
+        const priceVariation = (Math.random() - 0.5) * 30;
+        const price = Math.round(basePrice + priceVariation);
+        const quantity = quantityMultiplier + (Math.random() > 0.8 ? 1 : 0);
+        const subtotal = price * quantity;
+        const freight = Math.random() > 0.5 ? 20 : 15;
+        const discount = Math.random() > 0.8 ? Math.round(subtotal * 0.1) : 0;
+        const total = subtotal + freight - discount;
+        const isCustomer1 = Math.random() > 0.4;
+
+        const statuses = ["ENTREGUE", "EM PROCESSAMENTO", "CANCELADO"];
+        const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+
+        const deliveryDate = new Date(orderDate);
+        deliveryDate.setDate(deliveryDate.getDate() + Math.floor(Math.random() * 15) + 5);
+
+        orders.push({
+          id: `analytics-${monthOffset}-${catIndex}-${dayOffset}`,
+          customerId: isCustomer1 ? "c1" : "c2",
+          customerName: isCustomer1 ? "Diogo Jonsson" : "John Doe",
+          items: [
+            {
+              vinylId: `vinyl-${category}`,
+              title: `${category} Vinil`,
+              artist: `Artista ${category}`,
+              category: category,
+              price,
+              quantity,
+            },
+          ],
+          subtotal,
+          freight,
+          discount,
+          total,
+          status: randomStatus as any,
+          paymentDetails: "Cartão de Crédito",
+          deliveryAddress: isCustomer1 ? {
+            logradouro: "Av. Paulista",
+            numero: "1000",
+            cep: "01310-100",
+            cidade: "São Paulo",
+            estado: "SP",
+          } : {
+            logradouro: "Av. Copacabana",
+            numero: "450",
+            cep: "22020-001",
+            cidade: "Rio de Janeiro",
+            estado: "RJ",
+          },
+          createdAt: orderDate,
+          updatedAt: deliveryDate,
+        });
+      }
+    }
+  }
+
+  await orderRepo.save(orders);
+  console.log(`✓ ${orders.length} analytics orders seeded (jan-nov)`);
 }
 
