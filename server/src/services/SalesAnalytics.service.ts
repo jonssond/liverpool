@@ -16,7 +16,6 @@ export class SalesAnalyticsService {
     endDate: string,
     categories: string[]
   ): Promise<SalesAnalyticsResponse> {
-    // Validate dates
     const start = new Date(startDate);
     const end = new Date(endDate);
 
@@ -32,17 +31,14 @@ export class SalesAnalyticsService {
       throw new Error("Selecione pelo menos uma categoria");
     }
 
-    // Set time to end of day for endDate
     end.setHours(23, 59, 59, 999);
 
-    // Get sales data
     const data = await this.repository.getSalesByPeriodAndCategories(
       start,
       end,
       categories
     );
 
-    // Get available categories
     const availableCategories = await this.repository.getAvailableCategories();
 
     return {

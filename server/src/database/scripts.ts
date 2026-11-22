@@ -6,8 +6,6 @@ import { seedVinyls } from "./seed-vinyls.js";
 
 const command = process.argv[2];
 
-// Generates a checksum-valid CPF at runtime so no real-looking CPF literal
-// lives in source control (fake data for this demo app's seed customers).
 function generateMockCPF(seedDigits: string): string {
   const base = seedDigits.padEnd(9, "0").slice(0, 9).split("").map(Number);
   const calcDigit = (digits: number[]) => {

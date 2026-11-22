@@ -169,10 +169,7 @@ async function seedInitialData() {
     console.log("Initial coupons seeded successfully.");
   }
 
-  // Seed vinyls do catálogo
   await seedVinyls();
-
-  // Seed analytics data (jan-nov sales history)
   await seedAnalyticsOrders();
 }
 
@@ -191,7 +188,6 @@ async function seedAnalyticsOrders() {
   const baseDate = new Date("2026-01-09");
   const orders: Partial<Order>[] = [];
 
-  // Fictional customers (NOT c1 or c2 - those are reserved for actual users)
   const fictionCustomers = [
     { id: "external-1", name: "Maria Silva" },
     { id: "external-2", name: "Carlos Santos" },
@@ -237,7 +233,6 @@ async function seedAnalyticsOrders() {
         const discount = Math.random() > 0.8 ? Math.round(subtotal * 0.1) : 0;
         const total = subtotal + freight - discount;
 
-        // Pick a random fictional customer (never c1 or c2)
         const randomCustomer = fictionCustomers[Math.floor(Math.random() * fictionCustomers.length)];
 
         const statuses = ["ENTREGUE", "EM PROCESSAMENTO", "CANCELADO"];

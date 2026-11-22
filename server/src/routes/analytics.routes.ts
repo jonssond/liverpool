@@ -8,13 +8,11 @@ import { seedTestOrdersForAnalytics } from "../database/test-seed.js";
 
 const router = Router();
 
-// Initialize repository, service, and controller
 const orderRepository = AppDataSource.getRepository(Order);
 const analyticsRepository = new SalesAnalyticsRepository(orderRepository);
 const analyticsService = new SalesAnalyticsService(analyticsRepository);
 const analyticsController = new SalesAnalyticsController(analyticsService);
 
-// Routes
 router.get("/sales", (req, res) =>
   analyticsController.analyze(req, res)
 );
@@ -23,7 +21,6 @@ router.get("/categories", (req, res) =>
   analyticsController.getCategories(req, res)
 );
 
-// Test seed route (for e2e tests)
 router.post("/db-seed", async (req, res) => {
   try {
     await seedTestOrdersForAnalytics();

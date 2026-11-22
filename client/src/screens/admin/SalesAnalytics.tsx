@@ -40,7 +40,6 @@ export function SalesAnalytics() {
   const [error, setError] = useState("");
   const [responseTime, setResponseTime] = useState(0);
 
-  // Load available categories on mount
   useEffect(() => {
     const loadCategories = async () => {
       try {
@@ -53,7 +52,6 @@ export function SalesAnalytics() {
     loadCategories();
   }, []);
 
-  // Initialize dates to today and 30 days ago
   useEffect(() => {
     const today = new Date();
     const thirtyDaysAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -86,7 +84,6 @@ export function SalesAnalytics() {
       const endTime = performance.now();
       setResponseTime(Number((endTime - startTime).toFixed(2)));
 
-      // Transform data for the chart
       const chartData: Array<{
         month: string;
         [key: string]: string | number;
@@ -105,7 +102,6 @@ export function SalesAnalytics() {
             [key: string]: string | number;
           } = { month };
 
-          // Initialize all categories with 0
           selectedCategories.forEach((cat) => {
             monthData[cat] = 0;
           });

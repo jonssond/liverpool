@@ -45,7 +45,6 @@ function AppContent() {
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>('c1');
   
   useEffect(() => {
-    // Fetch vinyls
     fetch('/api/vinyls')
       .then(res => res.json())
       .then(data => {
@@ -162,7 +161,6 @@ function AppContent() {
       const result = await apiCreateOrder(apiPayload);
       const newOrder = result.order;
 
-      // Update local stock
       setVinyls(prevVinyls => prevVinyls.map(v => {
         const cartItem = orderPayload.items.find(item => item.vinyl.id === v.id);
         if (cartItem) {
@@ -171,7 +169,6 @@ function AppContent() {
         return v;
       }));
 
-      // Inactivate used coupons and add generated surplus exchange coupon
       setCoupons(prevCoupons => {
         let updated = prevCoupons.map(c => {
           if (orderPayload.selectedCoupons.some(sc => sc.code === c.code)) {
@@ -185,7 +182,6 @@ function AppContent() {
         return updated;
       });
 
-      // Update customer profile addresses & cards if requested
       if (orderPayload.saveAddressToProfile) {
         apiGetCustomers().then(data => {
           if (Array.isArray(data)) setCustomers(data);
@@ -196,7 +192,6 @@ function AppContent() {
       setCart([]);
       navigate('/my-orders');
 
-      // Show success modal after navigation
       setTimeout(() => {
         if (result.generatedExchangeCoupon) {
           setSuccessModal({

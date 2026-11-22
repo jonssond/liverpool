@@ -24,7 +24,6 @@ app.use("/api/orders", orderRouter);
 app.use("/api/analytics", analyticsRouter);
 app.use("/api/chat", chatRouter);
 
-// Vinyl routes
 app.get("/api/vinyls", async (req, res) => {
   try {
     const vinyls = await vinylRepository.findAll();
