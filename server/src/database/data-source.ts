@@ -191,6 +191,15 @@ async function seedAnalyticsOrders() {
   const baseDate = new Date("2026-01-09");
   const orders: Partial<Order>[] = [];
 
+  // Fictional customers (NOT c1 or c2 - those are reserved for actual users)
+  const fictionCustomers = [
+    { id: "external-1", name: "Maria Silva" },
+    { id: "external-2", name: "Carlos Santos" },
+    { id: "external-3", name: "Ana Costa" },
+    { id: "external-4", name: "Pedro Oliveira" },
+    { id: "external-5", name: "Julia Ferreira" },
+  ];
+
   const categoryBasePrice: Record<string, number> = {
     Rock: 89,
     Jazz: 95,
@@ -227,7 +236,9 @@ async function seedAnalyticsOrders() {
         const freight = Math.random() > 0.5 ? 20 : 15;
         const discount = Math.random() > 0.8 ? Math.round(subtotal * 0.1) : 0;
         const total = subtotal + freight - discount;
-        const isCustomer1 = Math.random() > 0.4;
+
+        // Pick a random fictional customer (never c1 or c2)
+        const randomCustomer = fictionCustomers[Math.floor(Math.random() * fictionCustomers.length)];
 
         const statuses = ["ENTREGUE", "EM PROCESSAMENTO", "CANCELADO"];
         const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
@@ -237,8 +248,8 @@ async function seedAnalyticsOrders() {
 
         orders.push({
           id: `analytics-${monthOffset}-${catIndex}-${dayOffset}`,
-          customerId: isCustomer1 ? "c1" : "c2",
-          customerName: isCustomer1 ? "Diogo Jonsson" : "John Doe",
+          customerId: randomCustomer.id,
+          customerName: randomCustomer.name,
           items: [
             {
               vinylId: `vinyl-${category}`,
@@ -255,18 +266,12 @@ async function seedAnalyticsOrders() {
           total,
           status: randomStatus as any,
           paymentDetails: "Cartão de Crédito",
-          deliveryAddress: isCustomer1 ? {
-            logradouro: "Av. Paulista",
-            numero: "1000",
-            cep: "01310-100",
+          deliveryAddress: {
+            logradouro: "Rua Teste",
+            numero: `${Math.floor(Math.random() * 1000)}`,
+            cep: `${Math.floor(Math.random() * 99999).toString().padStart(5, '0')}-${Math.floor(Math.random() * 999).toString().padStart(3, '0')}`,
             cidade: "São Paulo",
             estado: "SP",
-          } : {
-            logradouro: "Av. Copacabana",
-            numero: "450",
-            cep: "22020-001",
-            cidade: "Rio de Janeiro",
-            estado: "RJ",
           },
           createdAt: orderDate,
           updatedAt: deliveryDate,
