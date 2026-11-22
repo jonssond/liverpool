@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Order } from '../../mockData';
 import StatusBadge from '../../components/StatusBadge';
 import Button from '../../components/Button';
+import Pagination from '../../components/Pagination';
 import { SalesAnalytics } from './SalesAnalytics';
 
 interface DashboardProps {
@@ -157,48 +158,17 @@ export default function Dashboard({ orders, onUpdateOrderStatus }: DashboardProp
           </table>
         </div>
 
-        {/* Pagination */}
         {filteredOrders.length > 0 && (
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-xs text-faded-olive">
-              Mostrando <span className="font-bold">{startIndex + 1}</span> a <span className="font-bold">{Math.min(startIndex + ITEMS_PER_PAGE, filteredOrders.length)}</span> de <span className="font-bold">{filteredOrders.length}</span> pedidos
-            </div>
-            <div className="flex gap-2">
-              <Button
-                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                disabled={currentPage === 1}
-                variant="outline"
-                size="sm"
-                className="px-3 py-1 text-xs"
-              >
-                ← Anterior
-              </Button>
-              <div className="flex items-center gap-1 px-3 py-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                  <button
-                    key={page}
-                    onClick={() => setCurrentPage(page)}
-                    className={`w-7 h-7 text-xs font-medium rounded-lg transition ${
-                      currentPage === page
-                        ? 'bg-warm-amber text-white'
-                        : 'bg-gray-200 text-vinyl-black hover:bg-gray-300'
-                    }`}
-                  >
-                    {page}
-                  </button>
-                ))}
-              </div>
-              <Button
-                onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                disabled={currentPage === totalPages}
-                variant="outline"
-                size="sm"
-                className="px-3 py-1 text-xs"
-              >
-                Próxima →
-              </Button>
-            </div>
-          </div>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            itemsShowing={{
+              start: startIndex + 1,
+              end: Math.min(startIndex + ITEMS_PER_PAGE, filteredOrders.length),
+              total: filteredOrders.length,
+            }}
+            onPageChange={setCurrentPage}
+          />
         )}
       </div>
 
