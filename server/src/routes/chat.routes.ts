@@ -43,13 +43,15 @@ router.post("/", async (req: Request, res: Response) => {
     const suggestedVinyls = await vinylRepository.findByIds(response.suggestedVinylIds);
 
     res.json({
+      messageId: response.messageId,
       message: response.message,
       suggestedVinyls: suggestedVinyls.map((v) => ({
         id: v.id,
         title: v.title,
         artist: v.artist,
         genre: v.genre,
-        price: v.price,
+        price: typeof v.price === 'string' ? parseFloat(v.price) : v.price,
+        stock: typeof v.stock === 'string' ? parseInt(v.stock) : (v.stock || 10),
         coverUrl: v.coverUrl,
       })),
       estimatedTokens: response.estimatedTokens,

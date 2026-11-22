@@ -1,182 +1,3401 @@
 [
   {
-    "id": "vinyl-1",
+    "id": "vinyl-9287809",
     "title": "The Dark Side of the Moon",
     "artist": "Pink Floyd",
     "year": 1973,
     "genre": "Rock",
-    "styles": ["Rock", "Progressive Rock", "Psychedelic Rock"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Dark+Side",
-    "price": 89.99,
+    "styles": [
+      "Prog Rock",
+      "Psychedelic Rock",
+      "Classic Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/1fwskTLM6cfxbdNmBDJ8expl6wab0tEgxvuloLIqKh8/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkyODc4/MDktMTQ3OTc1MzIz/Ni05NjE3LmpwZWc.jpeg",
+    "price": 144.46,
     "stock": 8,
-    "discogsId": "1"
+    "discogsId": "9287809"
   },
   {
-    "id": "vinyl-2",
-    "title": "Kind of Blue",
-    "artist": "Miles Davis",
-    "year": 1959,
-    "genre": "Jazz",
-    "styles": ["Jazz", "Modal Jazz", "Cool Jazz"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Kind+of+Blue",
-    "price": 99.99,
-    "stock": 6,
-    "discogsId": "2"
-  },
-  {
-    "id": "vinyl-3",
-    "title": "Abbey Road",
-    "artist": "The Beatles",
-    "year": 1969,
-    "genre": "Rock",
-    "styles": ["Rock", "Pop Rock"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Abbey+Road",
-    "price": 89.99,
-    "stock": 10,
-    "discogsId": "3"
-  },
-  {
-    "id": "vinyl-4",
-    "title": "Thriller",
-    "artist": "Michael Jackson",
-    "year": 1982,
-    "genre": "Pop",
-    "styles": ["Pop", "Funk", "Disco"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Thriller",
-    "price": 79.99,
-    "stock": 12,
-    "discogsId": "4"
-  },
-  {
-    "id": "vinyl-5",
-    "title": "Rumours",
-    "artist": "Fleetwood Mac",
-    "year": 1977,
-    "genre": "Rock",
-    "styles": ["Rock", "Pop Rock", "Soft Rock"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Rumours",
-    "price": 89.99,
-    "stock": 7,
-    "discogsId": "5"
-  },
-  {
-    "id": "vinyl-6",
-    "title": "Blue Train",
-    "artist": "John Coltrane",
-    "year": 1958,
-    "genre": "Jazz",
-    "styles": ["Jazz", "Hard Bop"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Blue+Train",
-    "price": 99.99,
-    "stock": 5,
-    "discogsId": "6"
-  },
-  {
-    "id": "vinyl-7",
-    "title": "Physical Graffiti",
-    "artist": "Led Zeppelin",
-    "year": 1975,
-    "genre": "Rock",
-    "styles": ["Rock", "Hard Rock", "Blues Rock"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Physical+Graffiti",
-    "price": 89.99,
-    "stock": 9,
-    "discogsId": "7"
-  },
-  {
-    "id": "vinyl-8",
-    "title": "Moanin'",
-    "artist": "Art Blakey & The Jazz Messengers",
-    "year": 1958,
-    "genre": "Jazz",
-    "styles": ["Jazz", "Hard Bop", "Bebop"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Moanin",
-    "price": 99.99,
-    "stock": 4,
-    "discogsId": "8"
-  },
-  {
-    "id": "vinyl-9",
-    "title": "Ayoba",
-    "artist": "Burna Boy",
-    "year": 2020,
-    "genre": "Hip Hop",
-    "styles": ["Hip Hop", "Afrobeats", "Rap"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Ayoba",
-    "price": 89.99,
-    "stock": 11,
-    "discogsId": "9"
-  },
-  {
-    "id": "vinyl-10",
-    "title": "Odyssey",
-    "artist": "Isao Tomita",
-    "year": 1972,
-    "genre": "Classical",
-    "styles": ["Classical", "Electronic", "Experimental"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Odyssey",
-    "price": 109.99,
-    "stock": 6,
-    "discogsId": "10"
-  },
-  {
-    "id": "vinyl-11",
-    "title": "In Rainbows",
-    "artist": "Radiohead",
-    "year": 2007,
-    "genre": "Electronic",
-    "styles": ["Electronic", "Alternative Rock", "Art Rock"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=In+Rainbows",
-    "price": 85.99,
-    "stock": 8,
-    "discogsId": "11"
-  },
-  {
-    "id": "vinyl-12",
-    "title": "Bitches Brew",
-    "artist": "Miles Davis",
-    "year": 1970,
-    "genre": "Jazz",
-    "styles": ["Jazz", "Fusion", "Funk"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Bitches+Brew",
-    "price": 99.99,
-    "stock": 7,
-    "discogsId": "12"
-  },
-  {
-    "id": "vinyl-13",
+    "id": "vinyl-31176535",
     "title": "The Wall",
     "artist": "Pink Floyd",
     "year": 1979,
     "genre": "Rock",
-    "styles": ["Rock", "Progressive Rock", "Concept Album"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=The+Wall",
-    "price": 89.99,
+    "styles": [
+      "Prog Rock",
+      "Rock Opera",
+      "Art Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/FVxZPmeQs0geeFeMuhaPQ85sy1qv2eS0QEGvw4pbjM4/rs:fit/g:sm/q:90/h:450/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMTc2/NTM1LTE3MjA1Mzgw/MTItOTAwMS5qcGVn.jpeg",
+    "price": 140.18,
+    "stock": 5,
+    "discogsId": "31176535"
+  },
+  {
+    "id": "vinyl-14186441",
+    "title": "Abbey Road",
+    "artist": "The Beatles",
+    "year": 1969,
+    "genre": "Rock",
+    "styles": [
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/Tq4RLJXx26PDGwUs7f_x2MrkQD2wn3e7XAaUkWnAvA4/rs:fit/g:sm/q:90/h:607/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MTg2/NDQxLTE1Njk0ODcx/NjEtNzMxNC5qcGVn.jpeg",
+    "price": 131.82,
+    "stock": 14,
+    "discogsId": "14186441"
+  },
+  {
+    "id": "vinyl-499497",
+    "title": "Sgt. Pepper's Lonely Hearts Club Band",
+    "artist": "The Beatles",
+    "year": 1967,
+    "genre": "Rock",
+    "styles": [
+      "Rock & Roll",
+      "Psychedelic Rock",
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/JNbAKGFjLM_LrPZVRlNtWlYTgpUwXTZcqbC5okuCP-M/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5OTQ5/Ny0xNDU2MDQ3Mzgz/LTk0ODkuanBlZw.jpeg",
+    "price": 137.7,
+    "stock": 15,
+    "discogsId": "499497"
+  },
+  {
+    "id": "vinyl-10134703",
+    "title": "The White Album",
+    "artist": "The Beatles",
+    "year": 1968,
+    "genre": "Rock",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/5pT-w_zwRSODOYzVv-UA-gBfLM1JEDLPZq3t5Kt-oOo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMTM0/NzAzLTE0OTgzMzQw/NzgtNzEyNS5qcGVn.jpeg",
+    "price": 131.47,
     "stock": 6,
-    "discogsId": "13"
+    "discogsId": "10134703"
   },
   {
-    "id": "vinyl-14",
-    "title": "Scary Monsters",
+    "id": "vinyl-1015465",
+    "title": "Led Zeppelin IV",
+    "artist": "Led Zeppelin",
+    "year": 1971,
+    "genre": "Rock",
+    "styles": [
+      "Classic Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/yFq3X0xZMxIVHIFgmbrsPvJHXLJCfVLWs60AL4XS4bs/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMTU0/NjUtMTM2NjMxMTg2/Ny0yNzg1LmpwZWc.jpeg",
+    "price": 115.16,
+    "stock": 5,
+    "discogsId": "1015465"
+  },
+  {
+    "id": "vinyl-458939",
+    "title": "Physical Graffiti",
+    "artist": "Led Zeppelin",
+    "year": 1975,
+    "genre": "Rock",
+    "styles": [
+      "Hard Rock",
+      "Blues Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/x3ZpnVYVFbxLgfbyGkI5YJd8ySOeh9uUaHxOHr9uaZ4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1ODkz/OS0xNTg4ODgxMTUx/LTE5OTUuanBlZw.jpeg",
+    "price": 121.6,
+    "stock": 16,
+    "discogsId": "458939"
+  },
+  {
+    "id": "vinyl-8162188",
+    "title": "Ziggy Stardust and the Spiders from Mars",
     "artist": "David Bowie",
-    "year": 1980,
-    "genre": "Pop",
-    "styles": ["Pop Rock", "New Wave", "Electronic"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Scary+Monsters",
-    "price": 79.99,
-    "stock": 9,
-    "discogsId": "14"
+    "year": 1972,
+    "genre": "Rock",
+    "styles": [
+      "Glam",
+      "Art Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/9JCin7Zj5m1DG4de-SnowglKx_nDZm1jUEU78Jqrh7s/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgxNjIx/ODgtMTQ1NjY3NjQy/MC0xNjU4LmpwZWc.jpeg",
+    "price": 120.75,
+    "stock": 17,
+    "discogsId": "8162188"
   },
   {
-    "id": "vinyl-15",
-    "title": "Autumn Leaves",
-    "artist": "Bill Evans",
+    "id": "vinyl-375854",
+    "title": "Exile on Main St.",
+    "artist": "The Rolling Stones",
+    "year": 1972,
+    "genre": "Rock",
+    "styles": [
+      "Blues Rock",
+      "Rock & Roll",
+      "Country Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/E1mU0s3-uQSxAhjw2ZSLA5Q0bTw6ZvePzFXWvatm7LY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NTg1/NC0xNzEyMTM2Nzg4/LTc5NDkuanBlZw.jpeg",
+    "price": 121.46,
+    "stock": 17,
+    "discogsId": "375854"
+  },
+  {
+    "id": "vinyl-459334",
+    "title": "Let It Bleed",
+    "artist": "The Rolling Stones",
+    "year": 1969,
+    "genre": "Rock",
+    "styles": [
+      "Blues Rock",
+      "Rock & Roll",
+      "Country Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/uspWvrC3RED7HrKuOhMbdlv2-JhthY1Uu-4Fth9EzrI/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1OTMz/NC0xNDIxOTY0ODMx/LTU0NzQuanBlZw.jpeg",
+    "price": 121.71,
+    "stock": 7,
+    "discogsId": "459334"
+  },
+  {
+    "id": "vinyl-2170885",
+    "title": "A Night at the Opera",
+    "artist": "Queen",
+    "year": 1975,
+    "genre": "Rock",
+    "styles": [
+      "Hard Rock",
+      "Pop Rock",
+      "Classic Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/vzcIT3z-LQJDvV7ypdky0vL_wPXnxjPhAjgfzmrhRRY/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNzA4/ODUtMTQxNzYzMTIw/MC0xNzg2LmpwZWc.jpeg",
+    "price": 128.04,
+    "stock": 10,
+    "discogsId": "2170885"
+  },
+  {
+    "id": "vinyl-1949857",
+    "title": "Back in Black",
+    "artist": "AC/DC",
+    "year": 1980,
+    "genre": "Rock",
+    "styles": [
+      "Hard Rock",
+      "Blues Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/LUDXoTT0k0bB3MaODEh9QZ2nrX_Y602vqCqP4lseybE/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NDk4/NTctMTQwOTczMDg4/Mi05NDIyLmpwZWc.jpeg",
+    "price": 109.93,
+    "stock": 17,
+    "discogsId": "1949857"
+  },
+  {
+    "id": "vinyl-6025044",
+    "title": "Master of Puppets",
+    "artist": "Metallica",
+    "year": 1986,
+    "genre": "Rock",
+    "styles": [
+      "Thrash",
+      "Heavy Metal"
+    ],
+    "coverUrl": "https://i.discogs.com/h_1XLwnh5S564RNdmzAsiIevOwkCu_ZjF0f7xtv4lQM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYwMjUw/NDQtMTQwOTg3NDU1/Ni0zMzg2LmpwZWc.jpeg",
+    "price": 118.73,
+    "stock": 18,
+    "discogsId": "6025044"
+  },
+  {
+    "id": "vinyl-1341431",
+    "title": "The Joshua Tree",
+    "artist": "U2",
+    "year": 1987,
+    "genre": "Rock",
+    "styles": [
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/C8-Haj94tKdA3vvHeWLF8HQ3SPVYr8po_ko_A_hPKto/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNDE0/MzEtMTIxNTE1Mjgz/MC5qcGVn.jpeg",
+    "price": 90.65,
+    "stock": 7,
+    "discogsId": "1341431"
+  },
+  {
+    "id": "vinyl-1874253",
+    "title": "Born to Run",
+    "artist": "Bruce Springsteen",
+    "year": 1975,
+    "genre": "Rock",
+    "styles": [
+      "Pop Rock",
+      "Rock & Roll"
+    ],
+    "coverUrl": "https://i.discogs.com/bQ8dPftmx4rRrHGMXi8i-Vx95cvOvRIzW_pOgqhxZdQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NzQy/NTMtMTU4ODE3NzA1/MS0zMzkwLmpwZWc.jpeg",
+    "price": 93.14,
+    "stock": 15,
+    "discogsId": "1874253"
+  },
+  {
+    "id": "vinyl-526351",
+    "title": "Rumours",
+    "artist": "Fleetwood Mac",
+    "year": 1977,
+    "genre": "Rock",
+    "styles": [
+      "Pop Rock",
+      "Soft Rock",
+      "AOR"
+    ],
+    "coverUrl": "https://i.discogs.com/X2kgbJ7rhk0HNH39Nep8tTD_Fly6pmHk2KR_Lptjk88/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyNjM1/MS0xMjkyMjkzNjg1/LmpwZWc.jpeg",
+    "price": 88.2,
+    "stock": 16,
+    "discogsId": "526351"
+  },
+  {
+    "id": "vinyl-1934367",
+    "title": "Hotel California",
+    "artist": "Eagles",
+    "year": 1976,
+    "genre": "Rock",
+    "styles": [
+      "Classic Rock",
+      "Pop Rock",
+      "Country Rock",
+      "Soft Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/2JRfmUxxKRn1L1g5bJQ3Z7urblnqF2K17zg2SrBzON0/rs:fit/g:sm/q:90/h:600/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MzQz/NjctMTM4MzkwODQz/OC00MTc1LmpwZWc.jpeg",
+    "price": 91.13,
+    "stock": 14,
+    "discogsId": "1934367"
+  },
+  {
+    "id": "vinyl-2163687",
+    "title": "Boston",
+    "artist": "Boston",
+    "year": 1976,
+    "genre": "Rock",
+    "styles": [
+      "Hard Rock",
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/60Ug2eELC7CBYlpYRQw8DpZVs0n5Qj-BLj3IJ_BD_l4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNjM2/ODctMTI2NzQ2NTAx/OC5qcGVn.jpeg",
+    "price": 93.56,
+    "stock": 11,
+    "discogsId": "2163687"
+  },
+  {
+    "id": "vinyl-7492229",
+    "title": "Appetite for Destruction",
+    "artist": "Guns N' Roses",
+    "year": 1987,
+    "genre": "Rock",
+    "styles": [
+      "Hard Rock",
+      "Heavy Metal"
+    ],
+    "coverUrl": "https://i.discogs.com/Lj0CHYaSCmIOrol0NWFwSGEPDASynGJeaS1B1hQ9uQ0/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0OTIy/MjktMTQ4OTQ3ODcy/NS0yMjI0LmpwZWc.jpeg",
+    "price": 83.49,
+    "stock": 5,
+    "discogsId": "7492229"
+  },
+  {
+    "id": "vinyl-7097051",
+    "title": "Nevermind",
+    "artist": "Nirvana",
+    "year": 1991,
+    "genre": "Rock",
+    "styles": [
+      "Alternative Rock",
+      "Grunge"
+    ],
+    "coverUrl": "https://i.discogs.com/uCeQtLv9OSNjC5_AjarCojZNepI9vqcnYeqsImnzXyg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwOTcw/NTEtMTU1NjQ0NDE4/MC03NTA1LmpwZWc.jpeg",
+    "price": 94.72,
+    "stock": 17,
+    "discogsId": "7097051"
+  },
+  {
+    "id": "vinyl-1587168",
+    "title": "OK Computer",
+    "artist": "Radiohead",
+    "year": 1997,
+    "genre": "Rock",
+    "styles": [
+      "Alternative Rock",
+      "Experimental",
+      "Art Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/VnYA9gk2yWIQtPwljiI9I4_d_lXODBY582RquPzs_sg/rs:fit/g:sm/q:90/h:609/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1ODcx/NjgtMTY0NzQ0NTg0/My00ODU0LmpwZWc.jpeg",
+    "price": 92.23,
+    "stock": 8,
+    "discogsId": "1587168"
+  },
+  {
+    "id": "vinyl-1594061",
+    "title": "The Bends",
+    "artist": "Radiohead",
+    "year": 1995,
+    "genre": "Rock",
+    "styles": [
+      "Alternative Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/F1_Y0SRt1wmr_LK9-4XYnyFVHmvBysX1xZLV9ryyvR8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1OTQw/NjEtMTQyOTIzNzM1/NS03MDQ1LmpwZWc.jpeg",
+    "price": 84.8,
+    "stock": 8,
+    "discogsId": "1594061"
+  },
+  {
+    "id": "vinyl-5697791",
+    "title": "Definitely Maybe",
+    "artist": "Oasis",
+    "year": 1994,
+    "genre": "Rock",
+    "styles": [
+      "Alternative Rock",
+      "Britpop"
+    ],
+    "coverUrl": "https://i.discogs.com/p7vAFOaR_hTjKOlV-jivNBx4ODDxcSs5pN9oZ6lpHw4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2OTc3/OTEtMTQxMTA0OTUy/Ni0zMjYwLmpwZWc.jpeg",
+    "price": 89.53,
+    "stock": 7,
+    "discogsId": "5697791"
+  },
+  {
+    "id": "vinyl-6127871",
+    "title": "What's the Story Morning Glory?",
+    "artist": "Oasis",
+    "year": 1995,
+    "genre": "Rock",
+    "styles": [
+      "Britpop"
+    ],
+    "coverUrl": "https://i.discogs.com/aVA62gG7KcEE6lO4TobdpQ_ykCXd3OgtDHvCjclVzI4/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYxMjc4/NzEtMTQ5NDg2NzQz/OC0yNzAxLmpwZWc.jpeg",
+    "price": 83.51,
+    "stock": 17,
+    "discogsId": "6127871"
+  },
+  {
+    "id": "vinyl-1431601",
+    "title": "Blonde on Blonde",
+    "artist": "Bob Dylan",
+    "year": 1966,
+    "genre": "Rock",
+    "styles": [
+      "Folk Rock",
+      "Blues Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/94etNC31PRI2Y48s2soarp3Kjclut__0hGwJtd1F1CA/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MzE2/MDEtMTM4NzE0MTM4/MC04MDg1LmpwZWc.jpeg",
+    "price": 90.27,
+    "stock": 17,
+    "discogsId": "1431601"
+  },
+  {
+    "id": "vinyl-7764708",
+    "title": "Highway 61 Revisited",
+    "artist": "Bob Dylan",
+    "year": 1965,
+    "genre": "Rock",
+    "styles": [
+      "Folk Rock",
+      "Blues Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/WDXI1oI7pHvE9yql9vx-xyic5miAhSQyiQfVtQ-Mtzw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3NjQ3/MDgtMTQ3Mjk0NTMx/MS00MTI0LmpwZWc.jpeg",
+    "price": 88.3,
+    "stock": 9,
+    "discogsId": "7764708"
+  },
+  {
+    "id": "vinyl-1999562",
+    "title": "The Velvet Underground & Nico",
+    "artist": "The Velvet Underground",
+    "year": 1967,
+    "genre": "Rock",
+    "styles": [
+      "Art Rock",
+      "Experimental"
+    ],
+    "coverUrl": "https://i.discogs.com/NaIEF3H4Rh1TV72Hk-7JvL0ttJqEsvVy0MuCOnLUXnE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTk1/NjItMTMyOTI1ODMz/My5qcGVn.jpeg",
+    "price": 84.91,
+    "stock": 17,
+    "discogsId": "1999562"
+  },
+  {
+    "id": "vinyl-1110161",
+    "title": "Plastic Ono Band",
+    "artist": "John Lennon",
+    "year": 1970,
+    "genre": "Rock",
+    "styles": [
+      "Pop Rock",
+      "Art Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/aN7S9ySfT0k607SgrvEIquTvu2ApyoiuOdo2KyboS6M/rs:fit/g:sm/q:90/h:598/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMTAx/NjEtMTM0NjcyNTI1/Mi04MTAzLmpwZWc.jpeg",
+    "price": 81.53,
+    "stock": 15,
+    "discogsId": "1110161"
+  },
+  {
+    "id": "vinyl-892417",
+    "title": "Court and Spark",
+    "artist": "Joni Mitchell",
+    "year": 1974,
+    "genre": "Rock",
+    "styles": [
+      "Soft Rock",
+      "Folk Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/Ss48s_hGw2i5XyrVDtIHNz-FeXE7yMyMmqUuASvoQhE/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg5MjQx/Ny0xNTE5OTU1ODc2/LTg2MzEuanBlZw.jpeg",
+    "price": 98.86,
+    "stock": 5,
+    "discogsId": "892417"
+  },
+  {
+    "id": "vinyl-1044287",
+    "title": "Harvest",
+    "artist": "Neil Young",
+    "year": 1972,
+    "genre": "Rock",
+    "styles": [
+      "Folk Rock",
+      "Country Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/HIG9DTdEHes_xcLLoiYh-VV0yl1SDOwUkieABv6BrUY/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDQy/ODctMTQwMDMyNzM1/OS02OTM1LmpwZWc.jpeg",
+    "price": 82.96,
+    "stock": 13,
+    "discogsId": "1044287"
+  },
+  {
+    "id": "vinyl-2772432",
+    "title": "Kind of Blue",
+    "artist": "Miles Davis",
+    "year": 1959,
+    "genre": "Jazz",
+    "styles": [
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/HocOgI_8yE8Ggm3X0gCbXOy0IjNiP_rNr2a24dizxz4/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3NzI0/MzItMTMwMjg0NjQ4/OC5qcGVn.jpeg",
+    "price": 153.9,
+    "stock": 6,
+    "discogsId": "2772432"
+  },
+  {
+    "id": "vinyl-4923105",
+    "title": "Sketches of Spain",
+    "artist": "Miles Davis",
+    "year": 1960,
+    "genre": "Jazz",
+    "styles": [
+      "Cool Jazz",
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/EGQ6LwXNDJ7azmOWxlRo9WtH8m5s004JTbaz4DL_Wts/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5MjMx/MDUtMTc1NDg4ODQx/MC0zNjA3LmpwZWc.jpeg",
+    "price": 139.01,
+    "stock": 13,
+    "discogsId": "4923105"
+  },
+  {
+    "id": "vinyl-2564538",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "genre": "Jazz",
+    "styles": [
+      "Free Jazz",
+      "Post Bop",
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/I_NiwY25Aur461sQJg4KR-gj4sP4ENSg69YB92EQ1O8/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NjQ1/MzgtMTUxNDU5Njgw/Ni05OTE4LmpwZWc.jpeg",
+    "price": 139.15,
+    "stock": 15,
+    "discogsId": "2564538"
+  },
+  {
+    "id": "vinyl-31684508",
+    "title": "My Favorite Things",
+    "artist": "John Coltrane",
+    "year": 1960,
+    "genre": "Jazz",
+    "styles": [
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/1jo5CNh0oevsICPKyz93qdN2AObmITw8maJFVT1xHUY/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNjg0/NTA4LTE3MjU4MDM3/MTUtNDgzMy5qcGVn.jpeg",
+    "price": 130.13,
+    "stock": 6,
+    "discogsId": "31684508"
+  },
+  {
+    "id": "vinyl-6536984",
+    "title": "Giant Steps",
+    "artist": "John Coltrane",
+    "year": 1960,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/EuqJKP4X-MA8JdBeMDIaNqAvqSCe3rp2i6H6RAJ32v4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MzY5/ODQtMTY4Mjc5Mzc5/NS04MTkyLmpwZWc.jpeg",
+    "price": 126.11,
+    "stock": 5,
+    "discogsId": "6536984"
+  },
+  {
+    "id": "vinyl-18150907",
+    "title": "Moanin'",
+    "artist": "Art Blakey",
+    "year": 1958,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/MkycIb8asg-Qpx1M7rImg_GV11wgkSbDlZLFAlaIw-U/rs:fit/g:sm/q:90/h:587/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MTUw/OTA3LTE3NTkzNzY2/MTItMjc4My5qcGVn.jpeg",
+    "price": 105.4,
+    "stock": 16,
+    "discogsId": "18150907"
+  },
+  {
+    "id": "vinyl-2055086",
+    "title": "Getz/Gilberto",
+    "artist": "Stan Getz & João Gilberto",
+    "year": 1964,
+    "genre": "Jazz",
+    "styles": [
+      "Bossa Nova",
+      "Cool Jazz"
+    ],
+    "coverUrl": "https://i.discogs.com/Yy_dsJo8s4brqTdNNYqcUK6p8wEa8JJwea1LqKh4MGY/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwNTUw/ODYtMTUwNDU1NzI0/NC0yNzUwLmpwZWc.jpeg",
+    "price": 106.34,
+    "stock": 8,
+    "discogsId": "2055086"
+  },
+  {
+    "id": "vinyl-3563179",
+    "title": "Chet Baker Sings",
+    "artist": "Chet Baker",
+    "year": 1954,
+    "genre": "Jazz",
+    "styles": [
+      "Cool Jazz"
+    ],
+    "coverUrl": "https://i.discogs.com/JTfdkbpvYDsFvswEOtsfsYBafowkU1XinZV81OVuTOs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NjMx/NzktMTU5NjU2MTI3/OC01MzMzLmpwZWc.jpeg",
+    "price": 110.39,
+    "stock": 5,
+    "discogsId": "3563179"
+  },
+  {
+    "id": "vinyl-16033176",
+    "title": "Ballads",
+    "artist": "John Coltrane",
+    "year": 1962,
+    "genre": "Jazz",
+    "styles": [
+      "Modal",
+      "Cool Jazz"
+    ],
+    "coverUrl": "https://i.discogs.com/xF4rAR30i3JaChniMzV9QbQ1IHc-koIak8VB0X0z3Eg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDMz/MTc2LTE2OTgwOTEy/MzItNDA3Ni5wbmc.jpeg",
+    "price": 133.12,
+    "stock": 8,
+    "discogsId": "16033176"
+  },
+  {
+    "id": "vinyl-1040069",
+    "title": "Impressions",
+    "artist": "John Coltrane",
     "year": 1963,
     "genre": "Jazz",
-    "styles": ["Jazz", "Trio", "Ballad"],
-    "coverUrl": "https://via.placeholder.com/300x300?text=Autumn+Leaves",
-    "price": 99.99,
+    "styles": [
+      "Free Jazz",
+      "Post Bop",
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/tjrVUwX4cPDF9UrymgiYEMGOOUI2iUz5nISsIFewEy4/rs:fit/g:sm/q:90/h:600/w:574/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDAw/NjktMTM3ODkwMTY4/Ni00NzMwLmpwZWc.jpeg",
+    "price": 135.34,
+    "stock": 10,
+    "discogsId": "1040069"
+  },
+  {
+    "id": "vinyl-1112246",
+    "title": "The In Crowd",
+    "artist": "Ramsey Lewis Trio",
+    "year": 1965,
+    "genre": "Jazz",
+    "styles": [
+      "Soul-Jazz"
+    ],
+    "coverUrl": "https://i.discogs.com/NzbZbuF22ErFydP_HF0rejnQNiYWMNGVPv2NOm2PoeQ/rs:fit/g:sm/q:90/h:524/w:544/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMTIy/NDYtMTMyNTM1NTkz/Mi5qcGVn.jpeg",
+    "price": 107,
+    "stock": 17,
+    "discogsId": "1112246"
+  },
+  {
+    "id": "vinyl-20316430",
+    "title": "Maiden Voyage",
+    "artist": "Herbie Hancock",
+    "year": 1965,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop",
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/C_gmVENJa3TxViL2Im1MvunxpPyStAQseGGQe7mjQCw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMzE2/NDMwLTE2MzgyODcz/MTYtNzM2NS5qcGVn.jpeg",
+    "price": 95.14,
     "stock": 5,
-    "discogsId": "15"
+    "discogsId": "20316430"
+  },
+  {
+    "id": "vinyl-4017117",
+    "title": "Milt Jackson and Thelonious Monk",
+    "artist": "Thelonious Monk",
+    "year": 1957,
+    "genre": "Jazz",
+    "styles": [
+      "Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/t6uzPU7Ht0IdIRc6MQDv7C16qk-wS0a4eizfcnuSTCY/rs:fit/g:sm/q:90/h:497/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQwMTcx/MTctMTQwOTM1MDE1/My03MTQ3LmpwZWc.jpeg",
+    "price": 116.24,
+    "stock": 8,
+    "discogsId": "4017117"
+  },
+  {
+    "id": "vinyl-8053604",
+    "title": "Lil' Darling",
+    "artist": "Oscar Peterson Trio",
+    "year": 1957,
+    "genre": "Jazz",
+    "styles": [
+      "Bop",
+      "Swing"
+    ],
+    "coverUrl": "https://i.discogs.com/Sm_KMAYP5sXXNF2aVhieZcyxS_0NcI4JOCJ-aaz3yrs/rs:fit/g:sm/q:90/h:524/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwNTM2/MDQtMTQ1NDI1MDc3/OC03MTI0LmpwZWc.jpeg",
+    "price": 101.94,
+    "stock": 17,
+    "discogsId": "8053604"
+  },
+  {
+    "id": "vinyl-23172488",
+    "title": "Phineas Newborn Jr",
+    "artist": "Phineas Newborn",
+    "year": 1956,
+    "genre": "Jazz",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/MWTdKHBxonGGR7RT8BMvdUVKGff99ZbOyKLptgBLvGk/rs:fit/g:sm/q:90/h:610/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMTcy/NDg4LTE2NTIxNTAz/NTMtODk2MC5qcGVn.jpeg",
+    "price": 105.41,
+    "stock": 7,
+    "discogsId": "23172488"
+  },
+  {
+    "id": "vinyl-13527651",
+    "title": "Red",
+    "artist": "Wes Montgomery",
+    "year": 1964,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/AKA_Nsw9A7CWEcLgdoRhSAwtIcZVvQSSo7rRdkOle-s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNTI3/NjUxLTE2NDA3MDQz/MDItOTcxOC5qcGVn.jpeg",
+    "price": 105.44,
+    "stock": 8,
+    "discogsId": "13527651"
+  },
+  {
+    "id": "vinyl-2158968",
+    "title": "Full House",
+    "artist": "Wes Montgomery",
+    "year": 1962,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/O--iN2Q79sOrvSOF08uwMwp7b5YcYFA5xuPWPkNS2jo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNTg5/NjgtMTc3NTQ5ODcy/MS02ODMzLmpwZWc.jpeg",
+    "price": 105.96,
+    "stock": 5,
+    "discogsId": "2158968"
+  },
+  {
+    "id": "vinyl-3056887",
+    "title": "Footprints",
+    "artist": "Bill Evans",
+    "year": 1966,
+    "genre": "Jazz",
+    "styles": [
+      "Post Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/fI5aq_2a0kvx3MptC1etK9zB648Ifk39fOT3XYQ23kY/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwNTY4/ODctMTMxMzc0MjI0/My5qcGVn.jpeg",
+    "price": 109.66,
+    "stock": 10,
+    "discogsId": "3056887"
+  },
+  {
+    "id": "vinyl-3726617",
+    "title": "Sunday at the Village Vanguard",
+    "artist": "Bill Evans",
+    "year": 1961,
+    "genre": "Jazz",
+    "styles": [
+      "Post Bop",
+      "Cool Jazz"
+    ],
+    "coverUrl": "https://i.discogs.com/UxpyXER1vYHCWWP1EizoAadA6FAnEPN5PgrqeVIOVCU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MjY2/MTctMTQwMDYyMjUz/Ny01MjI0LmpwZWc.jpeg",
+    "price": 102.44,
+    "stock": 15,
+    "discogsId": "3726617"
+  },
+  {
+    "id": "vinyl-6995975",
+    "title": "Cannonball Adderley Quintet in San Francisco",
+    "artist": "Cannonball Adderley",
+    "year": 1959,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/_AJSCeo4pdBrYjJPUOQJes5xzTBjugG1orbddBuOLlY/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5OTU5/NzUtMTUxMzU0ODA5/OC0yODk1LmpwZWc.jpeg",
+    "price": 104.13,
+    "stock": 11,
+    "discogsId": "6995975"
+  },
+  {
+    "id": "vinyl-17355181",
+    "title": "Somethin' Else",
+    "artist": "Cannonball Adderley",
+    "year": 1958,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop",
+      "Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/CnH5p4LgS6O0c_phFr_h-B5L4fyC8GR55iGuesjn7C8/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MzU1/MTgxLTE3MDk0NzMx/NzMtNjkwMC5qcGVn.jpeg",
+    "price": 90.51,
+    "stock": 7,
+    "discogsId": "17355181"
+  },
+  {
+    "id": "vinyl-8691239",
+    "title": "Morgan",
+    "artist": "Lee Morgan",
+    "year": 1965,
+    "genre": "Jazz",
+    "styles": [
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/vx_7HgrqXbL6qlt4T1aByywWODgEAFKOh1R0fWe4ZuE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2OTEy/MzktMTQ2NjY5ODg5/MS0zMDQwLmpwZWc.jpeg",
+    "price": 100.93,
+    "stock": 18,
+    "discogsId": "8691239"
+  },
+  {
+    "id": "vinyl-16312236",
+    "title": "The Sidewinder",
+    "artist": "Lee Morgan",
+    "year": 1963,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/uSGmv4Iei47c3rsG9311y2xryzXZRUEfVxzMNKc1JR8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MzEy/MjM2LTE2MDcwMDI1/MjktMTEwNy5qcGVn.jpeg",
+    "price": 93.54,
+    "stock": 11,
+    "discogsId": "16312236"
+  },
+  {
+    "id": "vinyl-34710609",
+    "title": "Wayne's Blues",
+    "artist": "Wayne Shorter",
+    "year": 1960,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/egP2x677P1WsCIJ1fC74Sp1yrkBLtsn6QV5LstGK_q4/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0NzEw/NjA5LTE3NTQxMzQ2/NTctMzU2OC5qcGVn.jpeg",
+    "price": 95.7,
+    "stock": 5,
+    "discogsId": "34710609"
+  },
+  {
+    "id": "vinyl-28940779",
+    "title": "Night Dreamer",
+    "artist": "Wayne Shorter",
+    "year": 1964,
+    "genre": "Jazz",
+    "styles": [
+      "Hard Bop",
+      "Post Bop"
+    ],
+    "coverUrl": "https://i.discogs.com/hYwZnhArVBG0SZwhPAxxoXirBZ7IEIX8YZ-IASDDyJs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4OTQw/Nzc5LTE3MDAyMTkz/NDktOTMxOS5qcGVn.jpeg",
+    "price": 97.55,
+    "stock": 8,
+    "discogsId": "28940779"
+  },
+  {
+    "id": "vinyl-35493160",
+    "title": "Incognito",
+    "artist": "Roy Haynes",
+    "year": 1966,
+    "genre": "Jazz",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/8GTPxwceMN9Hu0G4NQTKWZCHNpOIU2PVWvpOp3AeIZ0/rs:fit/g:sm/q:90/h:530/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NDkz/MTYwLTE3NjE1ODE0/NzUtNDI4OC5qcGVn.jpeg",
+    "price": 91.65,
+    "stock": 6,
+    "discogsId": "35493160"
+  },
+  {
+    "id": "vinyl-3506024",
+    "title": "Freedom Jazz Dance",
+    "artist": "Ornette Coleman",
+    "year": 1965,
+    "genre": "Jazz",
+    "styles": [
+      "Bop",
+      "Post Bop",
+      "Fusion",
+      "Dixieland",
+      "Avant-garde Jazz",
+      "Modal"
+    ],
+    "coverUrl": "https://i.discogs.com/t1GtM6G1lEWz5K9rXPFm1q4lvER6fz9jnxdHQDWcVks/rs:fit/g:sm/q:90/h:410/w:336/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MDYw/MjQtMTM3ODE0NDQw/MS0xNzA1LmpwZWc.jpeg",
+    "price": 96.95,
+    "stock": 19,
+    "discogsId": "3506024"
+  },
+  {
+    "id": "vinyl-24779189",
+    "title": "The Shape of Jazz to Come",
+    "artist": "Ornette Coleman",
+    "year": 1959,
+    "genre": "Jazz",
+    "styles": [
+      "Free Jazz"
+    ],
+    "coverUrl": "https://i.discogs.com/oShjW1xLzJAKimjBCAk2kUCB4RoB3QAIWLbCiBvJMOg/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0Nzc5/MTg5LTE2NjU1MDcx/MjktNjQzNi5qcGVn.jpeg",
+    "price": 95.32,
+    "stock": 8,
+    "discogsId": "24779189"
+  },
+  {
+    "id": "vinyl-2911293",
+    "title": "Thriller",
+    "artist": "Michael Jackson",
+    "year": 1982,
+    "genre": "Pop",
+    "styles": [
+      "Contemporary R&B",
+      "Disco",
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/X0i1NYuaGTA3LsiyysmL-w2Nmj7Lv7mUqUvRMWMN884/rs:fit/g:sm/q:90/h:630/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTEy/OTMtMTUxNjE0NDE1/NC01NDk5LmpwZWc.jpeg",
+    "price": 125.19,
+    "stock": 17,
+    "discogsId": "2911293"
+  },
+  {
+    "id": "vinyl-247822",
+    "title": "Bad",
+    "artist": "Michael Jackson",
+    "year": 1987,
+    "genre": "Pop",
+    "styles": [
+      "Pop Rock",
+      "Soul",
+      "Funk",
+      "Dance-pop",
+      "Synth-pop",
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/JrpCez7Fc2TO0bU2WHkEETLFopy9d-AKAEPkrsmH7Kw/rs:fit/g:sm/q:90/h:569/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0Nzgy/Mi0xNjA3OTYyOTY4/LTE1NDAuanBlZw.jpeg",
+    "price": 124.96,
+    "stock": 9,
+    "discogsId": "247822"
+  },
+  {
+    "id": "vinyl-194021",
+    "title": "Purple Rain",
+    "artist": "Prince",
+    "year": 1984,
+    "genre": "Pop",
+    "styles": [
+      "Funk",
+      "Minneapolis Sound",
+      "Pop Rock",
+      "Soundtrack"
+    ],
+    "coverUrl": "https://i.discogs.com/mSIjl1G4gAdx2xw9iLG1fBmNPLz_5GNo0bLqeWyDMh4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NDAy/MS0xMzM1NDAwMjg5/LmpwZWc.jpeg",
+    "price": 120.22,
+    "stock": 11,
+    "discogsId": "194021"
+  },
+  {
+    "id": "vinyl-893164",
+    "title": "Sign O' the Times",
+    "artist": "Prince",
+    "year": 1987,
+    "genre": "Pop",
+    "styles": [
+      "Minneapolis Sound",
+      "Funk",
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/VMVZMjsgXzOILe1Ajzcveglz34MtyXfnSEdJ0nwLKrc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg5MzE2/NC0xNDExNTA3MzUz/LTQzMDIuanBlZw.jpeg",
+    "price": 117.31,
+    "stock": 16,
+    "discogsId": "893164"
+  },
+  {
+    "id": "vinyl-113105",
+    "title": "Like a Virgin",
+    "artist": "Madonna",
+    "year": 1984,
+    "genre": "Pop",
+    "styles": [
+      "Dance-pop",
+      "Synth-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/DMyjS0FcczFey05Ida1rliO-nAN1j6lE1CSiUtht38M/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMzEw/NS0xMzcxNzY0OTIz/LTYwMDkuanBlZw.jpeg",
+    "price": 100.91,
+    "stock": 8,
+    "discogsId": "113105"
+  },
+  {
+    "id": "vinyl-116237",
+    "title": "Like a Prayer",
+    "artist": "Madonna",
+    "year": 1989,
+    "genre": "Pop",
+    "styles": [
+      "Synth-pop",
+      "Dance-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/aB4LeOcyO015bCbFJ02ap3qrE71aHY0n6vX5ghNI-KE/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNjIz/Ny0xNzI3OTUxMTY3/LTcwMTkuanBlZw.jpeg",
+    "price": 112.05,
+    "stock": 6,
+    "discogsId": "116237"
+  },
+  {
+    "id": "vinyl-8162188",
+    "title": "Ziggy Stardust and the Spiders from Mars",
+    "artist": "David Bowie",
+    "year": 1972,
+    "genre": "Pop",
+    "styles": [
+      "Glam",
+      "Art Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/9JCin7Zj5m1DG4de-SnowglKx_nDZm1jUEU78Jqrh7s/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgxNjIx/ODgtMTQ1NjY3NjQy/MC0xNjU4LmpwZWc.jpeg",
+    "price": 97.61,
+    "stock": 15,
+    "discogsId": "8162188"
+  },
+  {
+    "id": "vinyl-11092658",
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "year": 1970,
+    "genre": "Pop",
+    "styles": [
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/qGv_yxNVEWq5jqNHzoU2qrVKmMsPR0aLMNOg8pGQHBs/rs:fit/g:sm/q:90/h:365/w:350/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMDky/NjU4LTE1MDk3MjQ2/ODctODk1OC5qcGVn.jpeg",
+    "price": 135.04,
+    "stock": 7,
+    "discogsId": "11092658"
+  },
+  {
+    "id": "vinyl-630617",
+    "title": "Goodbye Yellow Brick Road",
+    "artist": "Elton John",
+    "year": 1973,
+    "genre": "Pop",
+    "styles": [
+      "Pop Rock",
+      "Classic Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/RyvrHhLHR99QOIkMn5YnlolK1mgIY9yOSXj73jmnDX4/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYzMDYx/Ny0xNzcxMDk5NzMx/LTc5OTguanBlZw.jpeg",
+    "price": 108.96,
+    "stock": 18,
+    "discogsId": "630617"
+  },
+  {
+    "id": "vinyl-223419",
+    "title": "Innervisions",
+    "artist": "Stevie Wonder",
+    "year": 1973,
+    "genre": "Pop",
+    "styles": [
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/QheRjIVbKLUXQevjMJx1qzckmLgtpjGHCtWbD1_Ty3Y/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMzQx/OS0xNjY3MjU3OTcz/LTMyNzQuanBlZw.jpeg",
+    "price": 99.46,
+    "stock": 16,
+    "discogsId": "223419"
+  },
+  {
+    "id": "vinyl-266650",
+    "title": "Songs in the Key of Life",
+    "artist": "Stevie Wonder",
+    "year": 1976,
+    "genre": "Pop",
+    "styles": [
+      "Soul",
+      "Funk",
+      "Fusion",
+      "Jazz-Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/cmalBxXo_YdO90ufVWF7sBjqvA6H4dkbTagkhkMbSZk/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NjY1/MC0xNDkxMDEwNTM4/LTcyNzUuanBlZw.jpeg",
+    "price": 97.53,
+    "stock": 13,
+    "discogsId": "266650"
+  },
+  {
+    "id": "vinyl-25500877",
+    "title": "Blonde",
+    "artist": "Frank Ocean",
+    "year": 2016,
+    "genre": "Pop",
+    "styles": [
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/zMe1fzwVZTbfBimS0hONvRN8D0T5GgNXJ4lfxbIm8rI/rs:fit/g:sm/q:90/h:566/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NTAw/ODc3LTE2NzQ3Nzgy/MzgtMjgxMi5qcGVn.jpeg",
+    "price": 79.37,
+    "stock": 16,
+    "discogsId": "25500877"
+  },
+  {
+    "id": "vinyl-18717352",
+    "title": "Take Me Home",
+    "artist": "One Direction",
+    "year": 2012,
+    "genre": "Pop",
+    "styles": [
+      "Ballad",
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/NA1wXTYRZbwzkhANzJAfnpYp1g0hXsfeaTHiNCySUSw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NzE3/MzUyLTE2MjcxNzQ5/OTItMjg0Ni5qcGVn.jpeg",
+    "price": 80.83,
+    "stock": 7,
+    "discogsId": "18717352"
+  },
+  {
+    "id": "vinyl-7748058",
+    "title": "25",
+    "artist": "Adele",
+    "year": 2015,
+    "genre": "Pop",
+    "styles": [
+      "Ballad",
+      "Neo Soul",
+      "Piano Blues"
+    ],
+    "coverUrl": "https://i.discogs.com/8Q90AEv3raXlfTkfbVMMeQOGrEEwC5Cq8rB9-jUapkI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3NDgw/NTgtMTUwMDYzNjk4/Mi04Mjc5LmpwZWc.jpeg",
+    "price": 84.53,
+    "stock": 12,
+    "discogsId": "7748058"
+  },
+  {
+    "id": "vinyl-28638091",
+    "title": "1989",
+    "artist": "Taylor Swift",
+    "year": 2014,
+    "genre": "Pop",
+    "styles": [
+      "Synth-pop",
+      "Ballad",
+      "Pop Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/u2oar7eGFfQT4-HRra4zaqCHLgCp409254OxKwHCTVA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NjM4/MDkxLTE3NjA0NTYx/NzgtNTU1MC5qcGVn.jpeg",
+    "price": 75.98,
+    "stock": 11,
+    "discogsId": "28638091"
+  },
+  {
+    "id": "vinyl-11150838",
+    "title": "CTRL",
+    "artist": "SZA",
+    "year": 2017,
+    "genre": "Pop",
+    "styles": [
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/hR5dMnSuucmoGS4S5UL-J3sKSCMeTLiRVArI-MZTWdw/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMTUw/ODM4LTE1MTU3Nzg1/OTMtMzQ3NS5qcGVn.jpeg",
+    "price": 80.21,
+    "stock": 6,
+    "discogsId": "11150838"
+  },
+  {
+    "id": "vinyl-10781508",
+    "title": "Lemonade",
+    "artist": "Beyoncé",
+    "year": 2016,
+    "genre": "Pop",
+    "styles": [
+      "Soul",
+      "Neo Soul",
+      "Electro",
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/G19GqAxwygvnQ02B8T67RTqiiP8GysQITU5TABz0LY4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNzgx/NTA4LTE1MDgyNzk1/MTItOTY4MS5qcGVn.jpeg",
+    "price": 73.14,
+    "stock": 13,
+    "discogsId": "10781508"
+  },
+  {
+    "id": "vinyl-26058199",
+    "title": "ANTI",
+    "artist": "Rihanna",
+    "year": 2016,
+    "genre": "Pop",
+    "styles": [
+      "Contemporary R&B",
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/wOLY8To_9e5wgaDqaCT-0YAErNMrph9e_YLQwfb42AY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MDU4/MTk5LTE2NzY3NTc3/MjAtNTU0MC5qcGVn.jpeg",
+    "price": 82.2,
+    "stock": 6,
+    "discogsId": "26058199"
+  },
+  {
+    "id": "vinyl-2448178",
+    "title": "Teenage Dream",
+    "artist": "Katy Perry",
+    "year": 2010,
+    "genre": "Pop",
+    "styles": [
+      "Synth-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/A7DNTd2HJ_3SM3rB_0NOh99plJ7H6NkR2B3iKRognGc/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0NDgx/NzgtMTMwNjAyODgy/MC5qcGVn.jpeg",
+    "price": 75.59,
+    "stock": 12,
+    "discogsId": "2448178"
+  },
+  {
+    "id": "vinyl-10099531",
+    "title": "Loud",
+    "artist": "Rihanna",
+    "year": 2010,
+    "genre": "Pop",
+    "styles": [
+      "Contemporary R&B",
+      "Dance-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/hxz7VcgVvSm0TEfYu6h7zGP24RVnELx8pVLRKDUjtGI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMDk5/NTMxLTE0OTU5NTkz/OTQtNzY4MS5qcGVn.jpeg",
+    "price": 76.72,
+    "stock": 10,
+    "discogsId": "10099531"
+  },
+  {
+    "id": "vinyl-14855511",
+    "title": "Kaleidoscope",
+    "artist": "Kelis",
+    "year": 1999,
+    "genre": "Pop",
+    "styles": [
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/6fKTnI71HdIwtqPgJt8qfguHpbxeZEurpbJxUej9X0w/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODU1/NTExLTE2NDUyMzE0/MDktOTUzNi5qcGVn.jpeg",
+    "price": 84.75,
+    "stock": 5,
+    "discogsId": "14855511"
+  },
+  {
+    "id": "vinyl-25498318",
+    "title": "All the Way... A Collection",
+    "artist": "Usher",
+    "year": 2000,
+    "genre": "Pop",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/DmM3UQ5YjqUzFw1NGbehsVfttuHQgNXY23UZ3kpXRCo/rs:fit/g:sm/q:90/h:567/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NDk4/MzE4LTE2NzEzNDk1/NTQtNjk1MC5qcGVn.jpeg",
+    "price": 79.12,
+    "stock": 7,
+    "discogsId": "25498318"
+  },
+  {
+    "id": "vinyl-1691381",
+    "title": "The Fame",
+    "artist": "Lady Gaga",
+    "year": 2008,
+    "genre": "Pop",
+    "styles": [
+      "Electro",
+      "Synth-pop",
+      "Europop",
+      "Dance-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/sB2Gc863Mgy7oUJAB3Rht7II_ZvG2480Hao5j8PFqKs/rs:fit/g:sm/q:90/h:604/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2OTEz/ODEtMTQxMTQxNzQ0/NS01NjIzLmpwZWc.jpeg",
+    "price": 78.62,
+    "stock": 10,
+    "discogsId": "1691381"
+  },
+  {
+    "id": "vinyl-2915929",
+    "title": "Born This Way",
+    "artist": "Lady Gaga",
+    "year": 2011,
+    "genre": "Pop",
+    "styles": [
+      "Synth-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/iOsXDCEq8QccRTpecUBHIo6rzVlOV8d57w-xXk3Y27A/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTU5/MjktMTMxMzg0Mzc2/OC5qcGVn.jpeg",
+    "price": 81.37,
+    "stock": 7,
+    "discogsId": "2915929"
+  },
+  {
+    "id": "vinyl-10654633",
+    "title": "Dua Lipa",
+    "artist": "Dua Lipa",
+    "year": 2017,
+    "genre": "Pop",
+    "styles": [
+      "Synth-pop",
+      "Contemporary R&B",
+      "Ballad"
+    ],
+    "coverUrl": "https://i.discogs.com/tfzM_RmBSEoE6H_MjbRUlCWgwfsGDcJzuPz9Ba9g8OM/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNjU0/NjMzLTE1NTMxMTY0/NzctMTk1Mi5qcGVn.jpeg",
+    "price": 86.38,
+    "stock": 8,
+    "discogsId": "10654633"
+  },
+  {
+    "id": "vinyl-15453266",
+    "title": "Future Nostalgia",
+    "artist": "Dua Lipa",
+    "year": 2020,
+    "genre": "Pop",
+    "styles": [
+      "Dance-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/EfJ5HzCstwqy-3WJRmpC_x6qMfYtsJOcUk9xA_w2Uv0/rs:fit/g:sm/q:90/h:587/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NDUz/MjY2LTE2MTU1ODEz/ODQtODg3Mi5qcGVn.jpeg",
+    "price": 81.3,
+    "stock": 16,
+    "discogsId": "15453266"
+  },
+  {
+    "id": "vinyl-24600890",
+    "title": "Renaissance",
+    "artist": "Beyoncé",
+    "year": 2022,
+    "genre": "Pop",
+    "styles": [
+      "Ballroom",
+      "House",
+      "Dance-pop",
+      "Contemporary R&B",
+      "Hip-House"
+    ],
+    "coverUrl": "https://i.discogs.com/IChfdfyax5z8kMZgi3ThGEdfOme5zmETFNhyiOsUAGA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0NjAw/ODkwLTE3MjY2OTk5/NzUtMTQyNi5qcGVn.jpeg",
+    "price": 80.08,
+    "stock": 19,
+    "discogsId": "24600890"
+  },
+  {
+    "id": "vinyl-24890252",
+    "title": "Midnights",
+    "artist": "Taylor Swift",
+    "year": 2022,
+    "genre": "Pop",
+    "styles": [
+      "Electro",
+      "Synth-pop",
+      "Vocal",
+      "Downtempo"
+    ],
+    "coverUrl": "https://i.discogs.com/sogKgv4I7vwpDxfb5QcyfCL15EyfUo-5Bbj314JDWP8/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODkw/MjUyLTE2NjYzMDM3/NDktMzAwMC5qcGVn.jpeg",
+    "price": 72.86,
+    "stock": 15,
+    "discogsId": "24890252"
+  },
+  {
+    "id": "vinyl-14401235",
+    "title": "Lover",
+    "artist": "Taylor Swift",
+    "year": 2019,
+    "genre": "Pop",
+    "styles": [
+      "Synth-pop",
+      "Ballad",
+      "Vocal"
+    ],
+    "coverUrl": "https://i.discogs.com/AtDFDg1_gZyjv16Ysg_boeOi-5prd9ISFDVizTGfGY4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NDAx/MjM1LTE2ODI0NjY5/ODMtOTU5NC5qcGVn.jpeg",
+    "price": 85.69,
+    "stock": 6,
+    "discogsId": "14401235"
+  },
+  {
+    "id": "vinyl-16190187",
+    "title": "folklore",
+    "artist": "Taylor Swift",
+    "year": 2020,
+    "genre": "Pop",
+    "styles": [
+      "Folk",
+      "Acoustic",
+      "Ballad"
+    ],
+    "coverUrl": "https://i.discogs.com/uLaXVFOhUrlDBRMOli1AT2Szl21npnVEFbzA5_vv-aU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MTkw/MTg3LTE3MTg0Mjkx/NjctNDAwNi5qcGVn.jpeg",
+    "price": 82.14,
+    "stock": 7,
+    "discogsId": "16190187"
+  },
+  {
+    "id": "vinyl-494369",
+    "title": "Oxygène",
+    "artist": "Jean-Michel Jarre",
+    "year": 1976,
+    "genre": "Electronic",
+    "styles": [
+      "Berlin-School",
+      "Ambient"
+    ],
+    "coverUrl": "https://i.discogs.com/tS7LGQGUODXMWgaWqdDDZHD59cbWvK5nA-RvlVujaTU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5NDM2/OS0xMTcxMzg1NDU4/LmpwZWc.jpeg",
+    "price": 77.43,
+    "stock": 10,
+    "discogsId": "494369"
+  },
+  {
+    "id": "vinyl-122268",
+    "title": "Équinoxe",
+    "artist": "Jean-Michel Jarre",
+    "year": 1978,
+    "genre": "Electronic",
+    "styles": [
+      "Experimental",
+      "Ambient",
+      "Synth-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/iSW8KlpE_RypaDeJHgxr-7x12hcvuwxcuaqlLGM9M5k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMjI2/OC0xMjA5NzA5MDY3/LmpwZWc.jpeg",
+    "price": 77.53,
+    "stock": 6,
+    "discogsId": "122268"
+  },
+  {
+    "id": "vinyl-15159",
+    "title": "Autobahn",
+    "artist": "Kraftwerk",
+    "year": 1974,
+    "genre": "Electronic",
+    "styles": [
+      "Krautrock",
+      "Experimental"
+    ],
+    "coverUrl": "https://i.discogs.com/y5N0vrYWgKccXEPYMnNJLKjVzwDalY7wwPEGwIx-iCE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTU5/LTE0MzgwMzU0OTQt/MTYxMS5qcGVn.jpeg",
+    "price": 107.75,
+    "stock": 9,
+    "discogsId": "15159"
+  },
+  {
+    "id": "vinyl-26133",
+    "title": "The Robots",
+    "artist": "Kraftwerk",
+    "year": 1978,
+    "genre": "Electronic",
+    "styles": [
+      "Techno",
+      "Electro"
+    ],
+    "coverUrl": "https://i.discogs.com/Yvq0L1D6dGQOTWZ-q1Rn6PydqJB28RwHdbPaWHrhDro/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MTMz/LTEzNDQ3NTg4ODEt/MjQyMS5qcGVn.jpeg",
+    "price": 117.13,
+    "stock": 14,
+    "discogsId": "26133"
+  },
+  {
+    "id": "vinyl-2879",
+    "title": "Discovery",
+    "artist": "Daft Punk",
+    "year": 2001,
+    "genre": "Electronic",
+    "styles": [
+      "Disco",
+      "House",
+      "Electro",
+      "French House"
+    ],
+    "coverUrl": "https://i.discogs.com/RsXfd7bN5NgcB-kUPIRoYdZ6uOjN_yybd1-qospDq-c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4Nzkt/MTc4ODc5NTYwNS0y/OTc4LmpwZWc.jpeg",
+    "price": 95.09,
+    "stock": 15,
+    "discogsId": "2879"
+  },
+  {
+    "id": "vinyl-236605",
+    "title": "Homework",
+    "artist": "Daft Punk",
+    "year": 1997,
+    "genre": "Electronic",
+    "styles": [
+      "House",
+      "Techno",
+      "Disco",
+      "Electro",
+      "French House"
+    ],
+    "coverUrl": "https://i.discogs.com/TDewIv-a8M9cx0W8odZiKHXM6x4o9CCBE2rVuBUIpog/rs:fit/g:sm/q:90/h:574/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjYw/NS0xNDkyODUzODYy/LTI1MjguanBlZw.jpeg",
+    "price": 110.81,
+    "stock": 6,
+    "discogsId": "236605"
+  },
+  {
+    "id": "vinyl-5006908",
+    "title": "Music Has the Right to Children",
+    "artist": "Boards of Canada",
+    "year": 1998,
+    "genre": "Electronic",
+    "styles": [
+      "IDM",
+      "Ambient"
+    ],
+    "coverUrl": "https://i.discogs.com/8R1pK_WHrFD56W4XlJAAAQilpQ0pS95Fm8s9F2oC7Fo/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwMDY5/MDgtMTUwMzkzNzYy/Ny0xNzgwLmpwZWc.jpeg",
+    "price": 102.52,
+    "stock": 15,
+    "discogsId": "5006908"
+  },
+  {
+    "id": "vinyl-4985843",
+    "title": "Geogaddi",
+    "artist": "Boards of Canada",
+    "year": 2002,
+    "genre": "Electronic",
+    "styles": [
+      "IDM",
+      "Ambient"
+    ],
+    "coverUrl": "https://i.discogs.com/1JLFQKSY7x6AiWdyzANu4D7W-dDgA4W2sBWEZwkQNkg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5ODU4/NDMtMTc0NTAwODQ5/Ni04ODM5LnBuZw.jpeg",
+    "price": 102.33,
+    "stock": 15,
+    "discogsId": "4985843"
+  },
+  {
+    "id": "vinyl-17164261",
+    "title": "Selected Ambient Works 85-92",
+    "artist": "Aphex Twin",
+    "year": 1992,
+    "genre": "Electronic",
+    "styles": [
+      "IDM",
+      "Techno",
+      "Electro",
+      "Experimental",
+      "Ambient"
+    ],
+    "coverUrl": "https://i.discogs.com/x3Q_ZhnFrM6PLhhNX1LE4qV25bIktt1grkYwVzP_RW4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MTY0/MjYxLTE3NDkzMzAy/MTEtMTExNC5wbmc.jpeg",
+    "price": 94.59,
+    "stock": 13,
+    "discogsId": "17164261"
+  },
+  {
+    "id": "vinyl-3666",
+    "title": "Windowlicker",
+    "artist": "Aphex Twin",
+    "year": 1999,
+    "genre": "Electronic",
+    "styles": [
+      "Abstract",
+      "Electro",
+      "Experimental",
+      "Ambient",
+      "IDM"
+    ],
+    "coverUrl": "https://i.discogs.com/a03QIxsTeY7K54iG-eGA-7WDOsNoMTAJRwdCqIlbp9M/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NjYt/MTQ3MzQ4Nzc5My03/MDA0LmpwZWc.jpeg",
+    "price": 97.14,
+    "stock": 12,
+    "discogsId": "3666"
+  },
+  {
+    "id": "vinyl-11703311",
+    "title": "You've Come a Long Way, Baby",
+    "artist": "Fatboy Slim",
+    "year": 1998,
+    "genre": "Electronic",
+    "styles": [
+      "Big Beat"
+    ],
+    "coverUrl": "https://i.discogs.com/sYElFOteUNw6te-WliUxBcZOx35NyLqMsb_TSWc_DNg/rs:fit/g:sm/q:90/h:611/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzAz/MzExLTE1MjA5NDUx/NTQtMjE2OS5qcGVn.jpeg",
+    "price": 87.05,
+    "stock": 14,
+    "discogsId": "11703311"
+  },
+  {
+    "id": "vinyl-14225762",
+    "title": "Immunity",
+    "artist": "Clairo",
+    "year": 2017,
+    "genre": "Electronic",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/4FrFdkRVDG79XHb5x8WiGH4fsZlQgjkUOgGUH7I5XII/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MjI1/NzYyLTE3MDYwMTA3/NTgtODk5MS5qcGVn.jpeg",
+    "price": 77.99,
+    "stock": 10,
+    "discogsId": "14225762"
+  },
+  {
+    "id": "vinyl-23805935",
+    "title": "Chrono Cross",
+    "artist": "Yasunori Mitsuda",
+    "year": 1999,
+    "genre": "Electronic",
+    "styles": [
+      "Score",
+      "Video Game Music"
+    ],
+    "coverUrl": "https://i.discogs.com/5PIYE_Eq4GeIaa0G5wl_gdIH1VJpCySnjJPHOC0W5CI/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzODA1/OTM1LTE2NTgzMzA1/MDQtMTg0NC5qcGVn.jpeg",
+    "price": 77.66,
+    "stock": 5,
+    "discogsId": "23805935"
+  },
+  {
+    "id": "vinyl-5030",
+    "title": "Gouryella",
+    "artist": "Gouryella",
+    "year": 1998,
+    "genre": "Electronic",
+    "styles": [
+      "Trance"
+    ],
+    "coverUrl": "https://i.discogs.com/0gENptTSDbVNi2K1cVfKvBT5HYFFNmuCxFeKZv-YPCA/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwMzAt/MTU4NDc3MTUyMS01/MDIwLnBuZw.jpeg",
+    "price": 85.18,
+    "stock": 8,
+    "discogsId": "5030"
+  },
+  {
+    "id": "vinyl-11603918",
+    "title": "Porcupine Tree: Fear of a Blank Planet",
+    "artist": "Porcupine Tree",
+    "year": 2007,
+    "genre": "Electronic",
+    "styles": [
+      "Indie Rock",
+      "Prog Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/1ez3TSvzPyS8xgpcq4sw33nB9lfrVRZAfHV_m8JeoCY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNjAz/OTE4LTE1MjEwMjM0/NjctNDc4MS5qcGVn.jpeg",
+    "price": 79.2,
+    "stock": 14,
+    "discogsId": "11603918"
+  },
+  {
+    "id": "vinyl-10672744",
+    "title": "The Downward Spiral",
+    "artist": "Nine Inch Nails",
+    "year": 1994,
+    "genre": "Electronic",
+    "styles": [
+      "Industrial Metal",
+      "Industrial",
+      "Alternative Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/wF5-GfAWNtHksUqmCIJi2ZOsc4bX0hUl078zn9uU8_M/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNjcy/NzQ0LTE2Mzk1OTAy/MTMtNzc4My5wbmc.jpeg",
+    "price": 82.79,
+    "stock": 6,
+    "discogsId": "10672744"
+  },
+  {
+    "id": "vinyl-9154868",
+    "title": "Pretty Hate Machine",
+    "artist": "Nine Inch Nails",
+    "year": 1989,
+    "genre": "Electronic",
+    "styles": [
+      "Industrial",
+      "Synth-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/Jl7u7-zRGQU7YTo5uC6F1M4PEeQdOruqIH8rfiDRYX8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkxNTQ4/NjgtMTQ3NTc1MTIx/Ni03NzA5LmpwZWc.jpeg",
+    "price": 78.07,
+    "stock": 16,
+    "discogsId": "9154868"
+  },
+  {
+    "id": "vinyl-6743429",
+    "title": "Vespertine",
+    "artist": "Björk",
+    "year": 2001,
+    "genre": "Electronic",
+    "styles": [
+      "Leftfield",
+      "Modern Classical",
+      "Experimental"
+    ],
+    "coverUrl": "https://i.discogs.com/ybShQMk-NUhzeRLhM7hX_7hvPxuyrVOdU8CyXItwlMU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3NDM0/MjktMTQ1OTk0MDQ3/Ny0xMDQ1LmpwZWc.jpeg",
+    "price": 80.11,
+    "stock": 8,
+    "discogsId": "6743429"
+  },
+  {
+    "id": "vinyl-74263",
+    "title": "Homogenic",
+    "artist": "Björk",
+    "year": 1997,
+    "genre": "Electronic",
+    "styles": [
+      "Trip Hop",
+      "Downtempo",
+      "IDM",
+      "Modern Classical",
+      "Experimental",
+      "Leftfield"
+    ],
+    "coverUrl": "https://i.discogs.com/RRWB8wK6UGBNcOEIY-jAoW2MCAtItp3DNvA635FPFJQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0MjYz/LTE0OTcyMTQ5MTgt/OTM1Mi5qcGVn.jpeg",
+    "price": 93.36,
+    "stock": 10,
+    "discogsId": "74263"
+  },
+  {
+    "id": "vinyl-32654232",
+    "title": "MAGDALENA",
+    "artist": "Grimes",
+    "year": 2012,
+    "genre": "Electronic",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/iCfD2uZX_nWwebUTnlDkcYMTIAMbRHi4ylGfSAQr8IE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNjU0/MjMyLTE3MzUwNTMx/MjMtODQ0OS5qcGVn.jpeg",
+    "price": 84.59,
+    "stock": 19,
+    "discogsId": "32654232"
+  },
+  {
+    "id": "vinyl-7816932",
+    "title": "Art Angels",
+    "artist": "Grimes",
+    "year": 2015,
+    "genre": "Electronic",
+    "styles": [
+      "Synth-pop",
+      "Experimental"
+    ],
+    "coverUrl": "https://i.discogs.com/nHGQBFkoep9VvPVY5gO7jHbhc6F_fjGuHACuLUPCE3I/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4MTY5/MzItMTQ0OTQwMzA2/OS02MzIzLmpwZWc.jpeg",
+    "price": 93.67,
+    "stock": 16,
+    "discogsId": "7816932"
+  },
+  {
+    "id": "vinyl-4445420",
+    "title": "Overgrown",
+    "artist": "James Blake",
+    "year": 2013,
+    "genre": "Electronic",
+    "styles": [
+      "Leftfield",
+      "Soul",
+      "Experimental"
+    ],
+    "coverUrl": "https://i.discogs.com/Qzjqa8DQu84AhCS6Qu2s9fOeGQ9pPis9qci0pH89d2s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0NDU0/MjAtMTQwMDYxMTE2/NC03NjEwLmpwZWc.jpeg",
+    "price": 89.97,
+    "stock": 13,
+    "discogsId": "4445420"
+  },
+  {
+    "id": "vinyl-6852397",
+    "title": "Adventure",
+    "artist": "Madeon",
+    "year": 2015,
+    "genre": "Electronic",
+    "styles": [
+      "House",
+      "Dance-pop",
+      "Electro House",
+      "Synth-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/2kiPkANL5ZBzpRDIJh8LI81T3HI5K8IWIXXOl1ShcEs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4NTIz/OTctMTQyNzk5Nzg1/My0zMDIxLmpwZWc.jpeg",
+    "price": 89.7,
+    "stock": 15,
+    "discogsId": "6852397"
+  },
+  {
+    "id": "vinyl-422892",
+    "title": "Hotel",
+    "artist": "Moby",
+    "year": 2005,
+    "genre": "Electronic",
+    "styles": [
+      "Pop Rock",
+      "Downtempo",
+      "Synth-pop"
+    ],
+    "coverUrl": "https://i.discogs.com/aBxVJoogBBGpXDtGwhi9KiLTgVrUCl45ikbdkPEpoc4/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyMjg5/Mi0xNTcxNjYxODcx/LTUxNzYuanBlZw.jpeg",
+    "price": 89.53,
+    "stock": 5,
+    "discogsId": "422892"
+  },
+  {
+    "id": "vinyl-8465720",
+    "title": "Play",
+    "artist": "Moby",
+    "year": 1999,
+    "genre": "Electronic",
+    "styles": [
+      "Breakbeat",
+      "Leftfield",
+      "Downtempo",
+      "Trip Hop"
+    ],
+    "coverUrl": "https://i.discogs.com/N-YN9IO1LPIBzQkipjW-scEFDZ4idB8qsKlVgQTwwKU/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0NjU3/MjAtMTUwMDYzNDkx/OS05Mjc2LmpwZWc.jpeg",
+    "price": 86.15,
+    "stock": 10,
+    "discogsId": "8465720"
+  },
+  {
+    "id": "vinyl-35925790",
+    "title": "Essential Duran Duran",
+    "artist": "Duran Duran",
+    "year": 2010,
+    "genre": "Electronic",
+    "styles": [
+      "Punk"
+    ],
+    "coverUrl": "https://i.discogs.com/9zHZFogwle-YUUF2gBsyR-A0PrFlvrnPUqYq15NULBo/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1OTI1/NzkwLTE3NjU3MzI2/NDMtNTczNS5qcGVn.jpeg",
+    "price": 79.17,
+    "stock": 6,
+    "discogsId": "35925790"
+  },
+  {
+    "id": "vinyl-2723653",
+    "title": "Eine kleine Nachtmusik",
+    "artist": "Wolfgang Amadeus Mozart",
+    "year": 1787,
+    "genre": "Classical",
+    "styles": [
+      "Classical"
+    ],
+    "coverUrl": "https://i.discogs.com/vVQAby8PhUyiOb9YluQweSOvIlO6oSPPDsSsIGknl8I/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3MjM2/NTMtMTI5ODE0Nzg3/MC5qcGVn.jpeg",
+    "price": 157.77,
+    "stock": 14,
+    "discogsId": "2723653"
+  },
+  {
+    "id": "vinyl-7877611",
+    "title": "Piano Concerto No. 21",
+    "artist": "Wolfgang Amadeus Mozart",
+    "year": 1785,
+    "genre": "Classical",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/rn058bFqIP8t3To7iJ6cZ4nd9nmTAkUzeEeXFYp4qkU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4Nzc2/MTEtMTYxMDM4MzYy/Ni0zNzE1LmpwZWc.jpeg",
+    "price": 141.84,
+    "stock": 19,
+    "discogsId": "7877611"
+  },
+  {
+    "id": "vinyl-1432996",
+    "title": "Symphony No. 9",
+    "artist": "Ludwig van Beethoven",
+    "year": 1824,
+    "genre": "Classical",
+    "styles": [
+      "Classical"
+    ],
+    "coverUrl": "https://i.discogs.com/BiRpIawdhJy9ltOFuqPmziL47VyW-_aHseopxBUjKrY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MzI5/OTYtMTU0NzQyNTg5/OC0zOTc2LmpwZWc.jpeg",
+    "price": 168.04,
+    "stock": 10,
+    "discogsId": "1432996"
+  },
+  {
+    "id": "vinyl-4019986",
+    "title": "Symphony No. 5",
+    "artist": "Ludwig van Beethoven",
+    "year": 1808,
+    "genre": "Classical",
+    "styles": [
+      "Classical",
+      "Romantic"
+    ],
+    "coverUrl": "https://i.discogs.com/YWMN09c3i0qZ1Tk2hgaP1Q_ckwtdawTKIygBT7_h3fM/rs:fit/g:sm/q:90/h:578/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQwMTk5/ODYtMTQ0MDUyNTg5/OS03NzM4LmpwZWc.jpeg",
+    "price": 161.2,
+    "stock": 5,
+    "discogsId": "4019986"
+  },
+  {
+    "id": "vinyl-5439333",
+    "title": "The Art of Fugue",
+    "artist": "Johann Sebastian Bach",
+    "year": 1748,
+    "genre": "Classical",
+    "styles": [
+      "Baroque"
+    ],
+    "coverUrl": "https://i.discogs.com/KJaHY8mu2_5w1Bg2zC1r7OoZX9eBKOHyqR2JGk1kRfc/rs:fit/g:sm/q:90/h:548/w:550/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0Mzkz/MzMtMTM5MzM4OTUx/Ny0yNTczLmpwZWc.jpeg",
+    "price": 138.41,
+    "stock": 8,
+    "discogsId": "5439333"
+  },
+  {
+    "id": "vinyl-4896363",
+    "title": "Brandenburg Concertos",
+    "artist": "Johann Sebastian Bach",
+    "year": 1721,
+    "genre": "Classical",
+    "styles": [
+      "Baroque",
+      "Concerto"
+    ],
+    "coverUrl": "https://i.discogs.com/ye1q0C1sAxenV90YQ9G2txo3VJ2QF4GoEpRdLm45_XY/rs:fit/g:sm/q:90/h:618/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4OTYz/NjMtMTM5NjEzNzUw/My05MjYwLmpwZWc.jpeg",
+    "price": 147.15,
+    "stock": 14,
+    "discogsId": "4896363"
+  },
+  {
+    "id": "vinyl-7365619",
+    "title": "Nocturnes",
+    "artist": "Frédéric Chopin",
+    "year": 1832,
+    "genre": "Classical",
+    "styles": [
+      "Classical",
+      "Romantic"
+    ],
+    "coverUrl": "https://i.discogs.com/1Oer3_oZvMVpluOFErmcH58eBGMJehZpf9iNNHNPfB8/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczNjU2/MTktMTQzOTkwOTA5/My0zNTM1LmpwZWc.jpeg",
+    "price": 144.83,
+    "stock": 11,
+    "discogsId": "7365619"
+  },
+  {
+    "id": "vinyl-2207158",
+    "title": "Ballade No. 1 in G Minor",
+    "artist": "Frédéric Chopin",
+    "year": 1835,
+    "genre": "Classical",
+    "styles": [
+      "Romantic"
+    ],
+    "coverUrl": "https://i.discogs.com/WcR3hPFh83MLom6x9q6_Umv-_4S-D5OpMA_Q2sxlVSQ/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMDcx/NTgtMTUxNDYwNDQ5/OS0zNDUwLnBuZw.jpeg",
+    "price": 128.23,
+    "stock": 14,
+    "discogsId": "2207158"
+  },
+  {
+    "id": "vinyl-7085809",
+    "title": "Swan Lake",
+    "artist": "Pyotr Ilyich Tchaikovsky",
+    "year": 1876,
+    "genre": "Classical",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/E8QsLPdfQCTobPs7MdUh5cwfMYK2rv96IVpDv4D48hM/rs:fit/g:sm/q:90/h:572/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwODU4/MDktMTQ5OTI5Njcw/OS05MDA0LmpwZWc.jpeg",
+    "price": 136.78,
+    "stock": 9,
+    "discogsId": "7085809"
+  },
+  {
+    "id": "vinyl-9584430",
+    "title": "The Nutcracker",
+    "artist": "Pyotr Ilyich Tchaikovsky",
+    "year": 1892,
+    "genre": "Classical",
+    "styles": [
+      "Romantic",
+      "Ballet"
+    ],
+    "coverUrl": "https://i.discogs.com/wAsQmjm5MQ0vhOHn6IQM8R6AY0I6pYu-wQhnFl73J4Y/rs:fit/g:sm/q:90/h:297/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk1ODQ0/MzAtMTQ4MzIwNjI0/NC00ODc4LmpwZWc.jpeg",
+    "price": 133.47,
+    "stock": 19,
+    "discogsId": "9584430"
+  },
+  {
+    "id": "vinyl-5503439",
+    "title": "The Rite of Spring",
+    "artist": "Igor Stravinsky",
+    "year": 1913,
+    "genre": "Classical",
+    "styles": [
+      "Contemporary Jazz",
+      "Baroque",
+      "Impressionist"
+    ],
+    "coverUrl": "https://i.discogs.com/Su9gjccSHoARLo2NB8YZTIvQDoI5mqcTUiSbuZ-9YdU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MDM0/MzktMTQyNTcxNzcx/OS02MTY4LmpwZWc.jpeg",
+    "price": 125.24,
+    "stock": 11,
+    "discogsId": "5503439"
+  },
+  {
+    "id": "vinyl-3815785",
+    "title": "Firebird Suite",
+    "artist": "Igor Stravinsky",
+    "year": 1910,
+    "genre": "Classical",
+    "styles": [
+      "Neo-Classical",
+      "Modern",
+      "Suite",
+      "Orchestra"
+    ],
+    "coverUrl": "https://i.discogs.com/Dj1S2Vdvqjo_CVQ_PIwzw2I52PuSJbxedFalktYjxn4/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MTU3/ODUtMTQ5Njg4ODg3/Mi05OTYyLmpwZWc.jpeg",
+    "price": 140.72,
+    "stock": 12,
+    "discogsId": "3815785"
+  },
+  {
+    "id": "vinyl-5317521",
+    "title": "Rhapsody in Blue",
+    "artist": "George Gershwin",
+    "year": 1924,
+    "genre": "Classical",
+    "styles": [
+      "Modern"
+    ],
+    "coverUrl": "https://i.discogs.com/YluBMq_kkhqnU2CXAsHrV0okautCS2ON5gg7aTCuZmE/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUzMTc1/MjEtMTM5MDM5OTUw/My0zNzU3LmpwZWc.jpeg",
+    "price": 109.65,
+    "stock": 12,
+    "discogsId": "5317521"
+  },
+  {
+    "id": "vinyl-7949060",
+    "title": "An American in Paris",
+    "artist": "George Gershwin",
+    "year": 1928,
+    "genre": "Classical",
+    "styles": [
+      "Modern"
+    ],
+    "coverUrl": "https://i.discogs.com/noMMXnXdVKlK443q-h1nCPdSd2TzLCXAOD6Qzhy0wQU/rs:fit/g:sm/q:90/h:604/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc5NDkw/NjAtMTQ1MjI1Nzk4/MS02NzY1LmpwZWc.jpeg",
+    "price": 103.71,
+    "stock": 8,
+    "discogsId": "7949060"
+  },
+  {
+    "id": "vinyl-6832943",
+    "title": "Clair de Lune",
+    "artist": "Claude Debussy",
+    "year": 1890,
+    "genre": "Classical",
+    "styles": [
+      "Impressionist"
+    ],
+    "coverUrl": "https://i.discogs.com/Oq6aPqEAsdOB-LLwzo2GSjQd8i63OtjDoF5gjykvRR8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4MzI5/NDMtMTQyNzU3NDk4/My01NTY2LmpwZWc.jpeg",
+    "price": 117.5,
+    "stock": 14,
+    "discogsId": "6832943"
+  },
+  {
+    "id": "vinyl-11795309",
+    "title": "La Mer",
+    "artist": "Claude Debussy",
+    "year": 1905,
+    "genre": "Classical",
+    "styles": [
+      "Romantic"
+    ],
+    "coverUrl": "https://i.discogs.com/BDvFo8pFYGWpx-qirnWkD1bVxuqjhkbMa4NhfuyH_jg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNzk1/MzA5LTE1Njg0ODkx/MzYtMTQ1OS5qcGVn.jpeg",
+    "price": 106.55,
+    "stock": 18,
+    "discogsId": "11795309"
+  },
+  {
+    "id": "vinyl-2392150",
+    "title": "Boléro",
+    "artist": "Maurice Ravel",
+    "year": 1928,
+    "genre": "Classical",
+    "styles": [
+      "Modern Classical"
+    ],
+    "coverUrl": "https://i.discogs.com/Ix1EwcX_OQ2WroglovlL1QFfyBr8UXBmv3hHXqknXvI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzOTIx/NTAtMTMyODE5Nzg2/NC5qcGVn.jpeg",
+    "price": 113.89,
+    "stock": 7,
+    "discogsId": "2392150"
+  },
+  {
+    "id": "vinyl-6359225",
+    "title": "Daphnis et Chloé",
+    "artist": "Maurice Ravel",
+    "year": 1912,
+    "genre": "Classical",
+    "styles": [
+      "Impressionist"
+    ],
+    "coverUrl": "https://i.discogs.com/6VBHmadtD6HdfcXXmh1gNnWwb4PqO0tdEoNBEmhR690/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYzNTky/MjUtMTU1ODA0MDkx/MS05Njc5LmpwZWc.jpeg",
+    "price": 113.47,
+    "stock": 7,
+    "discogsId": "6359225"
+  },
+  {
+    "id": "vinyl-26652212",
+    "title": "The Four Seasons",
+    "artist": "Antonio Vivaldi",
+    "year": 1725,
+    "genre": "Classical",
+    "styles": [
+      "Baroque",
+      "String Instrument",
+      "Concerto",
+      "Program Music"
+    ],
+    "coverUrl": "https://i.discogs.com/DR2dLWYJcYK8E6-NsDpkm0XZLCe0J4PsPEqbyim3XaM/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NjUy/MjEyLTE2ODA2NDcy/NTktMzIzMi5qcGVn.jpeg",
+    "price": 115.84,
+    "stock": 19,
+    "discogsId": "26652212"
+  },
+  {
+    "id": "vinyl-4675954",
+    "title": "Gloria",
+    "artist": "Antonio Vivaldi",
+    "year": 1715,
+    "genre": "Classical",
+    "styles": [
+      "Baroque"
+    ],
+    "coverUrl": "https://i.discogs.com/fehYwmbIsrzIC_ocQNAWU0rqe42-ffAEdTFvMjgZ1pY/rs:fit/g:sm/q:90/h:600/w:563/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2NzU5/NTQtMTQwOTY0MTk0/OC00NzQ4LmpwZWc.jpeg",
+    "price": 112.51,
+    "stock": 5,
+    "discogsId": "4675954"
+  },
+  {
+    "id": "vinyl-1582015",
+    "title": "Moonlight Sonata",
+    "artist": "Ludwig van Beethoven",
+    "year": 1801,
+    "genre": "Classical",
+    "styles": [
+      "Classical",
+      "Sonata",
+      "Piano"
+    ],
+    "coverUrl": "https://i.discogs.com/j8ToWD1ezGle7xM_Vh8Jtf3sRPhtvem1Vv7sHLyuMNc/rs:fit/g:sm/q:90/h:608/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1ODIw/MTUtMTI5MjgxNjM5/OC5qcGVn.jpeg",
+    "price": 141.2,
+    "stock": 11,
+    "discogsId": "1582015"
+  },
+  {
+    "id": "vinyl-4596687",
+    "title": "Für Elise",
+    "artist": "Ludwig van Beethoven",
+    "year": 1810,
+    "genre": "Classical",
+    "styles": [
+      "Romantic",
+      "Classical"
+    ],
+    "coverUrl": "https://i.discogs.com/0t9Ifm_9qHuWHwVJ6Td2u15UN7OTN1eMnIoeliCc9Yc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1OTY2/ODctMTcwMDk5Njgx/Ny00MzU2LmpwZWc.jpeg",
+    "price": 143.86,
+    "stock": 9,
+    "discogsId": "4596687"
+  },
+  {
+    "id": "vinyl-8601513",
+    "title": "Scheherazade",
+    "artist": "Nikolai Rimsky-Korsakov",
+    "year": 1888,
+    "genre": "Classical",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/E-nip7Mn_iKQEs0mIdZVEYLREl8EFVZLzC6EF7Q2Msw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg2MDE1/MTMtMTQ2NDg5MDY0/Mi02MjM3LmpwZWc.jpeg",
+    "price": 107.12,
+    "stock": 19,
+    "discogsId": "8601513"
+  },
+  {
+    "id": "vinyl-9288741",
+    "title": "Funeral March of a Marionette",
+    "artist": "Charles Gounod",
+    "year": 1872,
+    "genre": "Classical",
+    "styles": [
+      "Romantic"
+    ],
+    "coverUrl": "https://i.discogs.com/CoQA1B-xp2nu4czUSSkNqLwc5v2QepGiTOpYUJx5LU4/rs:fit/g:sm/q:90/h:609/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkyODg3/NDEtMTQ3ODAxNDg0/OC00OTQyLmpwZWc.jpeg",
+    "price": 102.32,
+    "stock": 19,
+    "discogsId": "9288741"
+  },
+  {
+    "id": "vinyl-1052399",
+    "title": "The Planets",
+    "artist": "Gustav Holst",
+    "year": 1916,
+    "genre": "Classical",
+    "styles": [
+      "Modern",
+      "Orchestra",
+      "Suite",
+      "Program Music",
+      "Choral"
+    ],
+    "coverUrl": "https://i.discogs.com/mqS8ECQ7IcWH2gbbyFBBPoOsc-eqQhQsjNxlJP4kIns/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNTIz/OTktMTY4NjQ3MjE3/Ni04NDMxLmpwZWc.jpeg",
+    "price": 110.22,
+    "stock": 13,
+    "discogsId": "1052399"
+  },
+  {
+    "id": "vinyl-4399061",
+    "title": "Carmina Burana",
+    "artist": "Carl Orff",
+    "year": 1936,
+    "genre": "Classical",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/xX1WfFN7HN0QyXB7iT3N8UaXn1CpfxKcmMszgDnUZfo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQzOTkw/NjEtMTM2Mzg1MjE2/OS04NjEzLmpwZWc.jpeg",
+    "price": 114.16,
+    "stock": 19,
+    "discogsId": "4399061"
+  },
+  {
+    "id": "vinyl-35090870",
+    "title": "Lux Aurumque",
+    "artist": "Eric Whitacre",
+    "year": 2000,
+    "genre": "Classical",
+    "styles": [
+      "Choral"
+    ],
+    "coverUrl": "https://i.discogs.com/P9rNQatd-BeFH8ad6ht-yLnwd-BEHOWdNri0CgrdusU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MDkw/ODcwLTE3NTc3ODY1/ODQtMzQ4Ny5wbmc.jpeg",
+    "price": 119.36,
+    "stock": 18,
+    "discogsId": "35090870"
+  },
+  {
+    "id": "vinyl-6813277",
+    "title": "Miserere Mei, Deus",
+    "artist": "Gregorio Allegri",
+    "year": 1638,
+    "genre": "Classical",
+    "styles": [
+      "Renaissance",
+      "Baroque"
+    ],
+    "coverUrl": "https://i.discogs.com/O-AJCgMYCeKSHekLyIEoYrb_dbbWEXMoC-zaCrUeaII/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4MTMy/NzctMTQyNzE1MDM3/NS04NTQyLmpwZWc.jpeg",
+    "price": 108.53,
+    "stock": 15,
+    "discogsId": "6813277"
+  },
+  {
+    "id": "vinyl-6273090",
+    "title": "Messiah",
+    "artist": "Georg Friedrich Händel",
+    "year": 1741,
+    "genre": "Classical",
+    "styles": [
+      "Baroque"
+    ],
+    "coverUrl": "https://i.discogs.com/6w0n4vqvzUO75ImGeFUws5PqVP8IyRZ5INR9dZZBhZQ/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyNzMw/OTAtMTY0NTUzNjMx/Mi04NDUzLmpwZWc.jpeg",
+    "price": 111.69,
+    "stock": 16,
+    "discogsId": "6273090"
+  },
+  {
+    "id": "vinyl-12133597",
+    "title": "Water Music",
+    "artist": "Georg Friedrich Händel",
+    "year": 1717,
+    "genre": "Classical",
+    "styles": [
+      "Baroque",
+      "Suite",
+      "Concerto",
+      "Orchestra"
+    ],
+    "coverUrl": "https://i.discogs.com/_k1jcQSNSRmXkz8a2aGOlVjKSujZ33EJU37GVc2mtsw/rs:fit/g:sm/q:90/h:628/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMTMz/NTk3LTE1Mjg5Nzcz/MDAtNDE1Ny5qcGVn.jpeg",
+    "price": 104.55,
+    "stock": 6,
+    "discogsId": "12133597"
+  },
+  {
+    "id": "vinyl-6300716",
+    "title": "Live at the Apollo",
+    "artist": "James Brown",
+    "year": 1962,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Rhythm & Blues",
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/TgJAcMj_DplGG6VasOQ4Rk5q8wqTAVALJOclWkFmRKg/rs:fit/g:sm/q:90/h:388/w:388/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYzMDA3/MTYtMTQ0NjYzOTQ0/OC05NDQyLmpwZWc.jpeg",
+    "price": 112.42,
+    "stock": 10,
+    "discogsId": "6300716"
+  },
+  {
+    "id": "vinyl-681339",
+    "title": "Sex Machine",
+    "artist": "James Brown",
+    "year": 1970,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Rhythm & Blues",
+      "Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/7HaFpfEx3Py-YZijSWarzFJiY4bz2rU1Xq2kpEt3EwA/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY4MTMz/OS0xMjg5NTg5NTAx/LmpwZWc.jpeg",
+    "price": 122.91,
+    "stock": 17,
+    "discogsId": "681339"
+  },
+  {
+    "id": "vinyl-14509303",
+    "title": "I Never Loved a Man the Way I Love You",
+    "artist": "Aretha Franklin",
+    "year": 1967,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Rhythm & Blues",
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/INExta7HzUJ-8aUjtLXE2eR_micRcsFc6yp-yco8LM0/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NTA5/MzAzLTE1Nzc3NzE5/NDctNzk0OC5qcGVn.jpeg",
+    "price": 143.1,
+    "stock": 18,
+    "discogsId": "14509303"
+  },
+  {
+    "id": "vinyl-3020822",
+    "title": "Lady Soul",
+    "artist": "Aretha Franklin",
+    "year": 1968,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/01WmiFNCXVQBWrAwZCbO_nEzhXO6CokOlxIiPKEgG9g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwMjA4/MjItMTUzNDMwOTk0/My0xNTAwLmpwZWc.jpeg",
+    "price": 131.98,
+    "stock": 6,
+    "discogsId": "3020822"
+  },
+  {
+    "id": "vinyl-4681404",
+    "title": "Curtis",
+    "artist": "Curtis Mayfield",
+    "year": 1970,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul",
+      "Funk",
+      "Psychedelic"
+    ],
+    "coverUrl": "https://i.discogs.com/J_p45TMuJv4MH6bxK3cQUSbtZWFtLFFzGED-Kj-2dvo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2ODE0/MDQtMTM3MjUxMjQ0/MS0zNDQ1LmpwZWc.jpeg",
+    "price": 120.79,
+    "stock": 10,
+    "discogsId": "4681404"
+  },
+  {
+    "id": "vinyl-730661",
+    "title": "Pusherman",
+    "artist": "Curtis Mayfield",
+    "year": 1973,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul",
+      "Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/QUSHBk866ApvqCxbEHBWEOf25s82Bn_XvzVQRKmmuS8/rs:fit/g:sm/q:90/h:280/w:280/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczMDY2/MS0xMzMxNTA0MzQ2/LmpwZWc.jpeg",
+    "price": 108.57,
+    "stock": 5,
+    "discogsId": "730661"
+  },
+  {
+    "id": "vinyl-3632986",
+    "title": "Let's Stay Together",
+    "artist": "Al Green",
+    "year": 1971,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul",
+      "Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/24ZtmnFXiAZJVkSzPgJA6BQ0q9T45RRUsEDhR_jrlZo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2MzI5/ODYtMTQzODA5Mjk1/OS03MjMxLmpwZWc.jpeg",
+    "price": 112.09,
+    "stock": 5,
+    "discogsId": "3632986"
+  },
+  {
+    "id": "vinyl-551002",
+    "title": "Call Me",
+    "artist": "Al Green",
+    "year": 1973,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Rhythm & Blues",
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/9axaOBjUHNgLE8KDpMAfyUHpKe0_KWf5B9gQeTisW3M/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MTAw/Mi0xNTA4MzgxNDU2/LTY1MjEucG5n.jpeg",
+    "price": 112.24,
+    "stock": 11,
+    "discogsId": "551002"
+  },
+  {
+    "id": "vinyl-1559040",
+    "title": "What's Going On",
+    "artist": "Marvin Gaye",
+    "year": 1971,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/fBe31DlFBl5CiCi80gHcbEFHHVxam_qA4pT30_23PeM/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NTkw/NDAtMTMxMTA0Mjg2/MS5qcGVn.jpeg",
+    "price": 103.34,
+    "stock": 13,
+    "discogsId": "1559040"
+  },
+  {
+    "id": "vinyl-305438",
+    "title": "Let's Get It On",
+    "artist": "Marvin Gaye",
+    "year": 1973,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/xAP_5NDXc9ZsPVtNdQ0lHqbF_X7OXrpI4Il4ruC1q_0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwNTQz/OC0xNzU3Nzk3NDY5/LTc3NDkuanBlZw.jpeg",
+    "price": 123.97,
+    "stock": 19,
+    "discogsId": "305438"
+  },
+  {
+    "id": "vinyl-223419",
+    "title": "Innervisions",
+    "artist": "Stevie Wonder",
+    "year": 1973,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/QheRjIVbKLUXQevjMJx1qzckmLgtpjGHCtWbD1_Ty3Y/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMzQx/OS0xNjY3MjU3OTcz/LTMyNzQuanBlZw.jpeg",
+    "price": 122.7,
+    "stock": 7,
+    "discogsId": "223419"
+  },
+  {
+    "id": "vinyl-266650",
+    "title": "Songs in the Key of Life",
+    "artist": "Stevie Wonder",
+    "year": 1976,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul",
+      "Funk",
+      "Fusion",
+      "Jazz-Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/cmalBxXo_YdO90ufVWF7sBjqvA6H4dkbTagkhkMbSZk/rs:fit/g:sm/q:90/h:601/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NjY1/MC0xNDkxMDEwNTM4/LTcyNzUuanBlZw.jpeg",
+    "price": 133.27,
+    "stock": 8,
+    "discogsId": "266650"
+  },
+  {
+    "id": "vinyl-742066",
+    "title": "Superstition",
+    "artist": "Stevie Wonder",
+    "year": 1972,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul",
+      "Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/IjxLj90M9rb05l9Pr07cPiOQfM1-NRzSS27rlLgGuW0/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc0MjA2/Ni0xNTYxMTEwOTUx/LTQ2NDcuanBlZw.jpeg",
+    "price": 126.5,
+    "stock": 18,
+    "discogsId": "742066"
+  },
+  {
+    "id": "vinyl-494369",
+    "title": "Oxygène",
+    "artist": "Jean-Michel Jarre",
+    "year": 1976,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Berlin-School",
+      "Ambient"
+    ],
+    "coverUrl": "https://i.discogs.com/tS7LGQGUODXMWgaWqdDDZHD59cbWvK5nA-RvlVujaTU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5NDM2/OS0xMTcxMzg1NDU4/LmpwZWc.jpeg",
+    "price": 96.93,
+    "stock": 16,
+    "discogsId": "494369"
+  },
+  {
+    "id": "vinyl-2804389",
+    "title": "Three Times a Lady",
+    "artist": "Commodores",
+    "year": 1978,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/HeVrPKWeTkUK0BxOJPjdyeN2sWoorTntlZFbBVA-HIM/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MDQz/ODktMTQwMjU5MTM5/OS05NTY5LmpwZWc.jpeg",
+    "price": 96.74,
+    "stock": 10,
+    "discogsId": "2804389"
+  },
+  {
+    "id": "vinyl-4157801",
+    "title": "Brick House",
+    "artist": "Commodores",
+    "year": 1977,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Funk",
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/gvGBmh7AhT5Ntxz9xA9kTDVssW-iQ4JfFkRqtU2eRPE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQxNTc4/MDEtMTM1NzIyMTUw/MC03ODkwLmpwZWc.jpeg",
+    "price": 98.4,
+    "stock": 14,
+    "discogsId": "4157801"
+  },
+  {
+    "id": "vinyl-2583255",
+    "title": "The Very Best of Isaac Hayes",
+    "artist": "Isaac Hayes",
+    "year": 1969,
+    "genre": "Funk / Soul",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/94EjyWbMlkLDSsBtu7lc7WQlhFZDiJrZlt6vA2qC4O8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1ODMy/NTUtMTYxNDQ1NjA1/OS05NjYyLmpwZWc.jpeg",
+    "price": 104.4,
+    "stock": 11,
+    "discogsId": "2583255"
+  },
+  {
+    "id": "vinyl-1893905",
+    "title": "Shaft",
+    "artist": "Isaac Hayes",
+    "year": 1971,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul-Jazz",
+      "Soundtrack",
+      "Jazz-Funk",
+      "Soul",
+      "Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/BkoAQnQKfuC2SmimuXTR54Pf17_TFV0HcTaj1rPZTnE/rs:fit/g:sm/q:90/h:618/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4OTM5/MDUtMTU0NzEzNTMx/Ny03ODg2LmpwZWc.jpeg",
+    "price": 93.67,
+    "stock": 8,
+    "discogsId": "1893905"
+  },
+  {
+    "id": "vinyl-971492",
+    "title": "Feel Like Makin' Love",
+    "artist": "Bad Company",
+    "year": 1975,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Hard Rock",
+      "Classic Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/9rBRYEQzY4ZSa5OQWC9CrYq_v7FuM1cObnOM1zCc6p4/rs:fit/g:sm/q:90/h:564/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk3MTQ5/Mi0xMTc5MjYwNjE0/LmpwZWc.jpeg",
+    "price": 85.79,
+    "stock": 11,
+    "discogsId": "971492"
+  },
+  {
+    "id": "vinyl-4183842",
+    "title": "Free",
+    "artist": "Free",
+    "year": 1969,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Classic Rock",
+      "Blues Rock"
+    ],
+    "coverUrl": "https://i.discogs.com/FEI7nf4s4Yw9udAOflzagS5CZttu708bdQ9eVCvFURw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQxODM4/NDItMTM1NzkwMTM5/NC0xNjU5LmpwZWc.jpeg",
+    "price": 101.85,
+    "stock": 8,
+    "discogsId": "4183842"
+  },
+  {
+    "id": "vinyl-22553021",
+    "title": "Joy",
+    "artist": "Alicia Keys",
+    "year": 2007,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Classic Rock",
+      "Pop Rap",
+      "Pop Rock",
+      "Blues Rock",
+      "Hard Rock",
+      "Latin"
+    ],
+    "coverUrl": "https://i.discogs.com/wrC_d_acX1dmUxw1GjItlYT5kzRREPFkmR8MOWGpS-E/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNTUz/MDIxLTE2NDc2MDI1/MTQtMTUyNy5qcGVn.jpeg",
+    "price": 97.9,
+    "stock": 14,
+    "discogsId": "22553021"
+  },
+  {
+    "id": "vinyl-11150838",
+    "title": "CTRL",
+    "artist": "SZA",
+    "year": 2017,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/hR5dMnSuucmoGS4S5UL-J3sKSCMeTLiRVArI-MZTWdw/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMTUw/ODM4LTE1MTU3Nzg1/OTMtMzQ3NS5qcGVn.jpeg",
+    "price": 90.49,
+    "stock": 13,
+    "discogsId": "11150838"
+  },
+  {
+    "id": "vinyl-8827787",
+    "title": "Malibu",
+    "artist": "Anderson .Paak",
+    "year": 2016,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Conscious",
+      "Neo Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/WT3g0ztwppU2x3dZf8a0BFJkYBWPum9jLxFRdp5_w-8/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg4Mjc3/ODctMTQ2OTYyMzg0/Ny01NjU5LmpwZWc.jpeg",
+    "price": 103.75,
+    "stock": 15,
+    "discogsId": "8827787"
+  },
+  {
+    "id": "vinyl-4725436",
+    "title": "Ox Blood",
+    "artist": "Blood Orange",
+    "year": 2014,
+    "genre": "Funk / Soul",
+    "styles": [
+      "House",
+      "Techno"
+    ],
+    "coverUrl": "https://i.discogs.com/mOBc0boZdnKSHrOG_TA8Pl4VNWhzTNppC0IL68YnfJo/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MjU0/MzYtMTM3MzUwMDM2/OS00OTMxLmpwZWc.jpeg",
+    "price": 103.94,
+    "stock": 17,
+    "discogsId": "4725436"
+  },
+  {
+    "id": "vinyl-12607063",
+    "title": "Negro Swan",
+    "artist": "Blood Orange",
+    "year": 2018,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Contemporary R&B",
+      "Indie Pop"
+    ],
+    "coverUrl": "https://i.discogs.com/36lj5kphflZ5iwlLcT5WI8q-Nxy0DW0GIvzaM8AAO7s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNjA3/MDYzLTE2OTM2NzAy/NjMtNDg2MS5qcGVn.jpeg",
+    "price": 86.82,
+    "stock": 11,
+    "discogsId": "12607063"
+  },
+  {
+    "id": "vinyl-25500877",
+    "title": "Blonde",
+    "artist": "Frank Ocean",
+    "year": 2016,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/zMe1fzwVZTbfBimS0hONvRN8D0T5GgNXJ4lfxbIm8rI/rs:fit/g:sm/q:90/h:566/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NTAw/ODc3LTE2NzQ3Nzgy/MzgtMjgxMi5qcGVn.jpeg",
+    "price": 97.25,
+    "stock": 16,
+    "discogsId": "25500877"
+  },
+  {
+    "id": "vinyl-3986630",
+    "title": "Channel Orange",
+    "artist": "Frank Ocean",
+    "year": 2012,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul",
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/tG1-ZBeghzp_yW8O2yTNoUznZbLzFs5UQcXNt5olZMY/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5ODY2/MzAtMTQ1NDEyNTgw/MC0xODM4LmpwZWc.jpeg",
+    "price": 91.7,
+    "stock": 6,
+    "discogsId": "3986630"
+  },
+  {
+    "id": "vinyl-9466596",
+    "title": "A Seat at the Table",
+    "artist": "Solange",
+    "year": 2016,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/ccxF6gnUEVAgeJ4mVM4xTHDH7RtETeXHri60uK7Moz8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0NjY1/OTYtMTcyNjcwMTMw/MS01ODcxLmpwZWc.jpeg",
+    "price": 89.39,
+    "stock": 8,
+    "discogsId": "9466596"
+  },
+  {
+    "id": "vinyl-5160591",
+    "title": "Saint Heron",
+    "artist": "Solange",
+    "year": 2010,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Bass Music",
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/uIG9pyH5aTZ5IYfXltA1SsNCcibf8vGvxhtoX90xbzE/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxNjA1/OTEtMTM4NjE0Njc2/OC00MTY1LmpwZWc.jpeg",
+    "price": 100.86,
+    "stock": 14,
+    "discogsId": "5160591"
+  },
+  {
+    "id": "vinyl-24270173",
+    "title": "An Evening With Silk Sonic",
+    "artist": "Silk Sonic",
+    "year": 2021,
+    "genre": "Funk / Soul",
+    "styles": [
+      "Contemporary R&B",
+      "Soul",
+      "Funk",
+      "Hip Hop",
+      "Disco"
+    ],
+    "coverUrl": "https://i.discogs.com/96XfEMkEPJED5gRzWna7fCFEC55b3DioyyVmyffQkUc/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0Mjcw/MTczLTE2NjEwOTcx/MDgtOTgwNC5qcGVn.jpeg",
+    "price": 101.4,
+    "stock": 7,
+    "discogsId": "24270173"
+  },
+  {
+    "id": "vinyl-67120",
+    "title": "Grandmaster Flash and Furious Five",
+    "artist": "Grandmaster Flash",
+    "year": 1982,
+    "genre": "Hip Hop",
+    "styles": [
+      "Electro",
+      "Hip Hop",
+      "Disco"
+    ],
+    "coverUrl": "https://i.discogs.com/ODeMXqE7lMv6y3S0BDGee2qA1uEEnfadAf070amo5YU/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3MTIw/LTEyMzEyNDE2MTgu/anBlZw.jpeg",
+    "price": 101.74,
+    "stock": 13,
+    "discogsId": "67120"
+  },
+  {
+    "id": "vinyl-125370",
+    "title": "The Message",
+    "artist": "Grandmaster Flash",
+    "year": 1982,
+    "genre": "Hip Hop",
+    "styles": [
+      "Hip Hop"
+    ],
+    "coverUrl": "https://i.discogs.com/D8j39MLBqbyWwO_18Tn8dc3FKYns8R-s8OYyeyYz6Z8/rs:fit/g:sm/q:90/h:180/w:180/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNTM3/MC0xMTAwOTAwNTEy/LmpwZw.jpeg",
+    "price": 112.7,
+    "stock": 17,
+    "discogsId": "125370"
+  },
+  {
+    "id": "vinyl-230209",
+    "title": "Raising Hell",
+    "artist": "Run-D.M.C.",
+    "year": 1986,
+    "genre": "Hip Hop",
+    "styles": [
+      "Beatbox",
+      "Boom Bap",
+      "Pop Rap"
+    ],
+    "coverUrl": "https://i.discogs.com/Opbp1jHazgbWX17lKZWGitQGO9g4UBQ3l543HnbntAw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMDIw/OS0xMzYzMDUwNjgx/LTUxNDMuanBlZw.jpeg",
+    "price": 109.04,
+    "stock": 6,
+    "discogsId": "230209"
+  },
+  {
+    "id": "vinyl-183023",
+    "title": "King of Rock",
+    "artist": "Run-D.M.C.",
+    "year": 1985,
+    "genre": "Hip Hop",
+    "styles": [
+      "Hardcore Hip-Hop"
+    ],
+    "coverUrl": "https://i.discogs.com/02wn-YfuKVea0ZURKPO39wSsW_9IJg3B08K7_aAfwUQ/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MzAy/My0xNTk4OTY3NDk4/LTM4MTAuanBlZw.jpeg",
+    "price": 116.05,
+    "stock": 13,
+    "discogsId": "183023"
+  },
+  {
+    "id": "vinyl-775228",
+    "title": "It Takes a Nation of Millions to Hold Us Back",
+    "artist": "Public Enemy",
+    "year": 1988,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious"
+    ],
+    "coverUrl": "https://i.discogs.com/95HQL_1OAchh6qRqFY4oJILzjEYXqGirR5dSLaulisE/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3NTIy/OC0xNDQ4MTM1NDU3/LTIyNTAuanBlZw.jpeg",
+    "price": 91.41,
+    "stock": 13,
+    "discogsId": "775228"
+  },
+  {
+    "id": "vinyl-78957",
+    "title": "Fear of a Black Planet",
+    "artist": "Public Enemy",
+    "year": 1990,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious",
+      "Hardcore Hip-Hop"
+    ],
+    "coverUrl": "https://i.discogs.com/iX1zU28PszoIkJJuyiP7dnV7QR5XTDAaZltOiIUttik/rs:fit/g:sm/q:90/h:588/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc4OTU3/LTEyMDY1MzA5MjEu/anBlZw.jpeg",
+    "price": 95.78,
+    "stock": 16,
+    "discogsId": "78957"
+  },
+  {
+    "id": "vinyl-219517",
+    "title": "Illmatic",
+    "artist": "Nas",
+    "year": 1994,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious",
+      "Boom Bap"
+    ],
+    "coverUrl": "https://i.discogs.com/URbHPCy0MCWHRZDgwx_sC3iOz_9DPt9JQNwlCiBvSG8/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxOTUx/Ny0xMzk2Mjg0MzQ2/LTczODIuanBlZw.jpeg",
+    "price": 103.64,
+    "stock": 19,
+    "discogsId": "219517"
+  },
+  {
+    "id": "vinyl-298151",
+    "title": "It Was Written",
+    "artist": "Nas",
+    "year": 1996,
+    "genre": "Hip Hop",
+    "styles": [
+      "Gangsta",
+      "Conscious",
+      "Boom Bap"
+    ],
+    "coverUrl": "https://i.discogs.com/CaNnEy8noqvqSbU2zRO2LDg7YpZgaukKOP8kcZcisoo/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5ODE1/MS0xNjYwNDI4MjYx/LTc4OTQuanBlZw.jpeg",
+    "price": 97.39,
+    "stock": 14,
+    "discogsId": "298151"
+  },
+  {
+    "id": "vinyl-1058605",
+    "title": "All Eyez on Me",
+    "artist": "Tupac",
+    "year": 1996,
+    "genre": "Hip Hop",
+    "styles": [
+      "Gangsta",
+      "G-Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/PnszeAPOw97Cd3RmJvIo3zKNOPFMx01DhJXqBiusDco/rs:fit/g:sm/q:90/h:605/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNTg2/MDUtMTYzOTA0MjY5/Ni01NDIxLmpwZWc.jpeg",
+    "price": 116.78,
+    "stock": 17,
+    "discogsId": "1058605"
+  },
+  {
+    "id": "vinyl-14855141",
+    "title": "Me Against the World",
+    "artist": "Tupac",
+    "year": 1995,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious",
+      "G-Funk",
+      "Gangsta"
+    ],
+    "coverUrl": "https://i.discogs.com/DF_wNKNNQ0rmut5tSJZL20afXTKDyAQqqG4Tk5cTTYc/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODU1/MTQxLTE2Mjc5MjAw/ODctNTYzMC5qcGVn.jpeg",
+    "price": 108.54,
+    "stock": 7,
+    "discogsId": "14855141"
+  },
+  {
+    "id": "vinyl-10844795",
+    "title": "Ready to Die",
+    "artist": "The Notorious B.I.G.",
+    "year": 1994,
+    "genre": "Hip Hop",
+    "styles": [
+      "Gangsta",
+      "Hardcore Hip-Hop",
+      "Boom Bap"
+    ],
+    "coverUrl": "https://i.discogs.com/x53zObMAOY-SawNQV8qWAvq5KH3WdXmu7oMUj9NdW4E/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODQ0/Nzk1LTE2NzY2MzYx/MTAtNTc0NS5qcGVn.jpeg",
+    "price": 108.9,
+    "stock": 7,
+    "discogsId": "10844795"
+  },
+  {
+    "id": "vinyl-268090",
+    "title": "Life After Death",
+    "artist": "The Notorious B.I.G.",
+    "year": 1997,
+    "genre": "Hip Hop",
+    "styles": [
+      "Gangsta",
+      "Boom Bap",
+      "Hardcore Hip-Hop",
+      "Pop Rap"
+    ],
+    "coverUrl": "https://i.discogs.com/3o8Y0Ss1T-xH-V2TsQAjFaDrdshYApbes41pTRkooGA/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2ODA5/MC0xNjU0MTAwMzU0/LTg3NTIuanBlZw.jpeg",
+    "price": 107.41,
+    "stock": 8,
+    "discogsId": "268090"
+  },
+  {
+    "id": "vinyl-227021",
+    "title": "Reasonable Doubt",
+    "artist": "Jay-Z",
+    "year": 1996,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious",
+      "Gangsta",
+      "Boom Bap",
+      "Jazzy Hip-Hop"
+    ],
+    "coverUrl": "https://i.discogs.com/n5pJGyZZzPhCoTjw8t-RtJjJXLzuoX2MSouolvZsQK4/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNzAy/MS0xNjg4OTA3NjEw/LTE3MzguanBlZw.jpeg",
+    "price": 107.95,
+    "stock": 7,
+    "discogsId": "227021"
+  },
+  {
+    "id": "vinyl-753411",
+    "title": "In My Lifetime, Vol. 1",
+    "artist": "Jay-Z",
+    "year": 1997,
+    "genre": "Hip Hop",
+    "styles": [
+      "Pop Rap"
+    ],
+    "coverUrl": "https://i.discogs.com/sFEm1_XixU7eTb6Pbi6fUaS1qJA04uraE7YRSTvORFA/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1MzQx/MS0xMzUwODgzNzg2/LTYyNTQuanBlZw.jpeg",
+    "price": 108.02,
+    "stock": 19,
+    "discogsId": "753411"
+  },
+  {
+    "id": "vinyl-441333",
+    "title": "The Blueprint",
+    "artist": "Jay-Z",
+    "year": 2001,
+    "genre": "Hip Hop",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/gRbw8AzH0sF3Sb8udHAn8M9cyArN1s2MQK62a248X4s/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0MTMz/My0xMzc5ODQ3MDg5/LTk2MDAuanBlZw.jpeg",
+    "price": 90.19,
+    "stock": 17,
+    "discogsId": "441333"
+  },
+  {
+    "id": "vinyl-298151",
+    "title": "It Was Written",
+    "artist": "Nas",
+    "year": 1996,
+    "genre": "Hip Hop",
+    "styles": [
+      "Gangsta",
+      "Conscious",
+      "Boom Bap"
+    ],
+    "coverUrl": "https://i.discogs.com/CaNnEy8noqvqSbU2zRO2LDg7YpZgaukKOP8kcZcisoo/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5ODE1/MS0xNjYwNDI4MjYx/LTc4OTQuanBlZw.jpeg",
+    "price": 107.78,
+    "stock": 7,
+    "discogsId": "298151"
+  },
+  {
+    "id": "vinyl-347861",
+    "title": "Paid in Full",
+    "artist": "Rakim & Eric B",
+    "year": 1987,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious"
+    ],
+    "coverUrl": "https://i.discogs.com/quMTtfZf_rzt0zeC5pCo4RLVukYe7FUcGGAYgkWxFtM/rs:fit/g:sm/q:90/h:320/w:320/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0Nzg2/MS0xNTA0NjIwOTY3/LTk0NzYuanBlZw.jpeg",
+    "price": 94.86,
+    "stock": 11,
+    "discogsId": "347861"
+  },
+  {
+    "id": "vinyl-106617",
+    "title": "Paid in Full",
+    "artist": "Rakim",
+    "year": 1987,
+    "genre": "Hip Hop",
+    "styles": [
+      "Boom Bap",
+      "Conscious"
+    ],
+    "coverUrl": "https://i.discogs.com/roGxPfLQaEZqOBwWNUktR8bwhbvyG89EFcpJHaHLsd8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNjYx/Ny0xNzI4OTM3MDkw/LTk2MDQuanBlZw.jpeg",
+    "price": 88.63,
+    "stock": 11,
+    "discogsId": "106617"
+  },
+  {
+    "id": "vinyl-9200786",
+    "title": "Licensed to Ill",
+    "artist": "Beastie Boys",
+    "year": 1986,
+    "genre": "Hip Hop",
+    "styles": [],
+    "coverUrl": "https://i.discogs.com/VQBJDMFUTaCBqS7ObBQIty7ZFgdv5p8rUvUw5bWTW0U/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTkyMDA3/ODYtMTQ3NjU1MDMy/OS05MjQ2LmpwZWc.jpeg",
+    "price": 85.36,
+    "stock": 8,
+    "discogsId": "9200786"
+  },
+  {
+    "id": "vinyl-1651542",
+    "title": "Paul's Boutique",
+    "artist": "Beastie Boys",
+    "year": 1989,
+    "genre": "Hip Hop",
+    "styles": [
+      "Boom Bap"
+    ],
+    "coverUrl": "https://i.discogs.com/bGAlx3TL63noIQKqaRy9yyRMajcv6CinhsL3QUiHKLA/rs:fit/g:sm/q:90/h:501/w:505/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE1/NDItMTc4NTg4ODU5/Ni00MzgxLnBuZw.jpeg",
+    "price": 83.16,
+    "stock": 7,
+    "discogsId": "1651542"
+  },
+  {
+    "id": "vinyl-592674",
+    "title": "Doggystyle",
+    "artist": "Snoop Dogg",
+    "year": 1993,
+    "genre": "Hip Hop",
+    "styles": [
+      "Gangsta",
+      "G-Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/i7q0EA2ldSQbZS5zJmMWqpI65rHVQTXeJ1UyWRTNGhU/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5MjY3/NC0xNDMyNTUzMjQx/LTI1OTcuanBlZw.jpeg",
+    "price": 84.21,
+    "stock": 12,
+    "discogsId": "592674"
+  },
+  {
+    "id": "vinyl-11028597",
+    "title": "Ginuwine... the Bachelor",
+    "artist": "Ginuwine",
+    "year": 1996,
+    "genre": "Hip Hop",
+    "styles": [
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/qUCKs1jOVQABbCJCMC3409qEcKl7yeLbD6zdhzXTJtI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMDI4/NTk3LTE1MDg1MzAz/OTAtMjM2NC5qcGVn.jpeg",
+    "price": 86.6,
+    "stock": 14,
+    "discogsId": "11028597"
+  },
+  {
+    "id": "vinyl-485114",
+    "title": "Get Rich or Die Tryin'",
+    "artist": "50 Cent",
+    "year": 2003,
+    "genre": "Hip Hop",
+    "styles": [
+      "Gangsta",
+      "Pop Rap"
+    ],
+    "coverUrl": "https://i.discogs.com/euk9H4o6xnCewgmBRnkkCPqRTK_MLLgoKoQ4KXmmPnw/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NTEx/NC0xNjgxNDY2ODA3/LTQ4MzYuanBlZw.jpeg",
+    "price": 81.74,
+    "stock": 9,
+    "discogsId": "485114"
+  },
+  {
+    "id": "vinyl-5191929",
+    "title": "The Eminem Show",
+    "artist": "Eminem",
+    "year": 2002,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious",
+      "Pop Rap",
+      "Hardcore Hip-Hop"
+    ],
+    "coverUrl": "https://i.discogs.com/C9pmsoMG3BwNOxgc8mQIhwvZCDVNGcISdbBTk0t3Uu8/rs:fit/g:sm/q:90/h:494/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxOTE5/MjktMTM4NzAzNTE4/MC00NDA1LmpwZWc.jpeg",
+    "price": 92.14,
+    "stock": 13,
+    "discogsId": "5191929"
+  },
+  {
+    "id": "vinyl-223754",
+    "title": "Marshall Mathers LP",
+    "artist": "Eminem",
+    "year": 2000,
+    "genre": "Hip Hop",
+    "styles": [
+      "Hardcore Hip-Hop",
+      "Horrorcore"
+    ],
+    "coverUrl": "https://i.discogs.com/SqnVZ6xx8gxXqwnfUOTJUF0LHNpuilA5KiHnU6eOQG4/rs:fit/g:sm/q:90/h:612/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMzc1/NC0xNzQ0NTYyMDA3/LTM1NDkuanBlZw.jpeg",
+    "price": 95.83,
+    "stock": 9,
+    "discogsId": "223754"
+  },
+  {
+    "id": "vinyl-530085",
+    "title": "Late Registration",
+    "artist": "Kanye West",
+    "year": 2005,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious",
+      "Pop Rap",
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/RBO5O5c5jOGxYY7C3w9ZSzqyiz3iV3YB2QK_qYTEG8w/rs:fit/g:sm/q:90/h:595/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUzMDA4/NS0xMzk5NDUzOTk4/LTg4NTguanBlZw.jpeg",
+    "price": 95.01,
+    "stock": 14,
+    "discogsId": "530085"
+  },
+  {
+    "id": "vinyl-233445",
+    "title": "The College Dropout",
+    "artist": "Kanye West",
+    "year": 2004,
+    "genre": "Hip Hop",
+    "styles": [
+      "Pop Rap",
+      "Conscious",
+      "Contemporary R&B"
+    ],
+    "coverUrl": "https://i.discogs.com/bbYRxCngKfYkzKx5TUuYKGod4DpYv535H363fx8qaKE/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMzQ0/NS0xNDg5ODEwNDA0/LTk3MDEuanBlZw.jpeg",
+    "price": 85.83,
+    "stock": 10,
+    "discogsId": "233445"
+  },
+  {
+    "id": "vinyl-4842692",
+    "title": "Yeezus",
+    "artist": "Kanye West",
+    "year": 2013,
+    "genre": "Hip Hop",
+    "styles": [
+      "Hardcore Hip-Hop",
+      "Pop Rap",
+      "Electro",
+      "Industrial",
+      "Experimental"
+    ],
+    "coverUrl": "https://i.discogs.com/u3QFQD66pcbeSu1T93CuA6i6PixIaT3tUBWh0w2jaU4/rs:fit/g:sm/q:90/h:484/w:480/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NDI2/OTItMTM4ODg0Mjkw/OC0xNDI3LmpwZWc.jpeg",
+    "price": 95.49,
+    "stock": 15,
+    "discogsId": "4842692"
+  },
+  {
+    "id": "vinyl-3975953",
+    "title": "good kid, m.A.A.d city",
+    "artist": "Kendrick Lamar",
+    "year": 2012,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious"
+    ],
+    "coverUrl": "https://i.discogs.com/m8eUFdh6Dmu3VIwfNJUNI8Eht0dZfJyB9ycEYgatQdY/rs:fit/g:sm/q:90/h:588/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NzU5/NTMtMTU3MDQwNDc5/NS01Njk0LmpwZWc.jpeg",
+    "price": 96.63,
+    "stock": 18,
+    "discogsId": "3975953"
+  },
+  {
+    "id": "vinyl-7557957",
+    "title": "To Pimp a Butterfly",
+    "artist": "Kendrick Lamar",
+    "year": 2015,
+    "genre": "Hip Hop",
+    "styles": [
+      "Conscious",
+      "Jazzy Hip-Hop",
+      "G-Funk"
+    ],
+    "coverUrl": "https://i.discogs.com/mzZN2JyPeiMrz8YnZd04bKifNZ36K5zMECcfHvnTzFk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1NTc5/NTctMTQ0Mzk4MjAy/NC01NTk2LmpwZWc.jpeg",
+    "price": 84.38,
+    "stock": 19,
+    "discogsId": "7557957"
+  },
+  {
+    "id": "vinyl-4418438",
+    "title": "Legend",
+    "artist": "Bob Marley",
+    "year": 1984,
+    "genre": "Reggae",
+    "styles": [
+      "Reggae",
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/KKZdvpp6clCzTNxIuMA5GC8vnp1dS6-AMuRdG9cB1BY/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0MTg0/MzgtMTY2NDM1NTE4/MS04MzA3LmpwZWc.jpeg",
+    "price": 107.47,
+    "stock": 19,
+    "discogsId": "4418438"
+  },
+  {
+    "id": "vinyl-525689",
+    "title": "Exodus",
+    "artist": "Bob Marley",
+    "year": 1977,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae",
+      "Reggae",
+      "Soul"
+    ],
+    "coverUrl": "https://i.discogs.com/xsY4UV8zfLe5kCeZMnahmNhJO4WQX2ix8UNJ1q80nAg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyNTY4/OS0xNTY2OTQ5NzI4/LTM1MTguanBlZw.jpeg",
+    "price": 128.59,
+    "stock": 9,
+    "discogsId": "525689"
+  },
+  {
+    "id": "vinyl-2007212",
+    "title": "Rastaman Vibration",
+    "artist": "Bob Marley",
+    "year": 1976,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/eHcZg14Wt4qKQmOZjJtkPGoWOreVOvDyAcgT7f7JGEY/rs:fit/g:sm/q:90/h:606/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMDcy/MTItMTM3MDczNTAw/MS05ODQ0LmpwZWc.jpeg",
+    "price": 119.84,
+    "stock": 16,
+    "discogsId": "2007212"
+  },
+  {
+    "id": "vinyl-2348903",
+    "title": "Catch a Fire",
+    "artist": "The Wailers",
+    "year": 1973,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae",
+      "Reggae-Pop"
+    ],
+    "coverUrl": "https://i.discogs.com/yTWfC82U2WQnuPUubvr0TPdR-p-BMCzUTgvshdTE-sk/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNDg5/MDMtMTM4NzMwMzgx/NC01NjE2LmpwZWc.jpeg",
+    "price": 92.51,
+    "stock": 19,
+    "discogsId": "2348903"
+  },
+  {
+    "id": "vinyl-550415",
+    "title": "Burnin'",
+    "artist": "The Wailers",
+    "year": 1973,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/Y473hdmU9Ew7NIzoCQVmT6PhKTkbuh06ehlmigcQLbU/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MDQx/NS0xNjk4OTQyNTc2/LTc0ODEuanBlZw.jpeg",
+    "price": 77.63,
+    "stock": 8,
+    "discogsId": "550415"
+  },
+  {
+    "id": "vinyl-521861",
+    "title": "Legalize It",
+    "artist": "Peter Tosh",
+    "year": 1976,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/0P2qMrUA23WWqUJx8N9aWHovJ1Wa-3ULHGyBf2t7R6I/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyMTg2/MS0xMTQxNDE1MzY5/LmpwZWc.jpeg",
+    "price": 105.11,
+    "stock": 12,
+    "discogsId": "521861"
+  },
+  {
+    "id": "vinyl-755642",
+    "title": "Equal Rights",
+    "artist": "Peter Tosh",
+    "year": 1977,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/yZ9uwCr4e2Fy_R1q-RkqWM1Vf31MajZoGIeEqrzFD5E/rs:fit/g:sm/q:90/h:596/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc1NTY0/Mi0xMjgwNjY0OTE0/LmpwZWc.jpeg",
+    "price": 103.89,
+    "stock": 16,
+    "discogsId": "755642"
+  },
+  {
+    "id": "vinyl-5953658",
+    "title": "Marcus Garvey",
+    "artist": "Burning Spear",
+    "year": 1975,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/3AvOIoB_WzYLIMFGMyLLktaWRkLg24YnDDariQbt8H8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5NTM2/NTgtMTQxNjkxNzc1/OS0yMzg5LmpwZWc.jpeg",
+    "price": 92.15,
+    "stock": 18,
+    "discogsId": "5953658"
+  },
+  {
+    "id": "vinyl-3520648",
+    "title": "The Harder They Come",
+    "artist": "Jimmy Cliff",
+    "year": 1972,
+    "genre": "Reggae",
+    "styles": [
+      "Soundtrack",
+      "Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/nWQFMYFZlsdGgXgWOleuAJEZ7ob_yWAy5bNF8Z44JCQ/rs:fit/g:sm/q:90/h:601/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MjA2/NDgtMTQ0Mzg3NjIw/NS01NTgzLmpwZWc.jpeg",
+    "price": 84.21,
+    "stock": 18,
+    "discogsId": "3520648"
+  },
+  {
+    "id": "vinyl-536515",
+    "title": "Wonderful World, Beautiful People",
+    "artist": "Jimmy Cliff",
+    "year": 1969,
+    "genre": "Reggae",
+    "styles": [
+      "Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/FSIhvYODuY3pLB6Pge576MaBZ5f5zJONPqzOdP349Ww/rs:fit/g:sm/q:90/h:596/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUzNjUx/NS0xMjkwNjM2NzQ4/LmpwZWc.jpeg",
+    "price": 86.38,
+    "stock": 11,
+    "discogsId": "536515"
+  },
+  {
+    "id": "vinyl-5016381",
+    "title": "Funky Kingston",
+    "artist": "Toots and the Maytals",
+    "year": 1973,
+    "genre": "Reggae",
+    "styles": [
+      "Soul",
+      "Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/KaUvzdg7Qd5mJdhezZwcWYddIckCnfTXdP-Mu3AZdIc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwMTYz/ODEtMTQxNjgxODY3/NS0zOTg2LmpwZWc.jpeg",
+    "price": 86.39,
+    "stock": 17,
+    "discogsId": "5016381"
+  },
+  {
+    "id": "vinyl-594224",
+    "title": "Pressure Drop",
+    "artist": "Toots and the Maytals",
+    "year": 1969,
+    "genre": "Reggae",
+    "styles": [
+      "Rocksteady"
+    ],
+    "coverUrl": "https://i.discogs.com/9EtIpdFf8u787Vt4WrY25dUQPqgSLFMoMeuooNOduxk/rs:fit/g:sm/q:90/h:498/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU5NDIy/NC0xMTc2ODExOTQx/LmpwZWc.jpeg",
+    "price": 86.81,
+    "stock": 18,
+    "discogsId": "594224"
+  },
+  {
+    "id": "vinyl-12005792",
+    "title": "Survival",
+    "artist": "Bob Marley",
+    "year": 1979,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae",
+      "Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/4u778x2h81QRBXVKZISqb2FqwAu-FTbjdvC4uX4g9-w/rs:fit/g:sm/q:90/h:605/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMDA1/NzkyLTE1ODc3MjAx/NTEtNDQxMC5qcGVn.jpeg",
+    "price": 118.25,
+    "stock": 18,
+    "discogsId": "12005792"
+  },
+  {
+    "id": "vinyl-509137",
+    "title": "Uprising",
+    "artist": "Bob Marley",
+    "year": 1980,
+    "genre": "Reggae",
+    "styles": [
+      "Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/cIfSaRJ_SOLvk_89HjqCirRSwFMS10cdVX1Y8Ly1-pE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwOTEz/Ny0xNzQ1Njc3MDU2/LTc0NDEuanBlZw.jpeg",
+    "price": 109.31,
+    "stock": 15,
+    "discogsId": "509137"
+  },
+  {
+    "id": "vinyl-427811",
+    "title": "Kaya",
+    "artist": "Bob Marley",
+    "year": 1978,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae",
+      "Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/3CiB6FRtYFFGP3o1XPx0ARn6fB8MU7v8NHWDs4wG1ig/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyNzgx/MS0xMjYxMTQyOTMx/LmpwZWc.jpeg",
+    "price": 114.15,
+    "stock": 15,
+    "discogsId": "427811"
+  },
+  {
+    "id": "vinyl-671351",
+    "title": "Confrontation",
+    "artist": "Bob Marley",
+    "year": 1983,
+    "genre": "Reggae",
+    "styles": [
+      "Reggae",
+      "Roots Reggae",
+      "Rhythm & Blues"
+    ],
+    "coverUrl": "https://i.discogs.com/bjUgR6UlY-MAu58aB23qENPacu2ASuiMSTaqWlgxDtg/rs:fit/g:sm/q:90/h:603/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3MTM1/MS0xMjY0MjkwMjQ5/LmpwZWc.jpeg",
+    "price": 123.54,
+    "stock": 10,
+    "discogsId": "671351"
+  },
+  {
+    "id": "vinyl-557836",
+    "title": "Natty Dread",
+    "artist": "Bob Marley",
+    "year": 1974,
+    "genre": "Reggae",
+    "styles": [
+      "Reggae",
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/IF9JDZoHGbQpSvJr4IIS1oB_LKNQt1oFMVHB_uPQFEw/rs:fit/g:sm/q:90/h:475/w:480/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1Nzgz/Ni0xMTQxNzUyNTgy/LmpwZWc.jpeg",
+    "price": 126.39,
+    "stock": 12,
+    "discogsId": "557836"
+  },
+  {
+    "id": "vinyl-362025",
+    "title": "Live!",
+    "artist": "Bob Marley",
+    "year": 1975,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/Bp27hJjuGwSL1lNSLCD-6bb5Wj4C46oVzntPrJB6IP8/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2MjAy/NS0xNjQ3MTY2NTYy/LTM5NTIuanBlZw.jpeg",
+    "price": 114.2,
+    "stock": 16,
+    "discogsId": "362025"
+  },
+  {
+    "id": "vinyl-3101591",
+    "title": "Bush Doctor",
+    "artist": "Peter Tosh",
+    "year": 1978,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/Z-GU8Tk4jhU7AlbXXWJPkGXczTzIPL3PLf7sbEHMWPU/rs:fit/g:sm/q:90/h:612/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMDE1/OTEtMTQ3NjI3OTg3/My01NzI4LmpwZWc.jpeg",
+    "price": 96.11,
+    "stock": 19,
+    "discogsId": "3101591"
+  },
+  {
+    "id": "vinyl-3520648",
+    "title": "The Harder They Come",
+    "artist": "Jimmy Cliff",
+    "year": 1972,
+    "genre": "Reggae",
+    "styles": [
+      "Soundtrack",
+      "Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/nWQFMYFZlsdGgXgWOleuAJEZ7ob_yWAy5bNF8Z44JCQ/rs:fit/g:sm/q:90/h:601/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1MjA2/NDgtMTQ0Mzg3NjIw/NS01NTgzLmpwZWc.jpeg",
+    "price": 93.73,
+    "stock": 17,
+    "discogsId": "3520648"
+  },
+  {
+    "id": "vinyl-2785131",
+    "title": "Two Sevens Clash",
+    "artist": "Culture",
+    "year": 1977,
+    "genre": "Reggae",
+    "styles": [
+      "Roots Reggae"
+    ],
+    "coverUrl": "https://i.discogs.com/MDrrlyCdvyLx7W5QPwoPXbTJqQqux1-gzGBCiOPcwj0/rs:fit/g:sm/q:90/h:595/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3ODUx/MzEtMTM4MzQ5NzA1/Ni04NTEyLmpwZWc.jpeg",
+    "price": 90.91,
+    "stock": 6,
+    "discogsId": "2785131"
+  },
+  {
+    "id": "vinyl-14801688",
+    "title": "Dub from the Roots",
+    "artist": "Lee Perry",
+    "year": 1973,
+    "genre": "Reggae",
+    "styles": [
+      "Dub"
+    ],
+    "coverUrl": "https://i.discogs.com/pW26Ls4IdjpM8ZDF0_-cK2n1wtag6ttPUZl1G7KbGnM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODAx/Njg4LTE2NTcyMjg5/MzItNTY0MS5qcGVn.jpeg",
+    "price": 79.41,
+    "stock": 18,
+    "discogsId": "14801688"
+  },
+  {
+    "id": "vinyl-2156466",
+    "title": "No Escape",
+    "artist": "Alborosie",
+    "year": 2007,
+    "genre": "Reggae",
+    "styles": [
+      "Dancehall"
+    ],
+    "coverUrl": "https://i.discogs.com/1Xaw-QfJsIL6UOc4DRvhkxwvaCXlf_U2OR2U2T_m6hE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNTY0/NjYtMTM3NzIwOTQ3/My05MjcyLmpwZWc.jpeg",
+    "price": 82.58,
+    "stock": 17,
+    "discogsId": "2156466"
   }
 ]

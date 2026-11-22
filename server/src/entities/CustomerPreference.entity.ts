@@ -15,13 +15,13 @@ export class CustomerPreference {
   customer: Customer;
 
   @Column('text', { array: true })
-  favoriteGenres: string[]; // Genres user explicitly said they like
+  favoriteGenres: string[];
 
   @Column('text', { array: true })
-  favoriteArtists: string[]; // Artists user explicitly mentioned
+  favoriteArtists: string[];
 
-  @Column()
-  origin: 'chat' | 'inferred'; // 'chat' = user told us, 'inferred' = derived from purchase history
+  @Column('varchar')
+  origin: 'chat' | 'inferred';
 
   @UpdateDateColumn()
   updatedAt: Date;

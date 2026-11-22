@@ -8,6 +8,7 @@ const AI_API_KEY = process.env.AI_API_KEY;
 const AI_MODEL = process.env.AI_MODEL || "gemini-2.0-flash";
 
 interface ChatResponse {
+  messageId: string;
   message: string;
   suggestedVinylIds: string[];
   estimatedTokens: number;
@@ -41,40 +42,89 @@ export class ChatService {
   }
 
   /**
-   * Infere preferências do cliente a partir do histórico de pedidos ENTREGUE.
+   * Extrai gêneros mencionados na mensagem do usuário.
+   */
+  private extractGenresFromMessage(message: string): string[] {
+    const genreKeywords: Record<string, string[]> = {
+      Rock: ["rock", "hard rock", "prog rock", "rock clássico"],
+      Jazz: ["jazz", "bebop", "modal jazz"],
+      Pop: ["pop", "pop rock"],
+      Electronic: ["eletrônico", "electronic", "synth", "house", "techno"],
+      Classical: ["clássica", "classical", "orquestra", "sinfonia"],
+      "Funk / Soul": ["funk", "soul", "r&b", "groove"],
+      "Hip Hop": ["hip hop", "rap", "hip-hop"],
+      Reggae: ["reggae", "dub", "ska"],
+    };
+
+    const messageLower = message.toLowerCase();
+    const foundGenres: string[] = [];
+
+    for (const [genre, keywords] of Object.entries(genreKeywords)) {
+      for (const keyword of keywords) {
+        if (messageLower.includes(keyword)) {
+          foundGenres.push(genre);
+          break;
+        }
+      }
+    }
+
+    return foundGenres;
+  }
+
+  /**
+   * Infere preferências do cliente.
+   * Prioridade:
+   * 1. Gêneros mencionados na mensagem do usuário (o que ele quer AGORA)
+   * 2. Histórico de pedidos ENTREGUE (padrão do cliente)
+   * 3. Vazio (retorna todos os gêneros com score igual)
    */
   async inferPreferencesFromHistory(
-    customerId: string
+    customerId: string,
+    userMessage?: string
   ): Promise<{ genres: string[]; artists: string[] }> {
     try {
-      // Busca pedidos do cliente com status ENTREGUE (via repositório customizado)
-      const orders = await orderRepository.findByCustomerAndStatus(
-        customerId,
-        "ENTREGUE"
-      );
+      // PRIORIDADE 1: Extrai gêneros da mensagem do usuário (o que ele quer AGORA)
+      let topGenres: string[] = [];
+      if (userMessage) {
+        topGenres = this.extractGenresFromMessage(userMessage);
+      }
 
-      const genres = new Map<string, number>();
+      // PRIORIDADE 2: Se não mencionou gênero na mensagem, usa histórico
+      if (topGenres.length === 0) {
+        const orders = await orderRepository.findByCustomerAndStatus(
+          customerId,
+          "ENTREGUE"
+        );
+
+        const genres = new Map<string, number>();
+        for (const order of orders) {
+          if (order.items && Array.isArray(order.items)) {
+            for (const item of order.items) {
+              if (item.category) {
+                genres.set(item.category, (genres.get(item.category) || 0) + 1);
+              }
+            }
+          }
+        }
+
+        topGenres = Array.from(genres.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([genre]) => genre);
+      }
+
+      // Busca artistas do histórico (sempre)
+      const orders = await orderRepository.findByCustomerId(customerId);
       const artists = new Set<string>();
-
       for (const order of orders) {
         if (order.items && Array.isArray(order.items)) {
           for (const item of order.items) {
-            // item.category vem do seed e é o gênero
-            if (item.category) {
-              genres.set(item.category, (genres.get(item.category) || 0) + 1);
-            }
             if (item.artist) {
               artists.add(item.artist);
             }
           }
         }
       }
-
-      // Top 3 genres by frequency
-      const topGenres = Array.from(genres.entries())
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 3)
-        .map(([genre]) => genre);
 
       return {
         genres: topGenres,
@@ -153,38 +203,48 @@ export class ChatService {
 
   /**
    * Monta o prompt para a IA com contexto estruturado.
-   * Inclui:
-   * - Perfil breve do cliente
-   * - Shortlist de vinis candidatos
-   * - Pergunta do usuário
+   * RAG: Passa contexto do cliente + catálogo + pergunta
+   * A IA recomenda LIVREMENTE, não é pré-filtrada pelo backend
    */
-  private buildPrompt(
+  private async buildPrompt(
     userMessage: string,
     genres: string[],
     artists: string[],
-    recommendedVinyls: string[]
-  ): string {
-    // Buscar dados dos vinis recomendados (fake: vamos usar os IDs)
-    const vinylList = recommendedVinyls.map((id) => `- ${id}`).join("\n");
+    recommendedVinylIds: string[]
+  ): Promise<{ prompt: string; catalogForAI: any[] }> {
+    // Buscar TODOS os vinis do catálogo (ou pelo menos 60+)
+    // Priorizar os recomendados, mas mostrar variedade
+    const allVinyls = await vinylRepository.findAll();
+    const topRecommended = recommendedVinylIds.slice(0, 20).map(id =>
+      allVinyls.find(v => v.id === id)
+    ).filter(Boolean);
 
-    return `Você é um assistente especializado em recomendação de discos de vinil.
+    // Mix: top recomendados + alguns aleatórios de outros gêneros
+    const otherVinyls = allVinyls.filter(v => !recommendedVinylIds.includes(v.id)).slice(0, 20);
+    const catalogForAI = [...topRecommended, ...otherVinyls].slice(0, 50);
 
-## Perfil do Cliente
-- Gêneros favoritos: ${genres.length > 0 ? genres.join(", ") : "Diversos"}
-- Artistas de interesse: ${artists.length > 0 ? artists.join(", ") : "Diversos"}
+    const catalogText = catalogForAI
+      .map((v, idx) => `${idx}. ${v.title} (${v.artist}, ${v.genre}, ${v.year})`)
+      .join("\n");
 
-## Discos Recomendados (use estes como base):
-${vinylList}
+    const historyText = artists.length > 0
+      ? `Artistas que já comprou: ${artists.join(", ")}`
+      : "Sem histórico de compras ainda";
 
-## Instrução
-Responda em português de forma amigável e concisa (máximo 150 palavras).
-Recomende discos da lista acima quando relevante.
-Se o cliente perguntar sobre um disco específico, dê informações úteis.
+    const prompt = `Você recomenda vinis em português, de forma amigável.
 
-## Pergunta do Cliente:
-${userMessage}
+Perfil: ${genres.length > 0 ? genres.join(", ") : "Diversos"} | ${historyText}
 
-Resposta:`;
+Catálogo (use SÓ o ÍNDICE, NUNCA escreva nome/artista):
+${catalogText}
+
+Pergunta: "${userMessage}"
+
+RÁPIDO! Recomende 2-3 discos em ÍNDICES: [0], [5], [12], etc.
+Formato: "[0] - breve motivo\n[5] - breve motivo\n[12] - breve motivo"
+Máx 150 palavras TOTAL. Amigável mas conciso. Nada de intro longa.`;
+
+    return { prompt, catalogForAI };
   }
 
   /**
@@ -211,7 +271,7 @@ Resposta:`;
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: {
-              maxOutputTokens: 200,
+              maxOutputTokens: 1500,
               temperature: 0.7,
             },
           }),
@@ -233,7 +293,7 @@ Resposta:`;
         data?.candidates?.[0]?.content?.parts?.[0]?.text || "Desculpe, não consegui responder.";
 
       // Estimar tokens (aproximado: 1 token ≈ 4 chars em inglês, 2.5 em português)
-      const estimatedTokens = Math.ceil(text.length / 2.5) + 50;
+      const estimatedTokens = Math.ceil(text.length / 2.5) + 100;
 
       return { text, tokensUsed: estimatedTokens };
     } catch (error) {
@@ -243,13 +303,55 @@ Resposta:`;
   }
 
   /**
+   * Extrai os vinis mencionados na resposta da IA
+   * A IA cita "título (artista)" então a gente faz matching inteligente
+   */
+  private async extractRecommendedVinyls(
+    aiResponse: string,
+    candidateIds: string[],
+    inferredGenres?: string[]
+  ): Promise<string[]> {
+    const allVinyls = await vinylRepository.findAll();
+    const responseLC = aiResponse.toLowerCase();
+    const foundVinyls: string[] = [];
+
+    // Estratégia: procura títulos mencionados na resposta
+    for (const vinyl of allVinyls) {
+      const titleLC = vinyl.title.toLowerCase();
+      const artistLC = vinyl.artist.toLowerCase();
+
+      // Busca exata por título
+      if (titleLC.length > 4 && responseLC.includes(titleLC)) {
+        foundVinyls.push(vinyl.id);
+        continue;
+      }
+
+      // Busca por "título (artista)" ou "artista - título"
+      if (
+        responseLC.includes(`${titleLC} (${artistLC})`) ||
+        responseLC.includes(`${artistLC} - ${titleLC}`)
+      ) {
+        foundVinyls.push(vinyl.id);
+      }
+    }
+
+    // Se encontrou algo, retorna
+    if (foundVinyls.length > 0) {
+      return foundVinyls.slice(0, 5);
+    }
+
+    // Fallback: retorna top 5 recomendados pelo ranking do backend
+    return candidateIds.slice(0, 5);
+  }
+
+  /**
    * Fluxo principal: processar pergunta do cliente
    * 1. Sanitizar entrada
    * 2. Inferir preferências
    * 3. Buscar shortlist de vinis
-   * 4. Chamar IA
-   * 5. Extrair IDs de vinil da resposta (regex simples)
-   * 6. Validar IDs
+   * 4. Montar prompt com dados completos dos vinis
+   * 5. Chamar IA
+   * 6. Extrair nomes de vinis mencionados na resposta
    * 7. Gravar mensagem no banco
    */
   async processUserMessage(
@@ -259,8 +361,8 @@ Resposta:`;
     // 1. Sanitizar
     const sanitized = this.sanitizeUserInput(userMessage);
 
-    // 2. Inferir preferências
-    const inferred = await this.inferPreferencesFromHistory(customerId);
+    // 2. Inferir preferências (do histórico ou da mensagem)
+    const inferred = await this.inferPreferencesFromHistory(customerId, sanitized);
 
     // 3. Buscar shortlist
     const recommendedIds = await this.findRecommendedVinyls(
@@ -269,21 +371,15 @@ Resposta:`;
       15
     );
 
-    // 4. Montar prompt e chamar IA
-    const prompt = this.buildPrompt(sanitized, inferred.genres, inferred.artists, recommendedIds);
+    // 4. Montar prompt com catálogo e chamar IA
+    const { prompt, catalogForAI } = await this.buildPrompt(sanitized, inferred.genres, inferred.artists, recommendedIds);
     const aiResponse = await this.callGeminiAPI(prompt);
 
-    // 5. Extrair vinyl IDs da resposta (regex para "vinyl-XXX")
-    const vinylIdPattern = /vinyl-\d+/gi;
-    const extractedIds = Array.from(aiResponse.text.matchAll(vinylIdPattern))
-      .map((m) => m[0])
-      .filter((id) => recommendedIds.includes(id)); // Apenas IDs validados
+    // 5. Extrair índices mencionados pela IA e reescrever resposta
+    const suggestedIds = this.extractIndicesAndRewriteResponse(aiResponse.text, catalogForAI);
+    const finalMessage = this.rewriteResponseWithDiscNames(aiResponse.text, catalogForAI);
 
-    // 6. Validar que os IDs existem no banco
-    const validatedIds = await vinylRepository.findByIds(extractedIds);
-    const validatedIdSet = new Set(validatedIds.map((v) => v.id));
-
-    // 7. Gravar mensagem do usuário
+    // 6. Gravar mensagem do usuário
     const userMsg = new ChatMessage();
     userMsg.id = uuidv4();
     userMsg.customerId = customerId;
@@ -294,22 +390,65 @@ Resposta:`;
     userMsg.modelVersion = AI_MODEL;
     await chatRepository.saveMessage(userMsg);
 
-    // 8. Gravar resposta da IA
+    // 7. Gravar resposta da IA com vinis sugeridos
     const assistantMsg = new ChatMessage();
     assistantMsg.id = uuidv4();
     assistantMsg.customerId = customerId;
     assistantMsg.role = "assistant";
-    assistantMsg.message = aiResponse.text;
+    assistantMsg.message = finalMessage;
     assistantMsg.rating = null;
-    assistantMsg.suggestedVinylIds = Array.from(validatedIdSet);
+    assistantMsg.suggestedVinylIds = suggestedIds;
     assistantMsg.modelVersion = AI_MODEL;
     await chatRepository.saveMessage(assistantMsg);
 
     return {
-      message: aiResponse.text,
-      suggestedVinylIds: Array.from(validatedIdSet),
+      messageId: assistantMsg.id,
+      message: finalMessage,
+      suggestedVinylIds: suggestedIds,
       estimatedTokens: aiResponse.tokensUsed,
     };
+  }
+
+  /**
+   * Extrai os índices [0], [1], etc mencionados na resposta
+   * e retorna os IDs dos vinis correspondentes
+   */
+  private extractIndicesAndRewriteResponse(
+    aiResponse: string,
+    catalogForAI: any[]
+  ): string[] {
+    const indices = new Set<number>();
+    // Procura por padrão [número]
+    const matches = aiResponse.matchAll(/\[(\d+)\]/g);
+    for (const match of matches) {
+      const idx = parseInt(match[1], 10);
+      if (idx < catalogForAI.length) {
+        indices.add(idx);
+      }
+    }
+
+    return Array.from(indices)
+      .slice(0, 5)
+      .map((idx) => catalogForAI[idx]?.id)
+      .filter(Boolean) as string[];
+  }
+
+  /**
+   * Reescreve a resposta substituindo [índice] pelo nome real do disco
+   * Exemplo: "[0] - É essencial" vira "Dark Side of the Moon (Pink Floyd) - É essencial"
+   */
+  private rewriteResponseWithDiscNames(
+    aiResponse: string,
+    catalogForAI: any[]
+  ): string {
+    return aiResponse.replace(/\[(\d+)\]/g, (match, idx) => {
+      const index = parseInt(idx, 10);
+      const vinyl = catalogForAI[index];
+      if (vinyl) {
+        return `${vinyl.title} (${vinyl.artist}, ${vinyl.year})`;
+      }
+      return match;
+    });
   }
 
   /**

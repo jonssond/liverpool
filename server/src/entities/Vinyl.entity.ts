@@ -5,33 +5,33 @@ export class Vinyl {
   @PrimaryColumn('uuid')
   id: string;
 
-  @Column()
+  @Column('varchar')
   title: string;
 
-  @Column()
+  @Column('varchar')
   artist: string;
 
-  @Column()
+  @Column('integer')
   year: number;
 
-  @Column()
-  genre: string; // Rock, Jazz, Pop, Electronic, Classical, Prog, Hip Hop, Soul, etc.
+  @Column('varchar')
+  genre: string;
 
   @Column('text', { array: true })
-  styles: string[]; // Additional styles/tags
+  styles: string[];
 
-  @Column({ nullable: true })
+  @Column('varchar', { nullable: true })
   coverUrl: string;
 
   @Column('decimal', { precision: 10, scale: 2 })
   price: number;
 
-  @Column()
+  @Column('integer')
   stock: number;
 
-  @Column({ nullable: true })
-  discogsId: string; // Reference to Discogs API ID, for future updates
+  @Column('varchar', { nullable: true })
+  discogsId: string;
 
-  @Column({ default: () => 'CURRENT_TIMESTAMP' })
+  @Column('timestamp', { default: () => 'CURRENT_TIMESTAMP' })
   createdAt: Date;
 }

@@ -29,6 +29,7 @@ import ItemDetails from './screens/customer/ItemDetails';
 import CustomerCrud from './screens/admin/CustomerCrud';
 import Dashboard from './screens/admin/Dashboard';
 import Chatbot from './components/Chatbot';
+import SuccessModal from './components/SuccessModal';
 import { apiGetCustomers } from './services/customerApi';
 import { apiGetOrders, apiGetCoupons, apiCreateOrder, apiUpdateOrderStatus } from './services/orderApi';
 
@@ -44,6 +45,16 @@ function AppContent() {
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>('c1');
   
   useEffect(() => {
+    // Fetch vinyls
+    fetch('/api/vinyls')
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setVinyls(data);
+        }
+      })
+      .catch(err => console.warn('Could not fetch vinyls from server:', err.message));
+
     apiGetCustomers()
       .then(data => {
         if (Array.isArray(data) && data.length > 0) {
@@ -70,6 +81,7 @@ function AppContent() {
   }, []);
   
   const [cart, setCart] = useState<{ vinyl: Vinyl; quantity: number }[]>([]);
+  const [successModal, setSuccessModal] = useState({ isOpen: false, title: '', message: '' });
 
   const diogoUser = customers?.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS[0]; 
 
@@ -184,14 +196,20 @@ function AppContent() {
       setCart([]);
       navigate('/my-orders');
 
-      // Delay alert to allow navigation to complete first
+      // Show success modal after navigation
       setTimeout(() => {
         if (result.generatedExchangeCoupon) {
-          alert(
-            `Compra finalizada com status EM PROCESSAMENTO!\nCupom de troca gerado para a sobra: ${result.generatedExchangeCoupon.code} no valor de R$ ${result.generatedExchangeCoupon.value.toFixed(2)}.`
-          );
+          setSuccessModal({
+            isOpen: true,
+            title: 'Compra Finalizada!',
+            message: `Pedido criado com status EM PROCESSAMENTO!\nCupom de troca gerado: ${result.generatedExchangeCoupon.code} (R$ ${result.generatedExchangeCoupon.value.toFixed(2)})`
+          });
         } else {
-          alert('Compra efetuada! Pedido criado com status EM PROCESSAMENTO.');
+          setSuccessModal({
+            isOpen: true,
+            title: 'Compra Efetuada!',
+            message: 'Pedido criado com status EM PROCESSAMENTO.'
+          });
         }
       }, 100);
     } catch (err: any) {
@@ -404,6 +422,14 @@ function AppContent() {
 
       {/* Floating Chatbot widget (only on customer routes) */}
       {!isAdmin && <Chatbot customerId={selectedCustomerId} onAddProductToCart={handleAddToCart} />}
+
+      {/* Success Modal */}
+      <SuccessModal
+        isOpen={successModal.isOpen}
+        title={successModal.title}
+        message={successModal.message}
+        onClose={() => setSuccessModal({ isOpen: false, title: '', message: '' })}
+      />
 
       {/* FOOTER */}
       <footer className="border-t border-faded-olive/15 bg-white/40 py-8 text-center text-xs text-faded-olive">

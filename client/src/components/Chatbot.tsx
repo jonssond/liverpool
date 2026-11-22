@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { sendChatMessage, rateChatMessage, ChatResponse } from '../services/chatApi';
+import { sendChatMessage, rateChatMessage, type ChatResponse } from '../services/chatApi';
 
 interface Vinyl {
   id: string;
@@ -7,6 +7,7 @@ interface Vinyl {
   artist: string;
   genre: string;
   price: number;
+  stock: number;
   coverUrl: string;
 }
 
@@ -56,6 +57,7 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
     try {
       const response: ChatResponse = await sendChatMessage(customerId, userText);
       setMessages(prev => [...prev, {
+        id: response.messageId,
         sender: 'bot',
         text: response.message,
         suggestedVinyls: response.suggestedVinyls.map(v => ({
@@ -64,6 +66,7 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
           artist: v.artist,
           genre: v.genre,
           price: v.price,
+          stock: v.stock,
           coverUrl: v.coverUrl
         })),
         rating: null

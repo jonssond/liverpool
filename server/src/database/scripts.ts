@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { AppDataSource } from "./data-source.js";
 import { Customer } from "../entities/Customer.entity.js";
 import { Coupon } from "../entities/Coupon.entity.js";
+import { seedVinyls } from "./seed-vinyls.js";
 
 const command = process.argv[2];
 
@@ -35,10 +36,9 @@ async function dropDatabase() {
     console.log("Dropping database...");
     await AppDataSource.dropDatabase();
     console.log("Database dropped successfully!");
-    process.exit(0);
   } catch (error) {
     console.error("Error dropping database:", error);
-    process.exit(1);
+    throw error;
   }
 }
 
@@ -48,6 +48,12 @@ async function seedDatabase() {
     if (!AppDataSource.isInitialized) {
       await AppDataSource.initialize();
     }
+
+    console.log("Synchronizing database schema...");
+    await AppDataSource.synchronize();
+
+    console.log("Seeding vinyl catalog...");
+    await seedVinyls();
 
     console.log("Seeding default customers and coupons...");
 
@@ -175,77 +181,42 @@ async function seedDatabase() {
         type: "promocional",
         active: true,
       }),
-      couponRepo.create({
-        id: "cp3",
-        code: "TROCA_DIOGO_50",
-        value: 50.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp4",
-        code: "TROCA_DIOGO_40",
-        value: 40.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp5",
-        code: "TROCA_DIOGO_20",
-        value: 20.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp6",
-        code: "TROCA_DIOGO_35",
-        value: 35.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp7",
-        code: "TROCA_DIOGO_300",
-        value: 300.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
     ];
     await couponRepo.save(coupons);
     console.log("✓ Default coupons seeded successfully");
 
     console.log("\n✓ Database seeded successfully!");
-    process.exit(0);
   } catch (error) {
     console.error("Error seeding database:", error);
-    process.exit(1);
+    throw error;
   }
 }
 
 async function run() {
-  switch (command) {
-    case "drop":
-      await dropDatabase();
-      break;
-    case "seed":
-      await seedDatabase();
-      break;
-    case "reset":
-      await dropDatabase();
-      await seedDatabase();
-      break;
-    default:
-      console.log("Usage: npm run db <command>");
-      console.log("Commands:");
-      console.log("  npm run db:drop     - Drop the database");
-      console.log("  npm run db:seed     - Seed default users and coupons");
-      console.log("  npm run db:reset    - Drop and seed the database");
-      process.exit(0);
+  try {
+    switch (command) {
+      case "drop":
+        await dropDatabase();
+        break;
+      case "seed":
+        await seedDatabase();
+        break;
+      case "reset":
+        await dropDatabase();
+        await seedDatabase();
+        break;
+      default:
+        console.log("Usage: npm run db <command>");
+        console.log("Commands:");
+        console.log("  npm run db:drop     - Drop the database");
+        console.log("  npm run db:seed     - Seed default users and coupons");
+        console.log("  npm run db:reset    - Drop and seed the database");
+        process.exit(0);
+    }
+    process.exit(0);
+  } catch (error) {
+    console.error("Command failed:", error);
+    process.exit(1);
   }
 }
 

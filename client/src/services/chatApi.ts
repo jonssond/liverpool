@@ -1,6 +1,7 @@
 const API_BASE_URL = '/api';
 
 export interface ChatResponse {
+  messageId: string;
   message: string;
   suggestedVinyls: Array<{
     id: string;

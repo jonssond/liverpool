@@ -164,46 +164,6 @@ async function seedInitialData() {
         type: "promocional",
         active: true,
       }),
-      couponRepo.create({
-        id: "cp3",
-        code: "TROCA_DIOGO_50",
-        value: 50.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp4",
-        code: "TROCA_DIOGO_40",
-        value: 40.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp5",
-        code: "TROCA_DIOGO_20",
-        value: 20.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp6",
-        code: "TROCA_DIOGO_35",
-        value: 35.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
-      couponRepo.create({
-        id: "cp7",
-        code: "TROCA_DIOGO_300",
-        value: 300.0,
-        type: "troca",
-        active: true,
-        customerId: "c1",
-      }),
     ];
     await couponRepo.save(coupons);
     console.log("Initial coupons seeded successfully.");

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { randomUUID } from "crypto";
 import { AppDataSource } from "./data-source.js";
 import { Vinyl } from "../entities/Vinyl.entity.js";
 import { ChatMessage } from "../entities/ChatMessage.entity.js";
@@ -49,7 +50,7 @@ export async function seedVinyls() {
     // Criar entidades Vinyl
     const vinyls = catalogData.map((entry) =>
       vinylRepo.create({
-        id: entry.id,
+        id: randomUUID(),
         title: entry.title,
         artist: entry.artist,
         year: entry.year,
@@ -64,59 +65,6 @@ export async function seedVinyls() {
 
     await vinylRepo.save(vinyls);
     console.log(`✓ ${vinyls.length} vinis salvos`);
-
-    // Seed de feedback de exemplo
-    // Simulando que Diogo (c1) gostou de recomendações de Rock/Jazz
-    // e John (c2) gostou de recomendações de Jazz/Pop
-    console.log("📝 Seedando feedback de exemplo...");
-
-    const exampleFeedback: Partial<ChatMessage>[] = [
-      {
-        id: "msg-1",
-        customerId: "c1",
-        role: "assistant",
-        message:
-          "Recomendo 'The Dark Side of the Moon' de Pink Floyd (1973). É uma obra-prima do rock progressivo com som extraordinário em vinil.",
-        suggestedVinylIds: ["vinyl-1"],
-        rating: "helpful",
-        modelVersion: "gemini-3.5-flash",
-      },
-      {
-        id: "msg-2",
-        customerId: "c1",
-        role: "assistant",
-        message: "Para algo mais clássico, 'Kind of Blue' de Miles Davis é imprescindível.",
-        suggestedVinylIds: ["vinyl-2"],
-        rating: "helpful",
-        modelVersion: "gemini-3.5-flash",
-      },
-      {
-        id: "msg-3",
-        customerId: "c2",
-        role: "assistant",
-        message:
-          "Se prefere pop, 'Thriller' de Michael Jackson é o álbum mais vendido de todos os tempos.",
-        suggestedVinylIds: ["vinyl-4"],
-        rating: "helpful",
-        modelVersion: "gemini-3.5-flash",
-      },
-      {
-        id: "msg-4",
-        customerId: "c2",
-        role: "assistant",
-        message: "'Moanin'' de Art Blakey é uma joia do hard bop que não pode faltar.",
-        suggestedVinylIds: ["vinyl-8"],
-        rating: "helpful",
-        modelVersion: "gemini-3.5-flash",
-      },
-    ];
-
-    for (const feedback of exampleFeedback) {
-      const msg = chatRepo.create(feedback);
-      await chatRepo.save(msg);
-    }
-
-    console.log(`✓ ${exampleFeedback.length} mensagens de feedback criadas`);
   } catch (error) {
     console.error("❌ Erro ao seedar vinis:", error);
   }
