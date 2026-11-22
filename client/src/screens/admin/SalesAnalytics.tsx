@@ -105,6 +105,11 @@ export function SalesAnalytics() {
             [key: string]: string | number;
           } = { month };
 
+          // Initialize all categories with 0
+          selectedCategories.forEach((cat) => {
+            monthData[cat] = 0;
+          });
+
           result.data.forEach((point: SalesDataPoint) => {
             if (point.month === month) {
               monthData[point.category] = point.totalSales;
