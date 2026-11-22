@@ -27,7 +27,6 @@ export function validateCPF(cpf: string): boolean {
 export function validateCreditCard(cardNumber: string): boolean {
   if (!cardNumber) return false;
   const clean = cardNumber.replace(/\D/g, "");
-  // Standard card lengths: 13 to 19 digits
   if (clean.length < 13 || clean.length > 19) return false;
 
   let sum = 0;

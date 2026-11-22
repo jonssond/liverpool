@@ -25,7 +25,6 @@ export async function seedVinyls() {
   const vinylRepo = AppDataSource.getRepository(Vinyl);
   const chatRepo = AppDataSource.getRepository(ChatMessage);
 
-  // Verificar se já tem vinis
   const vinylCount = await vinylRepo.count();
   if (vinylCount > 0) {
     console.log("✓ Vinis já seedados");
@@ -33,7 +32,6 @@ export async function seedVinyls() {
   }
 
   try {
-    // Ler catalog.json
     const catalogPath = path.join(__dirname, "../../data/catalog.json");
 
     if (!fs.existsSync(catalogPath)) {
@@ -47,7 +45,6 @@ export async function seedVinyls() {
 
     console.log(`📀 Seedando ${catalogData.length} vinis...`);
 
-    // Criar entidades Vinyl
     const vinyls = catalogData.map((entry) =>
       vinylRepo.create({
         id: randomUUID(),

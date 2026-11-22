@@ -7,7 +7,6 @@ import { CustomerController } from "../controllers/Customer.controller.js";
 
 const customerRouter = Router();
 
-// Lazy resolver to ensure AppDataSource is initialized before accessing repository
 function getCustomerController(): CustomerController {
   const ormRepo = AppDataSource.getRepository(Customer);
   const customerRepository = new CustomerRepository(ormRepo);

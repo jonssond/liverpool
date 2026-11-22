@@ -40,7 +40,6 @@ export function validateCPF(cpf: string): { isValid: boolean; error?: string } {
 export function validateCreditCard(cardNumber: string): { isValid: boolean; error?: string } {
   if (!cardNumber) return { isValid: false, error: 'Número do cartão é obrigatório.' };
   
-  // If card is masked (e.g. from existing record), consider valid
   if (cardNumber.includes('*')) {
     return { isValid: true };
   }

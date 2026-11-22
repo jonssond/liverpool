@@ -41,7 +41,6 @@ interface VinylEntry {
   discogsId: string;
 }
 
-// Discos MAIS FAMOSOS de cada gênero (hardcoded - chega de API aleatória!)
 const ICONIC_ALBUMS_BY_GENRE: Record<string, Array<{ title: string; artist: string; year: number }>> = {
   Rock: [
     { title: "The Dark Side of the Moon", artist: "Pink Floyd", year: 1973 },

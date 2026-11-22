@@ -18,11 +18,9 @@ export default function Button({
   let variantClasses = '';
   switch (variant) {
     case 'primary':
-      // Amber Quente (#D97724)
       variantClasses = 'bg-warm-amber hover:bg-warm-amber/90 text-paper-white shadow-[0_4px_12px_rgba(217,119,36,0.25)]';
       break;
     case 'secondary':
-      // Verde Oliva (#4A5844)
       variantClasses = 'bg-faded-olive hover:bg-faded-olive/90 text-paper-white';
       break;
     case 'danger':
@@ -33,7 +31,6 @@ export default function Button({
       break;
     case 'outline':
       variantClasses = 'bg-transparent border border-faded-olive/40 hover:bg-faded-olive/5 text-faded-olive';
-      // override base border-none
       baseClasses = baseClasses.replace('border-none', '');
       break;
   }

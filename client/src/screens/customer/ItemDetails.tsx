@@ -25,7 +25,6 @@ export default function ItemDetails({ vinyls, onAddToCart }: ItemDetailsProps) {
     );
   }
 
-  // Simulated Tracklist and description based on vinyl album
   const getAlbumDetails = (title: string) => {
     switch (title) {
       case 'The Dark Side of the Moon':

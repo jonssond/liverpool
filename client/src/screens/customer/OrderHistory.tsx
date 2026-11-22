@@ -13,7 +13,6 @@ interface OrderHistoryProps {
 export default function OrderHistory({ orders, onUpdateOrderStatus }: OrderHistoryProps) {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   
-  // Exchange request states
   const [showExchangeModal, setShowExchangeModal] = useState(false);
   const [exchangeOrderId, setExchangeOrderId] = useState<string>('');
   const [exchangeReason, setExchangeReason] = useState('');
@@ -28,8 +27,7 @@ export default function OrderHistory({ orders, onUpdateOrderStatus }: OrderHisto
     onUpdateOrderStatus(exchangeOrderId, 'TROCA SOLICITADA');
     setShowExchangeModal(false);
     setExchangeReason('');
-    
-    // Update local state copy if modal is open
+
     if (selectedOrder && selectedOrder.id === exchangeOrderId) {
       setSelectedOrder(prev => prev ? { ...prev, status: 'TROCA SOLICITADA' } : null);
     }

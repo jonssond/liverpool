@@ -51,8 +51,6 @@ export class OrderService {
     return order;
   }
 
-  // RF0034: Cálculo do frete transparente
-  // Critério adotado: Base estadual (SP: R$ 15,00, Sudeste: R$ 20,00, Outros: R$ 30,00) + R$ 2,50 por disco adicional além do 1º
   calculateFreight(state: string, totalItemsCount: number): number {
     const uf = (state || "SP").toUpperCase().trim();
     let baseFreight = 30.0;
@@ -77,7 +75,6 @@ export class OrderService {
       throw new Error("Endereço de entrega é obrigatório.");
     }
 
-    // RF0035 / RN0023: Se optar por salvar endereço no perfil
     if (dto.saveAddressToProfile && dto.deliveryAddress) {
       const addr = dto.deliveryAddress;
       const alreadyHas = customer.addresses?.some(

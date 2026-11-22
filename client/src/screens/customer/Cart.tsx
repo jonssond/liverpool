@@ -284,7 +284,6 @@ export default function Cart({
         return;
       }
 
-      // Validate RN0034 and RN0035
       const hasCouponsApplied = couponAnalysis.discount > 0;
       for (const [cId] of checkedCardList) {
         const val = parseFloat(cardAmounts[cId]) || 0;
