@@ -168,12 +168,11 @@ export class ChatService {
   async findRecommendedVinyls(
     customerId: string,
     preferredGenres: string[],
+    allVinyls: any[],
     limit: number = 15
   ): Promise<string[]> {
     try {
-      const allVinyls = await vinylRepository.findAll();
       const purchasedIds = await this.getPurchasedVinylIds(customerId);
-
       const scored = this.scoreVinyls(allVinyls, purchasedIds, preferredGenres);
 
       return scored
@@ -229,13 +228,13 @@ Formato: "[0] - breve motivo\n[5] - breve motivo\n[12] - breve motivo"
 Máx 150 palavras TOTAL. Amigável mas conciso. Nada de intro longa.`;
   }
 
-  private async buildPrompt(
+  private buildPrompt(
     userMessage: string,
     genres: string[],
     artists: string[],
-    recommendedVinylIds: string[]
-  ): Promise<{ prompt: string; catalogForAI: any[] }> {
-    const allVinyls = await vinylRepository.findAll();
+    recommendedVinylIds: string[],
+    allVinyls: any[]
+  ): { prompt: string; catalogForAI: any[] } {
     const catalogForAI = this.buildVinylCatalog(allVinyls, recommendedVinylIds);
     const catalogText = this.formatCatalogText(catalogForAI);
     const prompt = this.buildAIPrompt(userMessage, genres, artists, catalogText);
@@ -358,13 +357,22 @@ Máx 150 palavras TOTAL. Amigável mas conciso. Nada de intro longa.`;
 
     const inferred = await this.inferPreferencesFromHistory(customerId, sanitized);
 
+    const allVinyls = await vinylRepository.findAll();
+
     const recommendedIds = await this.findRecommendedVinyls(
       customerId,
       inferred.genres,
+      allVinyls,
       15
     );
 
-    const { prompt, catalogForAI } = await this.buildPrompt(sanitized, inferred.genres, inferred.artists, recommendedIds);
+    const { prompt, catalogForAI } = this.buildPrompt(
+      sanitized,
+      inferred.genres,
+      inferred.artists,
+      recommendedIds,
+      allVinyls
+    );
     const aiResponse = await this.callGeminiAPI(prompt);
 
     const suggestedIds = this.extractIndicesFromResponse(aiResponse.text, catalogForAI);
