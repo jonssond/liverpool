@@ -1,19 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { sendChatMessage, rateChatMessage, type ChatResponse } from '../services/chatApi';
-
-interface Vinyl {
-  id: string;
-  title: string;
-  artist: string;
-  genre: string;
-  price: number;
-  stock: number;
-  coverUrl: string;
-}
+import type { Vinyl } from '../mockData';
 
 interface ChatbotProps {
   customerId: string;
-  onAddProductToCart: (product: Vinyl) => void;
+  onAddProductToCart: (product: Vinyl, qtyToAdd?: number) => void;
 }
 
 interface Message {
@@ -65,6 +56,7 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
           title: v.title,
           artist: v.artist,
           genre: v.genre,
+          year: v.year,
           price: v.price,
           stock: v.stock,
           coverUrl: v.coverUrl

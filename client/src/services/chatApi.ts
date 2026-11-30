@@ -8,7 +8,9 @@ export interface ChatResponse {
     title: string;
     artist: string;
     genre: string;
+    year: number;
     price: number;
+    stock: number;
     coverUrl: string;
   }>;
   estimatedTokens: number;

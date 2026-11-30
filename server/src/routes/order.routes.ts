@@ -12,7 +12,7 @@ import { OrderController } from "../controllers/Order.controller.js";
 const orderRouter = Router();
 
 function getOrderController(): OrderController {
-  const orderRepo = new OrderRepository(AppDataSource.getRepository(Order));
+  const orderRepo = new OrderRepository();
   const couponRepo = new CouponRepository(AppDataSource.getRepository(Coupon));
   const customerRepo = new CustomerRepository(AppDataSource.getRepository(Customer));
   const orderService = new OrderService(orderRepo, couponRepo, customerRepo);

@@ -8,11 +8,10 @@ import {
   useLocation,
   useNavigate
 } from 'react-router-dom';
-import { 
-  INITIAL_VINYLS, 
-  INITIAL_CUSTOMERS, 
-  INITIAL_COUPONS, 
-  INITIAL_ORDERS
+import {
+  INITIAL_VINYLS,
+  INITIAL_CUSTOMERS,
+  INITIAL_COUPONS
 } from './mockData';
 import type { 
   Vinyl, 

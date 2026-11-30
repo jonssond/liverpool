@@ -1,12 +1,3 @@
-/**
- * Script para importar catálogo de discos de vinil da API Discogs.
- * Uso: npx ts-node src/scripts/import-discogs.ts <DISCOGS_TOKEN>
- * Resultado: server/data/catalog.json
- *
- * Nota: Requer token gratuito do Discogs (gerar em discogs.com/settings/developers).
- * Rate limit: 60 req/min com token, 25 req/min sem.
- */
-
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -311,7 +302,6 @@ const PRICE_BY_GENRE: Record<string, number> = {
   Reggae: 84.99,
 };
 
-// Multiplicadores de preço por artista (mais famosos = mais caros)
 const ARTIST_PRICE_MULTIPLIER: Record<string, number> = {
   "Pink Floyd": 1.5,
   "The Beatles": 1.6,
@@ -364,13 +354,9 @@ const ARTIST_PRICE_MULTIPLIER: Record<string, number> = {
   "Toots and the Maytals": 1.0,
 };
 
-/**
- * Filtra compilações, remasters suspeitas e edições especiais
- */
 function isCompilation(title: string, year: number): boolean {
   const lowerTitle = title.toLowerCase();
 
-  // Padrões de compilação
   const compilationPatterns = [
     /best of/i,
     /greatest hits/i,
@@ -385,10 +371,7 @@ function isCompilation(title: string, year: number): boolean {
     if (pattern.test(title)) return true;
   }
 
-  // Remaster muito recente de disco antigo (suspeito)
   if (title.match(/remaster|deluxe|edition|reissue/i)) {
-    // Se o disco é antigo (pré-1980) e "remaster" é bem recente (pós-2015), pode ser suspeito
-    // Mas vamos ser permissivo - manter remasters
     return false;
   }
 
@@ -404,7 +387,6 @@ async function fetchDiscogsVinyls(token: string): Promise<VinylEntry[]> {
     "User-Agent": "Liverpool Discos Vinyl Catalog Importer/1.0",
   };
 
-  // Usa lista hardcoded de discos icônicos
   for (const [genre, albums] of Object.entries(ICONIC_ALBUMS_BY_GENRE)) {
     console.log(`📀 Importando ${albums.length} vinis de ${genre}...`);
 
@@ -412,7 +394,6 @@ async function fetchDiscogsVinyls(token: string): Promise<VinylEntry[]> {
       if (vinyls.length >= 240) break;
 
       try {
-        // Busca exato pelo título + artista
         const searchUrl = `${baseUrl}/database/search?q=${encodeURIComponent(
           `${album.artist} ${album.title}`
         )}&type=release&format=Vinyl&per_page=5`;
@@ -427,14 +408,12 @@ async function fetchDiscogsVinyls(token: string): Promise<VinylEntry[]> {
         const data = (await response.json()) as { results: DiscogsRelease[] };
         const results = data.results || [];
 
-        // Pega o primeiro resultado (mais relevante)
         const release = results[0];
         if (!release) {
           console.warn(`⚠️ Nenhum resultado para "${album.title}" - ${album.artist}`);
           continue;
         }
 
-        // Calcular preço
         const basePrice = PRICE_BY_GENRE[genre] || 89.99;
         const artistMultiplier = ARTIST_PRICE_MULTIPLIER[album.artist] || 1.0;
         const randomVariation = 0.9 + Math.random() * 0.2;

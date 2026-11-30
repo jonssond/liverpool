@@ -10,6 +10,10 @@ export class ChatRepository {
     return this.messageRepo.save(message);
   }
 
+  async getMessageById(messageId: string): Promise<ChatMessage | null> {
+    return this.messageRepo.findOne({ where: { id: messageId } });
+  }
+
   async getMessagesByCustomerId(
     customerId: string,
     limit: number = 50

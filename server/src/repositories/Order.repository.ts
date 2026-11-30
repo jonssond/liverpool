@@ -17,7 +17,10 @@ export class OrderRepository {
     });
   }
 
-  async findByCustomerAndStatus(customerId: string, status: string): Promise<Order[]> {
+  async findByCustomerAndStatus(
+    customerId: string,
+    status: "EM PROCESSAMENTO" | "APROVADA" | "REPROVADA" | "EM TRANSPORTE" | "ENTREGUE" | "CANCELADO"
+  ): Promise<Order[]> {
     return this.repository.find({
       where: { customerId, status },
       order: { createdAt: "DESC" },

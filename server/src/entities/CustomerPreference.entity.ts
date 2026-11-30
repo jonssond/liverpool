@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, UpdateDateColumn, ManyToOne, JoinColumn, Unique } from 'typeorm';
-import { Customer } from './Customer.entity';
+import { Customer } from './Customer.entity.js';
 
 @Entity('customer_preferences')
 @Unique(['customerId'])

@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
-import { Customer } from './Customer.entity';
+import { Customer } from './Customer.entity.js';
 
 @Entity('chat_messages')
 export class ChatMessage {
