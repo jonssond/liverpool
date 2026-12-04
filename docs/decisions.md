@@ -2,6 +2,22 @@
 
 Este documento registra as decisões tomadas para resolver ambiguidades de negócio e garantir aderência ao roteiro de avaliação da disciplina LES.
 
+## Parte A — Chat de Recomendação (Estabilizado em 2026-12-04)
+
+1. **Remoção de padrões hardcoded:** `OUT_OF_CONTEXT_PATTERNS` foi removido. `isClearlyOutOfContext` agora usa apenas verificações genéricas (vazio, > 1000 chars, sem letras).
+2. **Seleção dinâmica de catálogo:** Implementada `selectCatalogCandidates()` que busca no banco por correspondência (artista, título, gênero, estilos, ano/década) e ordena por relevância. Catálogo aumentado de 50 para ~80 vinis (`CHAT_MAX_CATALOG`).
+3. **System instruction genérica:** Reforçada com regras gerais em vez de exemplos específicos. Toda decisão semântica defer para IA + validação de backend.
+4. **API_MODEL alinhado:** `.env.example` e `README.md` atualizados para `gemini-2.0-flash` (padrão do código).
+5. **Port 5173 padronizado:** `cypress.config.ts`, `vite.config.ts`, README e docs agora usam porta única.
+
+## Parte C — Remoção de Comentários de IA (Completo em 2026-12-04)
+
+Removidos todos os comentários explicativos de IA:
+- Linhas com `// Comment` (que explicam código)
+- Blocos JSX simples `{/* Section Name */}`
+- Mantidos apenas directives funcionais (`@ts-ignore`, `eslint-disable`, etc)
+- tsc e vite build passam sem erros após limpeza
+
 ---
 
 ## Item 1 — Fluxo de Troca / Devolução
