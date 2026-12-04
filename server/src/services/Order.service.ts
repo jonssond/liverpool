@@ -73,7 +73,7 @@ export class OrderService {
     return baseFreight + extraItems * 2.5;
   }
 
-  async create(dto: CreateOrderDTO): Promise<{ order: Order; generatedExchangeCoupon?: Coupon }> {
+  private validateCreateDTO(dto: CreateOrderDTO): void {
     if (!dto.customerId) throw new Error("Cliente não informado.");
     if (!dto.items || dto.items.length === 0) {
       throw new Error("O carrinho não pode estar vazio para finalizar a compra.");
@@ -81,6 +81,217 @@ export class OrderService {
     if (!dto.deliveryAddress) {
       throw new Error("Endereço de entrega é obrigatório.");
     }
+  }
+
+  private async persistAddressIfRequested(
+    manager: any,
+    dto: CreateOrderDTO,
+    customer: Customer,
+    auditEvents: Array<Parameters<typeof logTransaction>[0]>
+  ): Promise<void> {
+    if (!dto.saveAddressToProfile || !dto.deliveryAddress) return;
+
+    const addr = dto.deliveryAddress;
+    const alreadyHas = customer.addresses?.some(
+      (a) =>
+        a.cep.replace(/\D/g, "") === String(addr.cep || "").replace(/\D/g, "") &&
+        a.numero.trim() === String(addr.numero || "").trim()
+    );
+
+    if (!alreadyHas) {
+      const customerOrm = manager.getRepository(Customer);
+      customer.addresses.push({
+        id: crypto.randomUUID(),
+        type: "entrega",
+        tipoResidencia: addr.tipoResidencia || "Apartamento",
+        tipoLogradouro: addr.tipoLogradouro || "Rua",
+        logradouro: addr.logradouro,
+        numero: addr.numero,
+        bairro: addr.bairro || "Centro",
+        cep: addr.cep,
+        cidade: addr.cidade,
+        estado: addr.estado || "SP",
+        pais: addr.pais || "Brasil",
+      } as any);
+      await customerOrm.save(customer);
+      auditEvents.push({
+        operation: "INSERT",
+        entityName: "Address",
+        responsibleUser: customer.email,
+        newData: { customerId: customer.id, ...addr },
+      });
+    }
+  }
+
+  private async persistCardsIfRequested(
+    manager: any,
+    dto: CreateOrderDTO,
+    customer: Customer,
+    auditEvents: Array<Parameters<typeof logTransaction>[0]>
+  ): Promise<void> {
+    if (!dto.saveCardToProfile || !dto.cards || dto.cards.length === 0) return;
+
+    const customerOrm = manager.getRepository(Customer);
+    for (const c of dto.cards) {
+      if (!c.id) {
+        const clean = String(c.number || "").replace(/\D/g, "");
+        const masked = `**** **** **** ${clean.slice(-4) || "1234"}`;
+        customer.cards.push({
+          id: crypto.randomUUID(),
+          number: masked,
+          name: String(c.name || customer.name).trim().toUpperCase(),
+          brand: c.brand || "Visa",
+          cvv: c.cvv || "999",
+        } as any);
+        await customerOrm.save(customer);
+        auditEvents.push({
+          operation: "INSERT",
+          entityName: "CreditCard",
+          responsibleUser: customer.email,
+          newData: { customerId: customer.id, brand: c.brand, number: masked },
+        });
+      }
+    }
+  }
+
+  private async applyCouponsAndCalculateDiscount(
+    couponOrm: any,
+    usedCoupons: Coupon[],
+    orderCost: number,
+    customerId: string,
+    auditEvents: Array<Parameters<typeof logTransaction>[0]>
+  ): Promise<{ necessaryCoupons: Coupon[]; discount: number; generatedExchangeCoupon: Coupon | undefined }> {
+    let sumCoupons = 0;
+    const necessaryCoupons: Coupon[] = [];
+
+    for (const c of usedCoupons) {
+      if (sumCoupons >= orderCost) {
+        throw new Error(
+          `RN0036: O cupom ${c.code} é desnecessário, pois os cupons anteriores já cobrem integralmente o valor da compra (R$ ${orderCost.toFixed(2)}).`
+        );
+      }
+      sumCoupons += Number(c.value);
+      necessaryCoupons.push(c);
+    }
+
+    let discount = 0;
+    let generatedExchangeCoupon: Coupon | undefined = undefined;
+
+    if (sumCoupons > orderCost) {
+      discount = orderCost;
+      const surplus = parseFloat((sumCoupons - orderCost).toFixed(2));
+      const newCouponCode = `TROCA-${Date.now().toString().slice(-6)}-${crypto
+        .randomUUID()
+        .slice(0, 3)
+        .toUpperCase()}`;
+      const couponEntity = couponOrm.create({
+        id: crypto.randomUUID(),
+        code: newCouponCode,
+        value: surplus,
+        type: "troca",
+        active: true,
+        customerId,
+      });
+      generatedExchangeCoupon = await couponOrm.save(couponEntity);
+      auditEvents.push({
+        operation: "INSERT",
+        entityName: "Coupon",
+        entityId: generatedExchangeCoupon!.id,
+        newData: {
+          code: newCouponCode,
+          value: surplus,
+          type: "troca",
+          customerId,
+        },
+      });
+    } else {
+      discount = parseFloat(sumCoupons.toFixed(2));
+    }
+
+    return { necessaryCoupons, discount, generatedExchangeCoupon };
+  }
+
+  private async loadAndValidateCoupons(
+    couponOrm: any,
+    couponCodes: string[],
+    customerId: string
+  ): Promise<Coupon[]> {
+    const usedCoupons: Coupon[] = [];
+    let promoCount = 0;
+
+    for (const code of couponCodes) {
+      const normalizedCode = code.trim().toUpperCase();
+      const found = await couponOrm.findOne({
+        where: { code: normalizedCode },
+        lock: { mode: "pessimistic_write" },
+      });
+
+      if (!found || !found.active) throw new Error(`Cupom inválido ou inativo: ${code}`);
+      if (found.customerId && found.customerId !== customerId) {
+        throw new Error(`O cupom ${found.code} não pertence a este cliente.`);
+      }
+
+      if (found.type === "promocional") {
+        promoCount++;
+        if (promoCount > 1) {
+          throw new Error("RN0033: Apenas um cupom promocional pode ser utilizado por compra.");
+        }
+      }
+
+      usedCoupons.push(found);
+    }
+
+    return usedCoupons;
+  }
+
+  private async reserveStockAndResolveItems(
+    manager: any,
+    items: CreateOrderDTO["items"],
+    vinylOrm: any
+  ): Promise<{ resolvedItems: any[]; subtotal: number; totalItemsCount: number }> {
+    const resolvedItems: any[] = [];
+    let subtotal = 0;
+    let totalItemsCount = 0;
+
+    for (const reqItem of items) {
+      const qty = Number(reqItem.quantity);
+      if (!Number.isInteger(qty) || qty <= 0) {
+        throw new Error("A quantidade de cada item deve ser um número inteiro positivo.");
+      }
+
+      const vinyl = await vinylOrm.findOne({
+        where: { id: reqItem.vinylId },
+        lock: { mode: "pessimistic_write" },
+      });
+
+      if (!vinyl) throw new Error(`Produto não encontrado no catálogo: ${reqItem.vinylId}`);
+      if (Number(vinyl.stock) < qty) {
+        throw new Error(`Estoque insuficiente para "${vinyl.title}" (disponível: ${vinyl.stock})`);
+      }
+
+      vinyl.stock = Number(vinyl.stock) - qty;
+      await vinylOrm.save(vinyl);
+
+      const catalogPrice = parseFloat(Number(vinyl.price).toFixed(2));
+      subtotal += catalogPrice * qty;
+      totalItemsCount += qty;
+
+      resolvedItems.push({
+        vinylId: vinyl.id,
+        title: vinyl.title,
+        artist: vinyl.artist,
+        category: vinyl.genre || "Diversos",
+        coverUrl: vinyl.coverUrl,
+        price: catalogPrice,
+        quantity: qty,
+      });
+    }
+
+    return { resolvedItems, subtotal: parseFloat(subtotal.toFixed(2)), totalItemsCount };
+  }
+
+  async create(dto: CreateOrderDTO): Promise<{ order: Order; generatedExchangeCoupon?: Coupon }> {
+    this.validateCreateDTO(dto);
 
     const auditEvents: Array<Parameters<typeof logTransaction>[0]> = [];
 
@@ -97,188 +308,33 @@ export class OrderService {
       });
       if (!customer) throw new Error("Cliente não encontrado.");
 
-      if (dto.saveAddressToProfile && dto.deliveryAddress) {
-        const addr = dto.deliveryAddress;
-        const alreadyHas = customer.addresses?.some(
-          (a) =>
-            a.cep.replace(/\D/g, "") === String(addr.cep || "").replace(/\D/g, "") &&
-            a.numero.trim() === String(addr.numero || "").trim()
-        );
-        if (!alreadyHas) {
-          customer.addresses.push({
-            id: crypto.randomUUID(),
-            type: "entrega",
-            tipoResidencia: addr.tipoResidencia || "Apartamento",
-            tipoLogradouro: addr.tipoLogradouro || "Rua",
-            logradouro: addr.logradouro,
-            numero: addr.numero,
-            bairro: addr.bairro || "Centro",
-            cep: addr.cep,
-            cidade: addr.cidade,
-            estado: addr.estado || "SP",
-            pais: addr.pais || "Brasil",
-          } as any);
-          await customerOrm.save(customer);
-          auditEvents.push({
-            operation: "INSERT",
-            entityName: "Address",
-            responsibleUser: customer.email,
-            newData: { customerId: customer.id, ...addr },
-          });
-        }
-      }
+      await this.persistAddressIfRequested(manager, dto, customer, auditEvents);
+      await this.persistCardsIfRequested(manager, dto, customer, auditEvents);
 
-      if (dto.saveCardToProfile && dto.cards && dto.cards.length > 0) {
-        for (const c of dto.cards) {
-          if (!c.id) {
-            const clean = String(c.number || "").replace(/\D/g, "");
-            const masked = `**** **** **** ${clean.slice(-4) || "1234"}`;
-            customer.cards.push({
-              id: crypto.randomUUID(),
-              number: masked,
-              name: String(c.name || customer.name).trim().toUpperCase(),
-              brand: c.brand || "Visa",
-              cvv: c.cvv || "999",
-            } as any);
-            await customerOrm.save(customer);
-            auditEvents.push({
-              operation: "INSERT",
-              entityName: "CreditCard",
-              responsibleUser: customer.email,
-              newData: { customerId: customer.id, brand: c.brand, number: masked },
-            });
-          }
-        }
-      }
+      const { resolvedItems, subtotal, totalItemsCount } = await this.reserveStockAndResolveItems(
+        manager,
+        dto.items,
+        vinylOrm
+      );
 
-      const resolvedItems: Array<{
-        vinylId: string;
-        title: string;
-        artist: string;
-        category: string;
-        coverUrl?: string;
-        price: number;
-        quantity: number;
-      }> = [];
-
-      let subtotal = 0;
-      let totalItemsCount = 0;
-
-      for (const reqItem of dto.items) {
-        const qty = Number(reqItem.quantity);
-        if (!Number.isInteger(qty) || qty <= 0) {
-          throw new Error("A quantidade de cada item deve ser um número inteiro positivo.");
-        }
-
-        const vinyl = await vinylOrm.findOne({
-          where: { id: reqItem.vinylId },
-          lock: { mode: "pessimistic_write" },
-        });
-
-        if (!vinyl) {
-          throw new Error(`Produto não encontrado no catálogo: ${reqItem.vinylId}`);
-        }
-
-        if (Number(vinyl.stock) < qty) {
-          throw new Error(
-            `Estoque insuficiente para "${vinyl.title}" (disponível: ${vinyl.stock})`
-          );
-        }
-
-        vinyl.stock = Number(vinyl.stock) - qty;
-        await vinylOrm.save(vinyl);
-
-        const catalogPrice = parseFloat(Number(vinyl.price).toFixed(2));
-        subtotal += catalogPrice * qty;
-        totalItemsCount += qty;
-
-        resolvedItems.push({
-          vinylId: vinyl.id,
-          title: vinyl.title,
-          artist: vinyl.artist,
-          category: vinyl.genre || "Diversos",
-          coverUrl: vinyl.coverUrl,
-          price: catalogPrice,
-          quantity: qty,
-        });
-      }
-
-      subtotal = parseFloat(subtotal.toFixed(2));
       const freight = parseFloat(
         this.calculateFreight(dto.deliveryAddress.estado, totalItemsCount).toFixed(2)
       );
       const orderCost = parseFloat((subtotal + freight).toFixed(2));
 
-      const usedCoupons: Coupon[] = [];
-      let promoCount = 0;
-      if (dto.couponCodes && dto.couponCodes.length > 0) {
-        for (const code of dto.couponCodes) {
-          const normalizedCode = code.trim().toUpperCase();
-          const found = await couponOrm.findOne({
-            where: { code: normalizedCode },
-            lock: { mode: "pessimistic_write" },
-          });
-          if (!found || !found.active) {
-            throw new Error(`Cupom inválido ou inativo: ${code}`);
-          }
-          if (found.customerId && found.customerId !== customer.id) {
-            throw new Error(`O cupom ${found.code} não pertence a este cliente.`);
-          }
-          if (found.type === "promocional") {
-            promoCount++;
-            if (promoCount > 1) {
-              throw new Error("RN0033: Apenas um cupom promocional pode ser utilizado por compra.");
-            }
-          }
-          usedCoupons.push(found);
-        }
-      }
+      const usedCoupons = await this.loadAndValidateCoupons(
+        couponOrm,
+        dto.couponCodes || [],
+        customer.id
+      );
 
-      let sumCoupons = 0;
-      const necessaryCoupons: Coupon[] = [];
-      for (const c of usedCoupons) {
-        if (sumCoupons >= orderCost) {
-          throw new Error(
-            `RN0036: O cupom ${c.code} é desnecessário, pois os cupons anteriores já cobrem integralmente o valor da compra (R$ ${orderCost.toFixed(2)}).`
-          );
-        }
-        sumCoupons += Number(c.value);
-        necessaryCoupons.push(c);
-      }
-
-      let discount = 0;
-      let generatedExchangeCoupon: Coupon | undefined = undefined;
-
-      if (sumCoupons > orderCost) {
-        discount = orderCost;
-        const surplus = parseFloat((sumCoupons - orderCost).toFixed(2));
-        const newCouponCode = `TROCA-${Date.now().toString().slice(-6)}-${crypto
-          .randomUUID()
-          .slice(0, 3)
-          .toUpperCase()}`;
-        const couponEntity = couponOrm.create({
-          id: crypto.randomUUID(),
-          code: newCouponCode,
-          value: surplus,
-          type: "troca",
-          active: true,
-          customerId: customer.id,
-        });
-        generatedExchangeCoupon = await couponOrm.save(couponEntity);
-        auditEvents.push({
-          operation: "INSERT",
-          entityName: "Coupon",
-          entityId: generatedExchangeCoupon.id,
-          newData: {
-            code: newCouponCode,
-            value: surplus,
-            type: "troca",
-            customerId: customer.id,
-          },
-        });
-      } else {
-        discount = parseFloat(sumCoupons.toFixed(2));
-      }
+      const { necessaryCoupons, discount, generatedExchangeCoupon } = await this.applyCouponsAndCalculateDiscount(
+        couponOrm,
+        usedCoupons,
+        orderCost,
+        customer.id,
+        auditEvents
+      );
 
       const remainingToPay = parseFloat((orderCost - discount).toFixed(2));
 
