@@ -227,25 +227,74 @@ export default function Cart({
     });
   };
 
+  const getDeliveryAddress = (): Address | null => {
+    if (showNewAddressForm) {
+      if (!newAddress.logradouro || !newAddress.numero || !newAddress.cep || !newAddress.cidade) {
+        setPaymentError('Por favor, complete todos os campos do novo endereço (RN0023).');
+        return null;
+      }
+      return { ...newAddress, id: `temp-${Date.now()}` };
+    }
+    const addr = customer.addresses.find(a => a.id === selectedAddressId) || customer.addresses[0];
+    if (!addr) {
+      setPaymentError('Selecione um endereço de entrega.');
+      return null;
+    }
+    return addr;
+  };
+
+  const validateCardPayments = (checkedCardList: [string, boolean][]): boolean => {
+    if (couponAnalysis.remainingToPay > 0) {
+      if (checkedCardList.length === 0) {
+        setPaymentError('Selecione ao menos um cartão de crédito para cobrir o restante do valor.');
+        return false;
+      }
+      if (Math.abs(cardPaymentDifference) > 0.05) {
+        setPaymentError(
+          `O valor distribuído nos cartões (R$ ${totalPaidByCards.toFixed(2)}) não corresponde ao saldo a pagar (R$ ${couponAnalysis.remainingToPay.toFixed(2)}).`
+        );
+        return false;
+      }
+      const isSingleCardInevitable = couponAnalysis.remainingToPay < MIN_CARD_AMOUNT && checkedCardList.length === 1;
+      for (let i = 0; i < checkedCardList.length; i++) {
+        const [cId] = checkedCardList[i];
+        const val = parseFloat(cardAmounts[cId]) || 0;
+        if (val <= 0) {
+          setPaymentError(`O valor informado no cartão ${i + 1} deve ser positivo.`);
+          return false;
+        }
+        if (!isSingleCardInevitable && val < MIN_CARD_AMOUNT) {
+          setPaymentError(`RN0034: O valor mínimo por cartão de crédito é R$ 10,00 (cartão ${i + 1} informado: R$ ${val.toFixed(2).replace('.', ',')}).`);
+          return false;
+        }
+      }
+    } else if (checkedCardList.length > 0 && totalPaidByCards > 0) {
+      setPaymentError('A compra já foi quitada por cupons. Desmarque os cartões de crédito.');
+      return false;
+    }
+    return true;
+  };
+
+  const buildCardsPayload = (checkedCardList: [string, boolean][]) => {
+    return checkedCardList.map(([cardId]) => {
+      const cardObj = customer.cards.find(c => c.id === cardId);
+      return {
+        id: cardObj?.id,
+        number: cardObj?.number || '**** **** **** 1234',
+        name: cardObj?.name || customer.name,
+        brand: cardObj?.brand || 'Visa',
+        cvv: cardObj?.cvv || '999',
+        amount: parseFloat(cardAmounts[cardId]) || 0,
+      };
+    });
+  };
+
   const handleFinishPurchase = async () => {
     if (cartItems.length === 0) return;
     setPaymentError(null);
 
-    let deliveryAddress: Address | undefined;
-    if (showNewAddressForm) {
-      if (!newAddress.logradouro || !newAddress.numero || !newAddress.cep || !newAddress.cidade) {
-        setPaymentError('Por favor, complete todos os campos do novo endereço (RN0023).');
-        return;
-      }
-      deliveryAddress = { ...newAddress, id: `temp-${Date.now()}` };
-    } else {
-      deliveryAddress = customer.addresses.find(a => a.id === selectedAddressId) || customer.addresses[0];
-    }
-
-    if (!deliveryAddress) {
-      setPaymentError('Selecione um endereço de entrega.');
-      return;
-    }
+    const deliveryAddress = getDeliveryAddress();
+    if (!deliveryAddress) return;
 
     if (couponAnalysis.promoError) {
       setPaymentError(couponAnalysis.promoError);
@@ -257,55 +306,9 @@ export default function Cart({
     }
 
     const checkedCardList = Object.entries(selectedCards).filter(([, isChecked]) => isChecked);
+    if (!validateCardPayments(checkedCardList)) return;
 
-    if (couponAnalysis.remainingToPay > 0) {
-      if (checkedCardList.length === 0) {
-        setPaymentError('Selecione ao menos um cartão de crédito para cobrir o restante do valor.');
-        return;
-      }
-
-      if (Math.abs(cardPaymentDifference) > 0.05) {
-        setPaymentError(
-          `O valor distribuído nos cartões (R$ ${totalPaidByCards.toFixed(2)}) não corresponde ao saldo a pagar (R$ ${couponAnalysis.remainingToPay.toFixed(2)}).`
-        );
-        return;
-      }
-
-      const isSingleCardInevitableRemainder =
-        couponAnalysis.remainingToPay < MIN_CARD_AMOUNT && checkedCardList.length === 1;
-
-      for (let i = 0; i < checkedCardList.length; i++) {
-        const [cId] = checkedCardList[i];
-        const val = parseFloat(cardAmounts[cId]) || 0;
-        if (val <= 0) {
-          setPaymentError(`O valor informado no cartão ${i + 1} deve ser positivo.`);
-          return;
-        }
-        if (!isSingleCardInevitableRemainder && val < MIN_CARD_AMOUNT) {
-          setPaymentError(
-            `RN0034: O valor mínimo por cartão de crédito é R$ 10,00 (cartão ${i + 1} informado: R$ ${val.toFixed(2).replace('.', ',')}).`
-          );
-          return;
-        }
-      }
-    } else {
-      if (checkedCardList.length > 0 && totalPaidByCards > 0) {
-        setPaymentError('A compra já foi quitada por cupons. Desmarque os cartões de crédito.');
-        return;
-      }
-    }
-
-    const cardsPayload = checkedCardList.map(([cardId]) => {
-      const cardObj = customer.cards.find(c => c.id === cardId);
-      return {
-        id: cardObj?.id,
-        number: cardObj?.number || '**** **** **** 1234',
-        name: cardObj?.name || customer.name,
-        brand: cardObj?.brand || 'Visa',
-        cvv: cardObj?.cvv || '999',
-        amount: parseFloat(cardAmounts[cardId]) || 0,
-      };
-    });
+    const cardsPayload = buildCardsPayload(checkedCardList);
 
     setSubmittingOrder(true);
     try {
