@@ -14,7 +14,7 @@ import {
 import StatusBadge from '../../components/StatusBadge';
 import Button from '../../components/Button';
 import Pagination from '../../components/Pagination';
-import { SalesAnalytics } from './SalesAnalytics';
+import { SalesAnalytics } from './sales-analytics/SalesAnalytics';
 
 interface DashboardProps {
   orders: Order[];
