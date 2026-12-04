@@ -7,6 +7,7 @@ import { customerRouter } from "./routes/customer.routes.js";
 import { orderRouter } from "./routes/order.routes.js";
 import { analyticsRouter } from "./routes/analytics.routes.js";
 import chatRouter from "./routes/chat.routes.js";
+import { exchangeRouter } from "./routes/exchange.routes.js";
 import { vinylRepository } from "./repositories/Vinyl.repository.js";
 
 const app = express();
@@ -21,6 +22,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/customers", customerRouter);
 app.use("/api/orders", orderRouter);
+app.use("/api/exchanges", exchangeRouter);
 app.use("/api/analytics", analyticsRouter);
 app.use("/api/chat", chatRouter);
 

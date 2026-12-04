@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { 
   BrowserRouter as Router, 
   Routes, 
@@ -17,7 +17,8 @@ import type {
   Vinyl, 
   Customer, 
   Coupon, 
-  Order
+  Order,
+  Address
 } from './mockData';
 
 import Storefront from './screens/customer/Storefront';
@@ -31,6 +32,7 @@ import Chatbot from './components/Chatbot';
 import SuccessModal from './components/SuccessModal';
 import { apiGetCustomers } from './services/customerApi';
 import { apiGetOrders, apiGetCoupons, apiCreateOrder, apiUpdateOrderStatus } from './services/orderApi';
+import { apiGetCustomerExchanges, type ExchangeRequest } from './services/exchangeApi';
 
 function AppContent() {
   const location = useLocation();
@@ -41,42 +43,85 @@ function AppContent() {
   const [customers, setCustomers] = useState<Customer[] | null>();
   const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [exchanges, setExchanges] = useState<ExchangeRequest[]>([]);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>('c1');
-  
-  useEffect(() => {
-    fetch('/api/vinyls')
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          setVinyls(data);
-        }
-      })
-      .catch(err => console.warn('Could not fetch vinyls from server:', err.message));
 
-    apiGetCustomers()
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          setCustomers(data);
-        }
-      })
-      .catch(err => console.warn('Could not fetch customers from server:', err.message));
-
-    apiGetCoupons()
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          setCoupons(data);
-        }
-      })
-      .catch(err => console.warn('Could not fetch coupons from server:', err.message));
-
-    apiGetOrders()
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          setOrders(data);
-        }
-      })
-      .catch(err => console.warn('Could not fetch orders from server:', err.message));
+  const refreshVinyls = useCallback(async () => {
+    try {
+      const res = await fetch('/api/vinyls');
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        setVinyls(data);
+      }
+    } catch (err: unknown) {
+      console.warn('Could not fetch vinyls from server:', err instanceof Error ? err.message : err);
+    }
   }, []);
+
+  const refreshCustomers = useCallback(async () => {
+    try {
+      const data = await apiGetCustomers();
+      if (Array.isArray(data) && data.length > 0) {
+        setCustomers(data);
+      }
+    } catch (err: unknown) {
+      console.warn('Could not fetch customers from server:', err instanceof Error ? err.message : err);
+    }
+  }, []);
+
+  const refreshCoupons = useCallback(async (custId: string) => {
+    try {
+      const data = await apiGetCoupons(custId);
+      if (Array.isArray(data)) {
+        setCoupons(data);
+      }
+    } catch (err: unknown) {
+      console.warn('Could not fetch coupons from server:', err instanceof Error ? err.message : err);
+    }
+  }, []);
+
+  const refreshOrders = useCallback(async () => {
+    try {
+      const data = await apiGetOrders();
+      if (Array.isArray(data)) {
+        setOrders(data);
+      }
+    } catch (err: unknown) {
+      console.warn('Could not fetch orders from server:', err instanceof Error ? err.message : err);
+    }
+  }, []);
+
+  const refreshExchanges = useCallback(async (custId: string) => {
+    try {
+      const data = await apiGetCustomerExchanges(custId);
+      if (Array.isArray(data)) {
+        setExchanges(data);
+      }
+    } catch (err: unknown) {
+      console.warn('Could not fetch exchanges from server:', err instanceof Error ? err.message : err);
+    }
+  }, []);
+
+  const refreshAllData = useCallback(async () => {
+    await Promise.all([
+      refreshVinyls(),
+      refreshCustomers(),
+      refreshOrders(),
+      refreshCoupons(selectedCustomerId),
+      refreshExchanges(selectedCustomerId),
+    ]);
+  }, [refreshVinyls, refreshCustomers, refreshOrders, refreshCoupons, refreshExchanges, selectedCustomerId]);
+
+  useEffect(() => {
+    refreshVinyls();
+    refreshCustomers();
+    refreshOrders();
+  }, [refreshVinyls, refreshCustomers, refreshOrders]);
+
+  useEffect(() => {
+    refreshCoupons(selectedCustomerId);
+    refreshExchanges(selectedCustomerId);
+  }, [selectedCustomerId, refreshCoupons, refreshExchanges]);
   
   const [cart, setCart] = useState<{ vinyl: Vinyl; quantity: number }[]>([]);
   const [successModal, setSuccessModal] = useState({ isOpen: false, title: '', message: '' });
@@ -121,7 +166,7 @@ function AppContent() {
 
   const handleCheckout = async (orderPayload: {
     items: { vinyl: Vinyl; quantity: number }[];
-    deliveryAddress: any;
+    deliveryAddress: Address;
     saveAddressToProfile: boolean;
     cards: Array<{
       id?: string;
@@ -146,6 +191,7 @@ function AppContent() {
           vinylId: it.vinyl.id,
           title: it.vinyl.title,
           artist: it.vinyl.artist,
+          category: it.vinyl.genre,
           coverUrl: it.vinyl.coverUrl,
           price: it.vinyl.price,
           quantity: it.quantity,
@@ -160,34 +206,8 @@ function AppContent() {
       const result = await apiCreateOrder(apiPayload);
       const newOrder = result.order;
 
-      setVinyls(prevVinyls => prevVinyls.map(v => {
-        const cartItem = orderPayload.items.find(item => item.vinyl.id === v.id);
-        if (cartItem) {
-          return { ...v, stock: Math.max(0, v.stock - cartItem.quantity) };
-        }
-        return v;
-      }));
-
-      setCoupons(prevCoupons => {
-        let updated = prevCoupons.map(c => {
-          if (orderPayload.selectedCoupons.some(sc => sc.code === c.code)) {
-            return { ...c, active: false };
-          }
-          return c;
-        });
-        if (result.generatedExchangeCoupon) {
-          updated = [result.generatedExchangeCoupon, ...updated];
-        }
-        return updated;
-      });
-
-      if (orderPayload.saveAddressToProfile) {
-        apiGetCustomers().then(data => {
-          if (Array.isArray(data)) setCustomers(data);
-        });
-      }
-
-      setOrders(prev => [newOrder, ...prev]);
+      setOrders(prev => [newOrder, ...prev.filter(o => o.id !== newOrder.id)]);
+      await refreshAllData();
       setCart([]);
       navigate('/my-orders');
 
@@ -196,43 +216,33 @@ function AppContent() {
           setSuccessModal({
             isOpen: true,
             title: 'Compra Finalizada!',
-            message: `Pedido criado com status EM PROCESSAMENTO!\nCupom de troca gerado: ${result.generatedExchangeCoupon.code} (R$ ${result.generatedExchangeCoupon.value.toFixed(2)})`
+            message: `Pedido ${newOrder.id} criado com status EM PROCESSAMENTO!\nCupom de troca gerado: ${result.generatedExchangeCoupon.code} (R$ ${Number(result.generatedExchangeCoupon.value).toFixed(2)})`
           });
         } else {
           setSuccessModal({
             isOpen: true,
             title: 'Compra Efetuada!',
-            message: 'Pedido criado com status EM PROCESSAMENTO.'
+            message: `Pedido ${newOrder.id} criado com status EM PROCESSAMENTO.`
           });
         }
       }, 100);
-    } catch (err: any) {
-      alert(`Erro ao finalizar pedido: ${err.message}`);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Erro desconhecido';
+      alert(`Erro ao finalizar pedido: ${message}`);
     }
   };
 
-  const handleUpdateOrderStatus = (orderId: string, newStatus: Order['status']) => {
-    apiUpdateOrderStatus(orderId, newStatus).catch(err => {
-      console.warn('Erro ao atualizar status no servidor:', err.message);
-    });
-    setOrders(prevOrders => prevOrders.map(order => {
-      if (order.id === orderId) {
-        if (newStatus === 'TROCA ACEITA') {
-          const generatedCouponCode = `TROCA-${orderId}-${Math.floor(100 + Math.random() * 900)}`;
-          const newCoupon: Coupon = {
-            id: `cp-${Date.now()}`,
-            code: generatedCouponCode,
-            value: order.total,
-            type: 'troca',
-            active: true
-          };
-          setCoupons(prevCoupons => [newCoupon, ...prevCoupons]);
-          alert(`Solicitação Aprovada! Cupom de Troca gerado: ${generatedCouponCode} (R$ ${Number(order.total).toFixed(2)})`);
-        }
-        return { ...order, status: newStatus };
-      }
-      return order;
-    }));
+  const handleUpdateOrderStatus = async (orderId: string, newStatus: Order['status']) => {
+    try {
+      const updated = await apiUpdateOrderStatus(orderId, newStatus);
+      setOrders(prevOrders =>
+        prevOrders.map(order => (order.id === orderId ? updated : order))
+      );
+      await refreshAllData();
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Erro ao atualizar status do pedido.';
+      alert(message);
+    }
   };
 
   const handleAddCustomer = (cust: Customer) => {
@@ -388,14 +398,25 @@ function AppContent() {
             element={
               <OrderHistory 
                 orders={orders.filter(o => o.customerId === diogoUser.id)} 
+                exchanges={exchanges}
                 onUpdateOrderStatus={handleUpdateOrderStatus} 
+                onExchangeCreated={refreshAllData}
               />
             } 
           />
           <Route path="/my-coupons" element={<Coupons coupons={coupons} />} />
 
           {/* Admin Routes */}
-          <Route path="/admin" element={<Dashboard orders={orders} onUpdateOrderStatus={handleUpdateOrderStatus} />} />
+          <Route
+            path="/admin"
+            element={
+              <Dashboard
+                orders={orders}
+                onUpdateOrderStatus={handleUpdateOrderStatus}
+                onDataChanged={refreshAllData}
+              />
+            }
+          />
           <Route
             path="/admin/customers"
             element={

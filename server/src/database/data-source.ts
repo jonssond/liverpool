@@ -9,6 +9,7 @@ import { AuditLog } from "../entities/AuditLog.entity.js";
 import { Vinyl } from "../entities/Vinyl.entity.js";
 import { ChatMessage } from "../entities/ChatMessage.entity.js";
 import { CustomerPreference } from "../entities/CustomerPreference.entity.js";
+import { ExchangeRequest } from "../entities/ExchangeRequest.entity.js";
 import { seedVinyls } from "./seed-vinyls.js";
 
 export const AppDataSource = new DataSource({
@@ -20,7 +21,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME || "liverpool",
   synchronize: true,
   logging: false,
-  entities: [Customer, Address, CreditCard, Order, Coupon, AuditLog, Vinyl, ChatMessage, CustomerPreference],
+  entities: [Customer, Address, CreditCard, Order, Coupon, AuditLog, Vinyl, ChatMessage, CustomerPreference, ExchangeRequest],
   migrations: [],
   subscribers: [],
 });

@@ -1,9 +1,10 @@
-import { Router, Request, Response, NextFunction } from "express";
+import { Router } from "express";
 import { AppDataSource } from "../database/data-source.js";
 import { Customer } from "../entities/Customer.entity.js";
 import { CustomerRepository } from "../repositories/Customer.repository.js";
 import { CustomerService } from "../services/Customer.service.js";
 import { CustomerController } from "../controllers/Customer.controller.js";
+import { isAdmin } from "../middlewares/isAdmin.js";
 
 const customerRouter = Router();
 
@@ -13,21 +14,6 @@ function getCustomerController(): CustomerController {
   const customerService = new CustomerService(customerRepository);
   return new CustomerController(customerService);
 }
-
-const isAdmin = (req: Request, res: Response, next: NextFunction) => {
-  const authHeader = req.headers.authorization;
-  const adminSecret = process.env.ADMIN_TOKEN || "admin-secret-token";
-
-  if (
-    authHeader === adminSecret ||
-    authHeader === `Bearer ${adminSecret}` ||
-    req.headers["x-admin-token"] === adminSecret
-  ) {
-    return next();
-  }
-
-  return res.status(403).json({ error: "Acesso negado. Apenas administradores." });
-};
 
 customerRouter.get("/", isAdmin, (req, res) =>
   getCustomerController().findAll(req, res)
