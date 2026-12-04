@@ -2,18 +2,15 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
   const API_BASE_URL = "http://localhost:3001/api";
 
   beforeEach(() => {
-    cy.request("POST", `${API_BASE_URL}/analytics/db-seed`).then((response) => {
-      expect(response.status).to.eq(200);
-    });
-
+    cy.task("db:reset");
     cy.visit("/admin");
   });
 
   describe("Consulta de Categorias", () => {
     it("deve exibir valores corretos para uma categoria em período válido", () => {
       cy.contains("button", "Rock").click();
-      cy.get('input[type="date"]').first().clear().type("2026-08-09");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').first().clear().type("2025-11-10");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
       cy.contains("button", "Analisar Vendas").click();
 
       cy.get("svg").should("have.length.greaterThan", 0);
@@ -34,8 +31,8 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
       cy.contains("button", "Jazz").click();
       cy.contains("button", "Pop").click();
 
-      cy.get('input[type="date"]').first().clear().type("2026-08-09");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').first().clear().type("2025-11-10");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
       cy.contains("button", "Analisar Vendas").click();
 
       cy.get("table thead tr th").should("contain", "Rock");
@@ -51,8 +48,8 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
   describe("Apresentação do Gráfico", () => {
     it("deve renderizar gráfico de linhas com eixos e legenda", () => {
       cy.contains("button", "Rock").click();
-      cy.get('input[type="date"]').first().clear().type("2026-08-09");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').first().clear().type("2025-11-10");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
       cy.contains("button", "Analisar Vendas").click();
 
       cy.get("svg").should("have.length.greaterThan", 0);
@@ -72,15 +69,15 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
     it("deve alterar resultado quando mudam as datas", () => {
       cy.contains("button", "Rock").click();
 
-      cy.get('input[type="date"]').first().clear().type("2026-08-09");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').first().clear().type("2025-11-10");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
       cy.contains("button", "Analisar Vendas").click();
 
       cy.get("table tbody tr").then(($rows) => {
         const firstCount = $rows.length;
 
-        cy.get('input[type="date"]').first().clear().type("2026-09-09");
-        cy.get('input[type="date"]').last().clear().type("2026-10-07");
+        cy.get('input[type="date"]').first().clear().type("2025-12-10");
+        cy.get('input[type="date"]').last().clear().type("2026-02-15");
         cy.contains("button", "Analisar Vendas").click();
 
         cy.get("table tbody tr").should(($newRows) => {
@@ -93,8 +90,8 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
   describe("Validação de Dados", () => {
     it("deve contabilizar apenas vendas com status ENTREGUE", () => {
       cy.contains("button", "Rock").click();
-      cy.get('input[type="date"]').first().clear().type("2026-08-09");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').first().clear().type("2025-11-10");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
       cy.contains("button", "Analisar Vendas").click();
 
       // Verify table has data
@@ -106,7 +103,7 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
     it("deve refletir mudanças de status de pedidos", () => {
       cy.contains("button", "Rock").click();
       cy.get('input[type="date"]').first().clear().type("2026-10-01");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
       cy.contains("button", "Analisar Vendas").click();
 
       let firstValue = 0;
@@ -126,6 +123,7 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
           cy.request({
             method: "PATCH",
             url: `${API_BASE_URL}/orders/${pendingOrder.id}`,
+            headers: { Authorization: "admin-secret-token" },
             body: { status: "ENTREGUE" },
           }).then(() => {
             cy.contains("button", "Analisar Vendas").click();
@@ -160,8 +158,8 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
   describe("Performance", () => {
     it("deve executar análise em tempo adequado", () => {
       cy.contains("button", "Rock").click();
-      cy.get('input[type="date"]').first().clear().type("2026-08-09");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').first().clear().type("2025-11-10");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
 
       const startTime = Date.now();
 
@@ -180,8 +178,8 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
 
   describe("Validação de Campos", () => {
     it("deve exigir seleção de categoria", () => {
-      cy.get('input[type="date"]').first().clear().type("2026-08-09");
-      cy.get('input[type="date"]').last().clear().type("2026-11-07");
+      cy.get('input[type="date"]').first().clear().type("2025-11-10");
+      cy.get('input[type="date"]').last().clear().type("2026-03-15");
       cy.contains("button", "Analisar Vendas").click();
 
       cy.contains("Selecione pelo menos uma categoria").should("exist");
@@ -198,8 +196,8 @@ describe("Análise de Vendas - Histórico por Categoria", () => {
 
     it("deve validar que data inicial não é maior que final", () => {
       cy.contains("button", "Rock").click();
-      cy.get('input[type="date"]').first().clear().type("2026-11-07");
-      cy.get('input[type="date"]').last().clear().type("2026-08-09");
+      cy.get('input[type="date"]').first().clear().type("2026-03-15");
+      cy.get('input[type="date"]').last().clear().type("2025-11-10");
       cy.contains("button", "Analisar Vendas").click();
 
       cy.contains(/Data inicial|inválida/).should("exist");
