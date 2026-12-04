@@ -14,7 +14,6 @@ export default function Modal({ isOpen, onClose, title, children, maxWidthClass 
   return (
     <div className="fixed inset-0 z-50 bg-vinyl-black/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className={`w-full ${maxWidthClass} max-h-[90vh] flex flex-col bg-paper-white border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-2xl relative text-left animate-in fade-in zoom-in-95 duration-200`}>
-        {/* Close Button */}
         <button
           onClick={onClose}
           type="button"
@@ -26,12 +25,10 @@ export default function Modal({ isOpen, onClose, title, children, maxWidthClass 
           </svg>
         </button>
 
-        {/* Title */}
         <h3 className="font-serif font-bold text-xl md:text-2xl text-vinyl-black mb-6 border-b border-faded-olive/10 pb-4 pr-8 flex-shrink-0">
           {title}
         </h3>
 
-        {/* Scrollable Children content */}
         <div className="overflow-y-auto flex-1 pr-2 scrollbar-thin scrollbar-thumb-faded-olive/20">
           {children}
         </div>

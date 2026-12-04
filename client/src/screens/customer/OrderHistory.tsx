@@ -206,7 +206,6 @@ export default function OrderHistory({
         )}
       </div>
 
-      {/* Expanded Order Details Modal */}
       <Modal
         isOpen={selectedOrder !== null}
         onClose={() => setSelectedOrder(null)}
@@ -269,7 +268,6 @@ export default function OrderHistory({
         )}
       </Modal>
 
-      {/* Exchange Request Modal */}
       <Modal
         isOpen={exchangeOrder !== null}
         onClose={() => setExchangeOrder(null)}

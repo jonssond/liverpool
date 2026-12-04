@@ -26,7 +26,6 @@ export default function SuccessModal({
         className="w-full max-w-md bg-paper-white border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-2xl relative text-center animate-in fade-in zoom-in-95 duration-200"
         data-cy="success-modal"
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
           type="button"
@@ -39,14 +38,12 @@ export default function SuccessModal({
           </svg>
         </button>
 
-        {/* Success Icon */}
         <div className="mx-auto mb-4 flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-600">
           <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
 
-        {/* Title */}
         <h3
           className="font-serif font-bold text-xl md:text-2xl text-vinyl-black mb-2"
           data-cy="success-modal-title"
@@ -54,7 +51,6 @@ export default function SuccessModal({
           {title}
         </h3>
 
-        {/* Message */}
         <p
           className="text-sm text-faded-olive leading-relaxed mb-6"
           data-cy="success-modal-message"
@@ -62,7 +58,6 @@ export default function SuccessModal({
           {message}
         </p>
 
-        {/* Action Button */}
         <Button
           onClick={onClose}
           variant="primary"

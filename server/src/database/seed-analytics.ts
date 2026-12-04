@@ -15,7 +15,6 @@ interface SeedOrderSpec {
 }
 
 const DETERMINISTIC_SPECS: SeedOrderSpec[] = [
-  // Novembro 2025 (a partir de 10/11/2025)
   { date: "2025-11-10T11:00:00Z", genre: "Rock", quantity: 2, status: "ENTREGUE", customerIndex: 0 },
   { date: "2025-11-14T15:30:00Z", genre: "Jazz", quantity: 1, status: "ENTREGUE", customerIndex: 1 },
   { date: "2025-11-18T10:15:00Z", genre: "Pop", quantity: 3, status: "ENTREGUE", customerIndex: 0 },
@@ -23,7 +22,6 @@ const DETERMINISTIC_SPECS: SeedOrderSpec[] = [
   { date: "2025-11-26T14:00:00Z", genre: "Classical", quantity: 2, status: "ENTREGUE", customerIndex: 0 },
   { date: "2025-11-29T16:20:00Z", genre: "Rock", quantity: 1, status: "CANCELADO", customerIndex: 1 },
 
-  // Dezembro 2025
   { date: "2025-12-03T10:00:00Z", genre: "Rock", quantity: 3, status: "ENTREGUE", customerIndex: 0 },
   { date: "2025-12-08T14:20:00Z", genre: "Jazz", quantity: 2, status: "ENTREGUE", customerIndex: 1 },
   { date: "2025-12-12T17:10:00Z", genre: "Pop", quantity: 2, status: "ENTREGUE", customerIndex: 0 },
@@ -31,7 +29,6 @@ const DETERMINISTIC_SPECS: SeedOrderSpec[] = [
   { date: "2025-12-22T19:00:00Z", genre: "Classical", quantity: 1, status: "ENTREGUE", customerIndex: 0 },
   { date: "2025-12-28T09:40:00Z", genre: "Jazz", quantity: 2, status: "REPROVADA", customerIndex: 1 },
 
-  // Janeiro 2026
   { date: "2026-01-05T11:30:00Z", genre: "Rock", quantity: 2, status: "ENTREGUE", customerIndex: 1 },
   { date: "2026-01-09T13:15:00Z", genre: "Jazz", quantity: 3, status: "ENTREGUE", customerIndex: 0 },
   { date: "2026-01-14T16:45:00Z", genre: "Pop", quantity: 1, status: "ENTREGUE", customerIndex: 1 },
@@ -39,7 +36,6 @@ const DETERMINISTIC_SPECS: SeedOrderSpec[] = [
   { date: "2026-01-24T15:50:00Z", genre: "Classical", quantity: 2, status: "ENTREGUE", customerIndex: 1 },
   { date: "2026-01-29T18:00:00Z", genre: "Pop", quantity: 2, status: "EM PROCESSAMENTO", customerIndex: 0 },
 
-  // Fevereiro 2026
   { date: "2026-02-03T10:10:00Z", genre: "Rock", quantity: 4, status: "ENTREGUE", customerIndex: 0 },
   { date: "2026-02-08T12:00:00Z", genre: "Jazz", quantity: 2, status: "ENTREGUE", customerIndex: 1 },
   { date: "2026-02-13T14:40:00Z", genre: "Pop", quantity: 2, status: "ENTREGUE", customerIndex: 0 },
@@ -47,7 +43,6 @@ const DETERMINISTIC_SPECS: SeedOrderSpec[] = [
   { date: "2026-02-22T11:25:00Z", genre: "Classical", quantity: 3, status: "ENTREGUE", customerIndex: 0 },
   { date: "2026-02-26T16:00:00Z", genre: "Electronic", quantity: 2, status: "EM TRANSPORTE", customerIndex: 1 },
 
-  // Março 2026 (até 15/03/2026)
   { date: "2026-03-02T09:30:00Z", genre: "Rock", quantity: 3, status: "ENTREGUE", customerIndex: 1 },
   { date: "2026-03-05T13:45:00Z", genre: "Jazz", quantity: 2, status: "ENTREGUE", customerIndex: 0 },
   { date: "2026-03-08T15:15:00Z", genre: "Pop", quantity: 3, status: "ENTREGUE", customerIndex: 1 },

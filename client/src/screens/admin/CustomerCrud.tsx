@@ -488,7 +488,6 @@ export default function CustomerCrud({
   return (
     <div className="space-y-6 text-left font-sans animate-in fade-in duration-200" data-cy="customer-crud-container">
       
-      {/* Customer List Header */}
       <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-sm">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
@@ -517,7 +516,6 @@ export default function CustomerCrud({
           </div>
         )}
 
-        {/* List Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-sm" data-cy="customers-table">
             <thead>
@@ -584,7 +582,6 @@ export default function CustomerCrud({
         </div>
       </div>
 
-      {/* ADD CUSTOMER FORM MODAL */}
       <Modal
         isOpen={showAddForm}
         onClose={() => setShowAddForm(false)}
@@ -838,7 +835,6 @@ export default function CustomerCrud({
         </form>
       </Modal>
 
-      {/* EDIT CUSTOMER FORM MODAL */}
       <Modal
         isOpen={showEditForm}
         onClose={() => {
@@ -1016,7 +1012,6 @@ export default function CustomerCrud({
         </form>
       </Modal>
 
-      {/* DEACTIVATE COMMENT MODAL */}
       <Modal
         isOpen={showDeactivateModal}
         onClose={() => setShowDeactivateModal(false)}
@@ -1063,7 +1058,6 @@ export default function CustomerCrud({
         </div>
       </Modal>
 
-      {/* GENERIC SUCCESS MODAL */}
       <SuccessModal
         isOpen={successModalOpen}
         onClose={() => setSuccessModalOpen(false)}

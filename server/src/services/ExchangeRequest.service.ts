@@ -233,7 +233,6 @@ export class ExchangeRequestService {
         );
       }
 
-      // Devolve estoque ao catálogo
       for (const item of exchange.items) {
         const vinyl = await vinylRepo.findOne({ where: { id: item.vinylId } });
         if (vinyl) {

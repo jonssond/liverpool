@@ -18,7 +18,6 @@ export async function setupTestFixtures() {
   const testCustomerId = "c-test-cy";
 
   await AppDataSource.transaction(async (manager) => {
-    // 1. Ensure test customer exists
     const testCustomer = await manager.getRepository(Customer).findOne({
       where: { id: testCustomerId },
     });
@@ -37,7 +36,6 @@ export async function setupTestFixtures() {
       await manager.getRepository(Customer).save(newCustomer);
     }
 
-    // 2. Create exchange coupons for test customer
     const exchangeCouponCodes = [
       { code: "TROCA_TESTE_50", value: 50 },
       { code: "TROCA_TESTE_40", value: 40 },
@@ -64,14 +62,12 @@ export async function setupTestFixtures() {
       }
     }
 
-    // 3. Create a DELIVERED order with product A (vinyl) in quantity 4
     const orderId = `PED-9999`;
     const existingOrder = await manager.getRepository(Order).findOne({
       where: { id: orderId },
     });
 
     if (!existingOrder) {
-      // Use a real vinyl from the database (we'll use a placeholder)
       const vinylId = "vinyl-test-product-a";
 
       const order = manager.getRepository(Order).create({
@@ -107,7 +103,6 @@ export async function setupTestFixtures() {
 
       await manager.getRepository(Order).save(order);
 
-      // Create payment record
       const payment = manager.getRepository(OrderPayment).create({
         id: uuidv4(),
         orderId: orderId,

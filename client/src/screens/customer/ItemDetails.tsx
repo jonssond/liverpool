@@ -93,7 +93,6 @@ export default function ItemDetails({ vinyls, onAddToCart }: ItemDetailsProps) {
   return (
     <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-12 shadow-sm text-left font-sans space-y-8 animate-in fade-in duration-200">
       
-      {/* Back button */}
       <div>
         <button
           onClick={() => navigate(-1)}
@@ -108,7 +107,6 @@ export default function ItemDetails({ vinyls, onAddToCart }: ItemDetailsProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         
-        {/* Album Artwork (Tacit spinning vinyl layout) */}
         <div className="relative pt-[100%] md:pt-0 md:h-[400px] w-full rounded-2xl overflow-hidden bg-black shadow-lg border border-faded-olive/20 select-none">
           <img
             src={vinyl.coverUrl}
@@ -117,7 +115,6 @@ export default function ItemDetails({ vinyls, onAddToCart }: ItemDetailsProps) {
           />
         </div>
 
-        {/* Product Details info */}
         <div className="space-y-6">
           <div className="space-y-2">
             <span className="px-3 py-1 rounded-full bg-faded-olive/10 text-faded-olive border border-faded-olive/20 font-bold text-xs uppercase tracking-widest">
@@ -192,12 +189,10 @@ export default function ItemDetails({ vinyls, onAddToCart }: ItemDetailsProps) {
 
       </div>
 
-      {/* Tracklist Block */}
       <div className="border-t border-faded-olive/10 pt-8 space-y-4">
         <h3 className="font-serif font-bold text-xl text-vinyl-black">Lista de Faixas (Tracklist)</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs">
-          {/* Side A */}
           <div className="space-y-2.5">
             <h4 className="font-bold uppercase tracking-widest text-faded-olive border-b border-faded-olive/15 pb-1">Lado A</h4>
             <ol className="list-decimal pl-4 space-y-2 text-vinyl-black">
@@ -207,7 +202,6 @@ export default function ItemDetails({ vinyls, onAddToCart }: ItemDetailsProps) {
             </ol>
           </div>
 
-          {/* Side B */}
           <div className="space-y-2.5">
             <h4 className="font-bold uppercase tracking-widest text-faded-olive border-b border-faded-olive/15 pb-1">Lado B</h4>
             <ol className="list-decimal pl-4 space-y-2 text-vinyl-black">

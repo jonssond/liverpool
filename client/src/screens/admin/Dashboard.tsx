@@ -143,7 +143,6 @@ export default function Dashboard({ orders, onUpdateOrderStatus, onDataChanged }
 
       <SalesAnalytics />
 
-      {/* Tab Navigation */}
       <div className="flex gap-3 border-b border-faded-olive/20 pb-2">
         <button
           type="button"

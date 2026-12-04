@@ -11,7 +11,6 @@ export default function Coupons({ coupons }: CouponsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left font-sans">
       
-      {/* Exchange Coupons */}
       <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-sm">
         <h3 className="font-serif font-bold text-xl text-vinyl-black mb-6 flex justify-between items-center">
           <span>Seus Cupons de Troca</span>
@@ -53,7 +52,6 @@ export default function Coupons({ coupons }: CouponsProps) {
         )}
       </div>
 
-      {/* Promotional Coupons */}
       <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-sm">
         <h3 className="font-serif font-bold text-xl text-vinyl-black mb-6 flex justify-between items-center">
           <span>Cupons Promocionais da Loja</span>

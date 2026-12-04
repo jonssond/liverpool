@@ -298,7 +298,6 @@ Mensagem do cliente: "${userMessage}"`;
     const validatedVinyls = validIndices.map((idx) => catalogForAI[idx]);
     const suggestedVinylIds = validatedVinyls.map((v) => v.id);
 
-    // Reescrever a mensagem exclusivamente com títulos, artistas e preços vindos do banco
     const lines = validatedVinyls.map(
       (v) =>
         `• ${v.title} — ${v.artist} (${v.genre}, ${v.year}) — R$ ${Number(v.price).toFixed(2)}`

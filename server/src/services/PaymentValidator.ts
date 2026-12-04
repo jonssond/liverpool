@@ -30,7 +30,6 @@ export class PaymentValidator {
         );
       }
 
-      // Única exceção permitida: após abater os cupons, o saldo restante total é < R$ 10,00 e pago por um único cartão.
       const isSingleCardInevitableRemainder =
         normalizedRemaining < MIN_CARD_AMOUNT && cards.length === 1;
 

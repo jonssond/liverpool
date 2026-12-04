@@ -253,11 +253,9 @@ function AppContent() {
   return (
     <div className="min-h-screen bg-paper-white text-vinyl-black font-sans selection:bg-warm-amber selection:text-paper-white relative flex flex-col justify-between">
       
-      {/* HEADER COMPONENT */}
       <header className="border-b border-faded-olive/20 bg-vinyl-black text-paper-white sticky top-0 z-40 shadow-sm">
         <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-6">
           
-          {/* Logo & title */}
           <Link to="/" className="flex items-center gap-3 select-none hover:opacity-90 transition">
             <img
               src="/logo.png"
@@ -274,7 +272,6 @@ function AppContent() {
             </div>
           </Link>
 
-          {/* Customer Selector */}
           {!isAdmin && (
             <select
               value={selectedCustomerId}
@@ -289,7 +286,6 @@ function AppContent() {
             </select>
           )}
 
-          {/* Navigation Links based on role */}
           <nav className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider">
             {!isAdmin ? (
               <>
@@ -369,10 +365,8 @@ function AppContent() {
         </div>
       </header>
 
-      {/* MAIN CONTAINER */}
       <main className="max-w-6xl mx-auto w-full px-6 py-8 flex-1 flex flex-col justify-start">
         <Routes>
-          {/* Client Routes */}
           <Route path="/" element={<Storefront vinyls={vinyls} onAddToCart={handleAddToCart} />} />
           <Route path="/item/:id" element={<ItemDetails vinyls={vinyls} onAddToCart={handleAddToCart} />} />
           <Route 
@@ -401,7 +395,6 @@ function AppContent() {
           />
           <Route path="/my-coupons" element={<Coupons coupons={coupons} />} />
 
-          {/* Admin Routes */}
           <Route
             path="/admin"
             element={
@@ -425,10 +418,8 @@ function AppContent() {
         </Routes>
       </main>
 
-      {/* Floating Chatbot widget (only on customer routes) */}
       {!isAdmin && <Chatbot customerId={selectedCustomerId} onAddProductToCart={handleAddToCart} />}
 
-      {/* Success Modal */}
       <SuccessModal
         isOpen={successModal.isOpen}
         title={successModal.title}
@@ -436,7 +427,6 @@ function AppContent() {
         onClose={() => setSuccessModal({ isOpen: false, title: '', message: '' })}
       />
 
-      {/* FOOTER */}
       <footer className="border-t border-faded-olive/15 bg-white/40 py-8 text-center text-xs text-faded-olive">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p>Liverpool Discos &copy; 2026. Todos os direitos reservados.</p>

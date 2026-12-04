@@ -155,7 +155,6 @@ export default function Cart({
 
   const cardPaymentDifference = parseFloat((couponAnalysis.remainingToPay - totalPaidByCards).toFixed(2));
 
-  // Address Handlers
   const handleAddNewAddressSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newAddress.logradouro || !newAddress.numero || !newAddress.cep || !newAddress.cidade) {
@@ -169,12 +168,10 @@ export default function Cart({
     setShowNewAddressForm(false);
   };
 
-  // Card Handlers
   const handleCardToggle = (cardId: string) => {
     setSelectedCards(prev => {
       const updated = { ...prev, [cardId]: !prev[cardId] };
       if (updated[cardId]) {
-        // Auto-fill remaining if single checked
         const currentOtherCardsTotal = Object.entries(cardAmounts)
           .filter(([id]) => id !== cardId && updated[id])
           .reduce((sum, [id]) => sum + (parseFloat(cardAmounts[id]) || 0), 0);
@@ -220,7 +217,6 @@ export default function Cart({
     setNewCard({ number: '', name: '', brand: 'Visa', cvv: '' });
   };
 
-  // Coupon Toggle
   const handleCouponToggle = (code: string) => {
     setSelectedCouponCodes(prev => {
       if (prev.includes(code)) {
@@ -231,12 +227,10 @@ export default function Cart({
     });
   };
 
-  // Submit Order Finalization
   const handleFinishPurchase = async () => {
     if (cartItems.length === 0) return;
     setPaymentError(null);
 
-    // Address resolution
     let deliveryAddress: Address | undefined;
     if (showNewAddressForm) {
       if (!newAddress.logradouro || !newAddress.numero || !newAddress.cep || !newAddress.cidade) {
@@ -253,7 +247,6 @@ export default function Cart({
       return;
     }
 
-    // Coupon validations
     if (couponAnalysis.promoError) {
       setPaymentError(couponAnalysis.promoError);
       return;
@@ -263,7 +256,6 @@ export default function Cart({
       return;
     }
 
-    // Payment validation
     const checkedCardList = Object.entries(selectedCards).filter(([, isChecked]) => isChecked);
 
     if (couponAnalysis.remainingToPay > 0) {
@@ -393,7 +385,6 @@ export default function Cart({
                     </div>
                   </div>
 
-                  {/* Quantity and removal */}
                   <div className="flex items-center gap-6 justify-between w-full sm:w-auto">
                     <div className="flex items-center border border-faded-olive/30 rounded-xl overflow-hidden bg-paper-white" data-cy={`qty-box-${item.vinyl.id}`}>
                       <button
@@ -592,7 +583,6 @@ export default function Cart({
         )}
       </div>
 
-      {/* RIGHT COLUMN: Order Summary, Coupons & Combined Payments */}
       {cartItems.length > 0 && (
         <div className="space-y-6">
           <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-sm">
@@ -664,7 +654,6 @@ export default function Cart({
                 </div>
               )}
 
-              {/* Surplus exchange coupon notification (RN0036) */}
               {couponAnalysis.surplusExchangeCouponValue > 0 && (
                 <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 space-y-1" data-cy="surplus-coupon-notice">
                   <p className="font-bold">Emissão de Cupom de Troca (RN0036):</p>
@@ -802,7 +791,6 @@ export default function Cart({
                             </div>
                           </label>
 
-                          {/* Amount input block for multi-card splitting */}
                           {isChecked && (
                             <div className="flex items-center gap-2 pl-6">
                               <span className="text-[11px] text-faded-olive font-bold">Valor:</span>
@@ -828,7 +816,6 @@ export default function Cart({
               </div>
             )}
 
-            {/* Difference & Status details */}
             <div className="mt-4 pt-4 border-t border-faded-olive/10 text-xs space-y-2">
               <div className="flex justify-between font-medium">
                 <span className="text-faded-olive">Total pago nos cartões:</span>

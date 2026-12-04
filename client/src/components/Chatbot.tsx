@@ -92,7 +92,6 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
 
   return (
     <div className="fixed bottom-6 right-6 z-50 font-sans">
-      {/* Trigger Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
@@ -105,14 +104,12 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
         </button>
       )}
 
-      {/* Chat Window */}
       {isOpen && (
         <div
           data-cy="chatbot-window"
           className="w-[360px] md:w-[400px] h-[600px] rounded-3xl bg-[#121212] border border-[#4A5844]/40 flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200"
         >
 
-          {/* Header */}
           <div className="bg-[#4A5844] px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#121212] flex items-center justify-center text-[#D97724] border border-[#D97724]/20">
@@ -135,7 +132,6 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
             </button>
           </div>
 
-          {/* Messages Area */}
           <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#121212]/95 scrollbar-thin" data-cy="chatbot-messages">
             {messages.map((msg, i) => (
               <div key={i} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`} data-cy={`chatbot-msg-${msg.sender}`}>
@@ -212,7 +208,6 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Area */}
           <div className="p-4 bg-[#121212] border-t border-[#4A5844]/20 flex gap-2">
             <input
               type="text"

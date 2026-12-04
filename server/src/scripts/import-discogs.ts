@@ -439,7 +439,6 @@ async function fetchDiscogsVinyls(token: string): Promise<VinylEntry[]> {
           console.warn(`⚠️ Sem imagem: "${album.title}"`);
         }
 
-        // Polite rate limiting
         await new Promise((resolve) => setTimeout(resolve, 1000));
       } catch (error) {
         console.error(`❌ Erro ao buscar "${album.title}":`, error);
@@ -469,13 +468,11 @@ async function main() {
     process.exit(1);
   }
 
-  // Ensure data directory exists
   const dataDir = path.join(__dirname, "../../data");
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
 
-  // Write to catalog.json
   const catalogPath = path.join(dataDir, "catalog.json");
   fs.writeFileSync(catalogPath, JSON.stringify(vinyls, null, 2));
 

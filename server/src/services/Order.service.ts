@@ -128,7 +128,6 @@ export class OrderService {
         }
       }
 
-      // RF0036 / RN0024 / RN0025: Se optar por salvar cartão no perfil
       if (dto.saveCardToProfile && dto.cards && dto.cards.length > 0) {
         for (const c of dto.cards) {
           if (!c.id) {
@@ -152,7 +151,6 @@ export class OrderService {
         }
       }
 
-      // Verificar e baixar estoque com lock pessimista; usar preço e gênero do catálogo no banco
       const resolvedItems: Array<{
         vinylId: string;
         title: string;
@@ -211,7 +209,6 @@ export class OrderService {
       );
       const orderCost = parseFloat((subtotal + freight).toFixed(2));
 
-      // Regras de Cupons (RN0033, RN0035, RN0036)
       const usedCoupons: Coupon[] = [];
       let promoCount = 0;
       if (dto.couponCodes && dto.couponCodes.length > 0) {
@@ -285,13 +282,11 @@ export class OrderService {
 
       const remainingToPay = parseFloat((orderCost - discount).toFixed(2));
 
-      // Validação de pagamento por Cartão (RN0034 / RN0035)
       const { cardDescriptions } = PaymentValidator.validateCardPayments(
         remainingToPay,
         dto.cards
       );
 
-      // Inativa os cupons usados
       for (const c of necessaryCoupons) {
         c.active = false;
         await couponOrm.save(c);
@@ -303,7 +298,6 @@ export class OrderService {
         });
       }
 
-      // Monta texto de apoio para paymentDetails
       const paymentParts: string[] = [];
       if (necessaryCoupons.length > 0) {
         paymentParts.push(
@@ -314,7 +308,6 @@ export class OrderService {
         paymentParts.push(`Cartões: ${cardDescriptions.join(" + ")}`);
       }
 
-      // Geração segura de número sequencial do pedido dentro da transação
       const maxRow = await manager
         .createQueryBuilder()
         .select(
@@ -344,7 +337,6 @@ export class OrderService {
 
       const savedOrder = await orderOrm.save(orderEntity);
 
-      // Persistir pagamentos estruturados (OrderPayment)
       const paymentEntities: OrderPayment[] = [];
       for (const c of necessaryCoupons) {
         paymentEntities.push(

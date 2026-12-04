@@ -24,7 +24,6 @@ export default function Storefront({ vinyls, onAddToCart }: StorefrontProps) {
 
   return (
     <div className="space-y-8 font-sans animate-in fade-in duration-200">
-      {/* Hero Banner */}
       <div className="relative rounded-3xl overflow-hidden bg-vinyl-black p-8 md:p-12 border border-faded-olive/20 shadow-xl flex flex-col md:flex-row justify-between items-center gap-8 text-left">
         <div className="space-y-4 max-w-xl">
           <span className="px-3.5 py-1 rounded-full bg-warm-amber/10 text-warm-amber border border-warm-amber/20 font-bold text-xs uppercase tracking-widest">
@@ -38,7 +37,6 @@ export default function Storefront({ vinyls, onAddToCart }: StorefrontProps) {
           </p>
         </div>
         
-        {/* Decorative spinning vinyl */}
         <div className="relative w-48 h-48 flex-shrink-0 select-none hidden md:block">
           <div className="w-full h-full rounded-full bg-black border border-neutral-800 flex items-center justify-center animate-[spin_8s_linear_infinite] shadow-[0_0_30px_rgba(0,0,0,0.5)]">
             <div className="w-[96%] h-[96%] rounded-full border border-neutral-900 border-dashed flex items-center justify-center">
@@ -55,9 +53,7 @@ export default function Storefront({ vinyls, onAddToCart }: StorefrontProps) {
         </div>
       </div>
 
-      {/* Filter and Search controls */}
       <div className="flex flex-col md:flex-row gap-4 justify-between items-center bg-white/75 p-4 rounded-2xl border border-faded-olive/20 shadow-sm">
-        {/* Search */}
         <div className="relative w-full md:w-80 text-left">
           <label className="text-xs font-bold text-faded-olive block mb-1">Pesquisar Catálogo</label>
           <div className="relative">
@@ -74,7 +70,6 @@ export default function Storefront({ vinyls, onAddToCart }: StorefrontProps) {
           </div>
         </div>
 
-        {/* Genres */}
         <div className="flex flex-wrap gap-2 justify-center pt-5">
           {genres.map(genre => (
             <Button
@@ -89,14 +84,12 @@ export default function Storefront({ vinyls, onAddToCart }: StorefrontProps) {
         </div>
       </div>
 
-      {/* Vinyl Catalog Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredVinyls.map(vinyl => (
           <div
             key={vinyl.id}
             className="bg-white/75 border border-faded-olive/20 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between group"
           >
-            {/* Cover photo (Link to details) */}
             <Link 
               to={`/item/${vinyl.id}`}
               className="relative pt-[100%] bg-black overflow-hidden select-none block"
@@ -112,7 +105,6 @@ export default function Storefront({ vinyls, onAddToCart }: StorefrontProps) {
                 </span>
               </div>
               
-              {/* Spinning record overlay on hover */}
               <div className="absolute inset-0 bg-vinyl-black/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300 pointer-events-none">
                 <div className="w-24 h-24 rounded-full bg-black border border-neutral-700 flex items-center justify-center animate-[spin_4s_linear_infinite] shadow-lg">
                   <div className="w-8 h-8 rounded-full bg-warm-amber/60 border border-neutral-900" />
@@ -120,7 +112,6 @@ export default function Storefront({ vinyls, onAddToCart }: StorefrontProps) {
               </div>
             </Link>
 
-            {/* Content info */}
             <div className="p-6 text-left flex-1 flex flex-col justify-between space-y-4">
               <div>
                 <h4 className="font-serif font-bold text-vinyl-black text-xl leading-snug truncate hover:text-warm-amber transition">
