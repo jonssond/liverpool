@@ -40,6 +40,38 @@ export class VinylRepository {
       .getMany();
   }
 
+  async searchByTerms(terms: string[]): Promise<Vinyl[]> {
+    if (terms.length === 0) return [];
+    const query = this.repository.createQueryBuilder("vinyl");
+    const conditions: string[] = [];
+    const params: Record<string, any> = {};
+
+    terms.forEach((term, idx) => {
+      const paramName = `term${idx}`;
+      params[paramName] = `%${term}%`;
+      conditions.push(
+        `LOWER(vinyl.title) ILIKE LOWER(:${paramName}) OR LOWER(vinyl.artist) ILIKE LOWER(:${paramName}) OR LOWER(vinyl.genre) ILIKE LOWER(:${paramName})`
+      );
+    });
+
+    if (conditions.length > 0) {
+      query.where(`(${conditions.join(" OR ")})`);
+      Object.entries(params).forEach(([key, value]) => {
+        query.setParameter(key, value);
+      });
+    }
+
+    return query.orderBy("vinyl.createdAt", "DESC").getMany();
+  }
+
+  async searchByYearRange(startYear: number, endYear: number): Promise<Vinyl[]> {
+    return this.repository
+      .createQueryBuilder("vinyl")
+      .where("vinyl.year BETWEEN :startYear AND :endYear", { startYear, endYear })
+      .orderBy("vinyl.createdAt", "DESC")
+      .getMany();
+  }
+
   async findById(id: string): Promise<Vinyl | null> {
     return this.repository.findOne({ where: { id } });
   }
