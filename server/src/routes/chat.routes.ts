@@ -1,5 +1,5 @@
 import { Router, Request, Response } from "express";
-import { chatService } from "../services/Chat.service.js";
+import { chatService, ChatAIError } from "../services/Chat.service.js";
 import { vinylRepository } from "../repositories/Vinyl.repository.js";
 
 const router = Router();
@@ -24,7 +24,10 @@ router.post("/", async (req: Request, res: Response) => {
 
     const response = await chatService.processUserMessage(customerId, message);
 
-    const suggestedVinyls = await vinylRepository.findByIds(response.suggestedVinylIds);
+    const suggestedVinyls =
+      response.suggestedVinylIds.length > 0
+        ? await vinylRepository.findByIds(response.suggestedVinylIds)
+        : [];
 
     res.json({
       messageId: response.messageId,
@@ -35,14 +38,17 @@ router.post("/", async (req: Request, res: Response) => {
         artist: v.artist,
         genre: v.genre,
         year: v.year,
-        price: typeof v.price === 'string' ? parseFloat(v.price) : v.price,
-        stock: typeof v.stock === 'string' ? parseInt(v.stock) : (v.stock || 10),
+        price: typeof v.price === "string" ? parseFloat(v.price) : v.price,
+        stock: typeof v.stock === "string" ? parseInt(v.stock) : v.stock || 0,
         coverUrl: v.coverUrl,
       })),
       estimatedTokens: response.estimatedTokens,
     });
   } catch (error) {
-    console.error("[Chat] Erro:", error);
+    if (error instanceof ChatAIError) {
+      return res.status(error.statusCode).json({ error: error.message });
+    }
+    console.error("[Chat] Erro interno:", error instanceof Error ? error.message : "Erro");
 
     res.status(500).json({
       error: "Desculpe, não consegui processar sua pergunta. Tente novamente em instantes.",

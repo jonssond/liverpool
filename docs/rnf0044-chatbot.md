@@ -43,10 +43,19 @@
 - Perfil passa a valer na próxima mensagem (embedding em `buildPrompt()`)
 - Resultado: recomendações mudam sem retreinar modelo
 
-### (c) Ciclo de Personalização / Treino
-⚠️ **Lacuna reconhecida:** Sem fine-tuning de modelo
+### (c) Ciclo de Personalização / Treino e Guardrails de Contexto
+⚠️ **Lacuna reconhecida:** Sem fine-tuning de modelo (arquitetura baseada em contexto + validação no backend).
 
-**O que foi implementado no lugar:**
+**Estratégia de Guardrails e Precisão (RNF0044):**
+1. **`systemInstruction` dedicada no Gemini:** Separa o papel da loja (Liverpool Discos vende exclusivamente discos de vinil do catálogo fornecido), regras de recusa para qualquer item fora de contexto/fora do catálogo e proteção contra *prompt injection*.
+2. **Saída JSON Estruturada por Índices (`responseMimeType: "application/json"`):** O modelo responde estritamente `{ "tipo": "RECOMENDACAO" | "RECUSA", "mensagem": string, "indices": number[] }`.
+3. **Validação Rigorosa no Backend (`validateAndFormatAIOutput`):**
+   - Se `tipo === "RECUSA"` ou não houver índices válidos no intervalo do catálogo enviado, o backend retorna uma mensagem fixa de recusa no tom da loja e `suggestedVinylIds = []` (nenhum card exibido).
+   - Em `RECOMENDACAO`, índices inválidos são descartados e a mensagem final é **reescrita no backend** exclusivamente com título, artista, gênero, ano e preço vindos do banco de dados — impedindo alucinação de nomes ou preços.
+4. **Pré-filtro Leve de Reforço (`isClearlyOutOfContext`):** Mensagens vazias, muito longas (> 1000 chars) ou claramente desconexas (ex.: disco de freio, livro, creme facial, PlayStation, cotação do dólar, tentativas explícitas de *override*) são recusadas imediatamente sem consumir cota da API.
+5. **Tratamento de Erros da API:** Falhas ou timeouts (15s) da API Gemini retornam HTTP 503 com mensagem amigável em português, sem expor chaves ou *stack traces*.
+
+**O que foi implementado para personalização (sem fine-tuning):**
 - Sistema de **ranking dinâmico** dos vinis (`findRecommendedVinyls()`)
   - `+2` para gêneros favoritos
   - `-1` para vinis já comprados (penalidade de repetição)

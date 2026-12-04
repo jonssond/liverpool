@@ -96,6 +96,7 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
+          data-cy="chatbot-toggle"
           className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-tr from-[#D97724] to-[#B85D43] text-[#F4EFE6] shadow-[0_4px_20px_rgba(217,119,36,0.4)] hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
         >
           <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -106,7 +107,10 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-[360px] md:w-[400px] h-[600px] rounded-3xl bg-[#121212] border border-[#4A5844]/40 flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
+        <div
+          data-cy="chatbot-window"
+          className="w-[360px] md:w-[400px] h-[600px] rounded-3xl bg-[#121212] border border-[#4A5844]/40 flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200"
+        >
 
           {/* Header */}
           <div className="bg-[#4A5844] px-6 py-4 flex items-center justify-between">
@@ -132,18 +136,18 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#121212]/95 scrollbar-thin">
+          <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#121212]/95 scrollbar-thin" data-cy="chatbot-messages">
             {messages.map((msg, i) => (
-              <div key={i} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
+              <div key={i} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`} data-cy={`chatbot-msg-${msg.sender}`}>
                 <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.sender === 'user'
                     ? 'bg-[#D97724] text-[#F4EFE6] rounded-tr-none'
                     : 'bg-[#4A5844]/20 border border-[#4A5844]/30 text-[#F4EFE6] rounded-tl-none'
                 }`}>
-                  <p>{msg.text}</p>
+                  <p className="whitespace-pre-line">{msg.text}</p>
                 </div>
 
-                {msg.sender === 'bot' && msg.rating === null && (
+                {msg.sender === 'bot' && msg.id && msg.suggestedVinyls && msg.suggestedVinyls.length > 0 && msg.rating === null && (
                   <div className="flex gap-2 mt-2">
                     <button
                       onClick={() => handleRate(i, 'helpful')}
@@ -167,10 +171,11 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
                 )}
 
                 {msg.suggestedVinyls && msg.suggestedVinyls.length > 0 && (
-                  <div className="w-full mt-3 grid grid-cols-1 gap-2">
+                  <div className="w-full mt-3 grid grid-cols-1 gap-2" data-cy="chatbot-vinyl-cards">
                     {msg.suggestedVinyls.map(vinyl => (
                       <div
                         key={vinyl.id}
+                        data-cy={`chatbot-vinyl-card-${vinyl.id}`}
                         className="bg-[#121212] border border-[#4A5844]/30 rounded-xl p-3 flex gap-3 items-center hover:border-[#D97724]/40 transition group"
                       >
                         <img
@@ -216,11 +221,13 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
               onKeyDown={e => e.key === 'Enter' && handleSend()}
               placeholder="Digite sua dúvida ou estilo musical..."
               disabled={loading}
+              data-cy="chatbot-input"
               className="flex-1 bg-[#121212] border border-[#4A5844]/30 rounded-xl px-4 py-2 text-sm text-[#F4EFE6] focus:outline-none focus:border-[#D97724] transition font-sans disabled:opacity-50"
             />
             <button
               onClick={handleSend}
               disabled={loading}
+              data-cy="chatbot-send"
               className="bg-[#D97724] hover:bg-[#D97724]/90 text-[#F4EFE6] p-2.5 rounded-xl transition cursor-pointer flex items-center justify-center active:scale-95 disabled:opacity-50"
             >
               <svg className="w-5 h-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
