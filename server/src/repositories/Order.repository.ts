@@ -7,6 +7,7 @@ export class OrderRepository {
 
   async findAll(): Promise<Order[]> {
     return this.repository.find({
+      relations: ["payments"],
       order: { createdAt: "DESC" },
     });
   }
@@ -14,6 +15,7 @@ export class OrderRepository {
   async findByCustomerId(customerId: string): Promise<Order[]> {
     return this.repository.find({
       where: { customerId },
+      relations: ["payments"],
       order: { createdAt: "DESC" },
     });
   }
@@ -24,6 +26,7 @@ export class OrderRepository {
   ): Promise<Order[]> {
     return this.repository.find({
       where: { customerId, status },
+      relations: ["payments"],
       order: { createdAt: "DESC" },
     });
   }
@@ -31,6 +34,7 @@ export class OrderRepository {
   async findById(id: string): Promise<Order | null> {
     return this.repository.findOne({
       where: { id },
+      relations: ["payments"],
     });
   }
 

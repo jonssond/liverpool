@@ -48,3 +48,18 @@ Este documento registra as decisões tomadas para resolver ambiguidades de negó
    - **Única exceção permitida:** quando, após abater os cupons, o saldo restante total a pagar (`remainingToPay`) for `< R$ 10,00` e for pago por **um único cartão** (caso inevitável).
    - Em qualquer outro caso, o sistema recusa com HTTP 400 e mensagem clara: `RN0034: O valor mínimo por cartão de crédito é R$ 10,00 (cartão X informado: R$ Y).`
    - No frontend (`Cart.tsx`), a mensagem é exibida inline na tela sem limpar os campos preenchidos, permitindo ao cliente ajustar os valores e concluir.
+
+---
+
+## Item 4 — Estoque e Persistência Estruturada do Pedido
+
+1. **Transação Atômica e Lock Pessimista:**
+   - `OrderService.create` executa dentro de `AppDataSource.transaction`.
+   - Cada vinil é lido com `pessimistic_write` para verificar `stock >= quantity` e baixar estoque de forma atômica, usando o preço e gênero (`category = vinyl.genre`) diretamente do banco de dados.
+   - Cupons também são travados com `pessimistic_write` e têm `customerId` validado (quando vinculados a um cliente).
+   - Falha em qualquer etapa executa rollback completo (nenhum estoque baixado, nenhum cupom inativado).
+2. **Persistência de Itens e Pagamentos:**
+   - Mantido `items` em `JSONB` em `orders` com `category` garantido a partir de `vinyl.genre` no banco (preservando compatibilidade com consultas e DTOs).
+   - Criada a entidade `OrderPayment` (`order_payments`) relacionada a `Order` (`@OneToMany` / `@ManyToOne`) para registrar cada pagamento (`CARTAO` ou `CUPOM`, `cardId`, `last4`, `brand`, `couponCode`, `amount`), mantendo `paymentDetails` como texto de apoio.
+3. **Numeração Segura do Pedido:**
+   - `PED-XXX` é gerado via `MAX` numérico dentro da transação, evitando colisões.

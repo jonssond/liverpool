@@ -4,8 +4,10 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from "typeorm";
 import type { OrderStatus } from "../constants/order-status.js";
+import type { OrderPayment } from "./OrderPayment.entity.js";
 
 @Entity("orders")
 export class Order {
@@ -49,6 +51,11 @@ export class Order {
 
   @Column({ type: "jsonb", nullable: true })
   deliveryAddress: any;
+
+  @OneToMany("OrderPayment", (payment: OrderPayment) => payment.order, {
+    cascade: true,
+  })
+  payments?: OrderPayment[];
 
   @CreateDateColumn({ type: "timestamp" })
   createdAt: Date;
