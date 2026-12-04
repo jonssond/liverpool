@@ -9,6 +9,7 @@ import { Coupon } from "../entities/Coupon.entity.js";
 import { Customer } from "../entities/Customer.entity.js";
 import { Vinyl } from "../entities/Vinyl.entity.js";
 import { logTransaction } from "../utils/auditLogger.js";
+import type { EntityManager } from "typeorm";
 import {
   ORDER_STATUSES,
   ORDER_STATUS_TRANSITIONS,
@@ -244,6 +245,88 @@ export class OrderService {
     return usedCoupons;
   }
 
+  private async deactivateUsedCoupons(
+    couponOrm: any,
+    coupons: Coupon[],
+    auditEvents: Array<Parameters<typeof logTransaction>[0]>
+  ): Promise<void> {
+    for (const c of coupons) {
+      c.active = false;
+      await couponOrm.save(c);
+      auditEvents.push({
+        operation: "UPDATE",
+        entityName: "Coupon",
+        entityId: c.id,
+        newData: { code: c.code, active: false },
+      });
+    }
+  }
+
+  private async createAndSavePayments(
+    paymentOrm: any,
+    orderId: string,
+    coupons: Coupon[],
+    remainingToPay: number,
+    cards: CreateOrderDTO["cards"]
+  ): Promise<OrderPayment[]> {
+    const paymentEntities: OrderPayment[] = [];
+
+    for (const c of coupons) {
+      paymentEntities.push(
+        paymentOrm.create({
+          id: crypto.randomUUID(),
+          orderId,
+          type: "CUPOM",
+          couponCode: c.code,
+          amount: parseFloat(Number(c.value).toFixed(2)),
+        })
+      );
+    }
+
+    if (remainingToPay > 0 && cards) {
+      for (const card of cards) {
+        const cleanDigits = String(card.number || "").replace(/\D/g, "");
+        const last4 = cleanDigits.slice(-4) || null;
+        paymentEntities.push(
+          paymentOrm.create({
+            id: crypto.randomUUID(),
+            orderId,
+            type: "CARTAO",
+            cardId: card.id || null,
+            last4,
+            brand: card.brand || "Cartão",
+            amount: parseFloat(Number(card.amount).toFixed(2)),
+          })
+        );
+      }
+    }
+
+    return paymentEntities.length > 0 ? await paymentOrm.save(paymentEntities) : [];
+  }
+
+  private buildPaymentDetails(coupons: Coupon[], cardDescriptions: string[]): string {
+    const parts: string[] = [];
+    if (coupons.length > 0) {
+      parts.push(`Cupons: ${coupons.map((c) => `${c.code} (R$ ${Number(c.value).toFixed(2)})`).join(", ")}`);
+    }
+    if (cardDescriptions.length > 0) {
+      parts.push(`Cartões: ${cardDescriptions.join(" + ")}`);
+    }
+    return parts.join(" | ");
+  }
+
+  private async generateNextOrderNumber(manager: EntityManager): Promise<string> {
+    const maxRow = await manager
+      .createQueryBuilder()
+      .select(`COALESCE(MAX(CAST(SUBSTRING(id FROM 5) AS INTEGER)), 0)`, "maxNum")
+      .from(Order, "o")
+      .where("o.id ~ '^PED-[0-9]+$'")
+      .getRawOne();
+
+    const nextNum = Number(maxRow?.maxNum || 0) + 1;
+    return `PED-${String(nextNum).padStart(3, "0")}`;
+  }
+
   private async reserveStockAndResolveItems(
     manager: any,
     items: CreateOrderDTO["items"],
@@ -343,39 +426,10 @@ export class OrderService {
         dto.cards
       );
 
-      for (const c of necessaryCoupons) {
-        c.active = false;
-        await couponOrm.save(c);
-        auditEvents.push({
-          operation: "UPDATE",
-          entityName: "Coupon",
-          entityId: c.id,
-          newData: { code: c.code, active: false },
-        });
-      }
+      await this.deactivateUsedCoupons(couponOrm, necessaryCoupons, auditEvents);
 
-      const paymentParts: string[] = [];
-      if (necessaryCoupons.length > 0) {
-        paymentParts.push(
-          `Cupons: ${necessaryCoupons.map((c) => `${c.code} (R$ ${Number(c.value).toFixed(2)})`).join(", ")}`
-        );
-      }
-      if (cardDescriptions.length > 0) {
-        paymentParts.push(`Cartões: ${cardDescriptions.join(" + ")}`);
-      }
-
-      const maxRow = await manager
-        .createQueryBuilder()
-        .select(
-          `COALESCE(MAX(CAST(SUBSTRING(id FROM 5) AS INTEGER)), 0)`,
-          "maxNum"
-        )
-        .from(Order, "o")
-        .where("o.id ~ '^PED-[0-9]+$'")
-        .getRawOne<{ maxNum: string | number }>();
-
-      const nextNum = Number(maxRow?.maxNum || 0) + 1;
-      const orderId = `PED-${String(nextNum).padStart(3, "0")}`;
+      const paymentDetails = this.buildPaymentDetails(necessaryCoupons, cardDescriptions);
+      const orderId = await this.generateNextOrderNumber(manager);
 
       const orderEntity = orderOrm.create({
         id: orderId,
@@ -387,47 +441,19 @@ export class OrderService {
         discount,
         total: orderCost,
         status: "EM PROCESSAMENTO",
-        paymentDetails: paymentParts.join(" | ") || "Pago com cupons",
+        paymentDetails: paymentDetails || "Pago com cupons",
         deliveryAddress: dto.deliveryAddress,
       });
 
       const savedOrder = await orderOrm.save(orderEntity);
 
-      const paymentEntities: OrderPayment[] = [];
-      for (const c of necessaryCoupons) {
-        paymentEntities.push(
-          paymentOrm.create({
-            id: crypto.randomUUID(),
-            orderId: savedOrder.id,
-            type: "CUPOM",
-            couponCode: c.code,
-            amount: parseFloat(Number(c.value).toFixed(2)),
-          })
-        );
-      }
-      if (remainingToPay > 0 && dto.cards) {
-        for (const card of dto.cards) {
-          const cleanDigits = String(card.number || "").replace(/\D/g, "");
-          const last4 = cleanDigits.slice(-4) || null;
-          paymentEntities.push(
-            paymentOrm.create({
-              id: crypto.randomUUID(),
-              orderId: savedOrder.id,
-              type: "CARTAO",
-              cardId: card.id || null,
-              last4,
-              brand: card.brand || "Cartão",
-              amount: parseFloat(Number(card.amount).toFixed(2)),
-            })
-          );
-        }
-      }
-
-      if (paymentEntities.length > 0) {
-        savedOrder.payments = await paymentOrm.save(paymentEntities);
-      } else {
-        savedOrder.payments = [];
-      }
+      savedOrder.payments = await this.createAndSavePayments(
+        paymentOrm,
+        savedOrder.id,
+        necessaryCoupons,
+        remainingToPay,
+        dto.cards
+      );
 
       auditEvents.push({
         operation: "INSERT",
