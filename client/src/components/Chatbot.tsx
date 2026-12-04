@@ -1,5 +1,9 @@
-import { useState, useRef, useEffect } from 'react';
-import { sendChatMessage, rateChatMessage, type ChatResponse } from '../services/chatApi';
+import { useRef, useEffect, useState } from 'react';
+import { useChat } from '../hooks/useChat';
+import { ChatMessageBubble } from './chat/ChatMessageBubble';
+import { SuggestedVinylCard } from './chat/SuggestedVinylCard';
+import { ChatRatingButtons, ChatRatingDisplay } from './chat/ChatRatingButtons';
+import { ChatInput } from './chat/ChatInput';
 import type { Vinyl } from '../mockData';
 
 interface ChatbotProps {
@@ -7,25 +11,10 @@ interface ChatbotProps {
   onAddProductToCart: (product: Vinyl, qtyToAdd?: number) => void;
 }
 
-interface Message {
-  id?: string;
-  sender: 'user' | 'bot';
-  text: string;
-  suggestedVinyls?: Vinyl[];
-  rating?: 'helpful' | 'not_helpful' | null;
-}
-
 export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      sender: 'bot',
-      text: 'Olá! Sou o assistente virtual da Liverpool Discos. 🎧 Que tipo de som você gostaria de ouvir hoje? Posso sugerir alguns discos incríveis do nosso catálogo!'
-    }
-  ]);
-  const [loading, setLoading] = useState(false);
-
+  const { messages, loading, sendMessage, rateMessage } = useChat(customerId);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -38,56 +27,8 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
 
   const handleSend = async () => {
     if (!input.trim() || loading) return;
-
-    const userText = input.trim();
+    await sendMessage(input);
     setInput('');
-
-    setMessages(prev => [...prev, { sender: 'user', text: userText }]);
-    setLoading(true);
-
-    try {
-      const response: ChatResponse = await sendChatMessage(customerId, userText);
-      setMessages(prev => [...prev, {
-        id: response.messageId,
-        sender: 'bot',
-        text: response.message,
-        suggestedVinyls: response.suggestedVinyls.map(v => ({
-          id: v.id,
-          title: v.title,
-          artist: v.artist,
-          genre: v.genre,
-          year: v.year,
-          price: v.price,
-          stock: v.stock,
-          coverUrl: v.coverUrl
-        })),
-        rating: null
-      }]);
-    } catch (error) {
-      setMessages(prev => [...prev, {
-        sender: 'bot',
-        text: 'Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente mais tarde.'
-      }]);
-      console.error('Chat error:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleRate = async (messageIndex: number, rating: 'helpful' | 'not_helpful') => {
-    const message = messages[messageIndex];
-    if (!message.id) return;
-
-    try {
-      await rateChatMessage(customerId, message.id, rating);
-      setMessages(prev => {
-        const updated = [...prev];
-        updated[messageIndex].rating = rating;
-        return updated;
-      });
-    } catch (error) {
-      console.error('Rating error:', error);
-    }
   };
 
   return (
@@ -109,7 +50,6 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
           data-cy="chatbot-window"
           className="w-[360px] md:w-[400px] h-[600px] rounded-3xl bg-[#121212] border border-[#4A5844]/40 flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200"
         >
-
           <div className="bg-[#4A5844] px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#121212] flex items-center justify-center text-[#D97724] border border-[#D97724]/20">
@@ -118,119 +58,70 @@ export default function Chatbot({ customerId, onAddProductToCart }: ChatbotProps
                 </svg>
               </div>
               <div>
-                <h4 className="font-serif font-bold text-[#F4EFE6] text-base leading-tight">Recomendações IA</h4>
-                <span className="text-[11px] text-[#F4EFE6]/70 uppercase tracking-widest font-medium">Liverpool Discos</span>
+                <h4 className="font-serif font-bold text-[#F4EFE6] text-base leading-tight">
+                  Recomendações IA
+                </h4>
+                <span className="text-[11px] text-[#F4EFE6]/70 uppercase tracking-widest font-medium">
+                  Liverpool Discos
+                </span>
               </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-[#F4EFE6]/70 hover:text-[#F4EFE6] transition cursor-pointer p-1"
+              className="text-[#F4EFE6] hover:opacity-70 transition"
             >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#121212]/95 scrollbar-thin" data-cy="chatbot-messages">
+          <div
+            data-cy="chatbot-messages"
+            className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#121212]/95 scrollbar-thin"
+          >
             {messages.map((msg, i) => (
-              <div key={i} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`} data-cy={`chatbot-msg-${msg.sender}`}>
-                <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                  msg.sender === 'user'
-                    ? 'bg-[#D97724] text-[#F4EFE6] rounded-tr-none'
-                    : 'bg-[#4A5844]/20 border border-[#4A5844]/30 text-[#F4EFE6] rounded-tl-none'
-                }`}>
-                  <p className="whitespace-pre-line">{msg.text}</p>
-                </div>
+              <div key={i}>
+                <ChatMessageBubble sender={msg.sender} text={msg.text} />
 
                 {msg.sender === 'bot' && msg.id && msg.suggestedVinyls && msg.suggestedVinyls.length > 0 && msg.rating === null && (
-                  <div className="flex gap-2 mt-2">
-                    <button
-                      onClick={() => handleRate(i, 'helpful')}
-                      className="text-xs px-2 py-1 rounded-lg bg-[#4A5844]/20 hover:bg-[#4A5844]/40 text-[#F4EFE6] transition"
-                    >
-                      👍 Útil
-                    </button>
-                    <button
-                      onClick={() => handleRate(i, 'not_helpful')}
-                      className="text-xs px-2 py-1 rounded-lg bg-[#4A5844]/20 hover:bg-[#4A5844]/40 text-[#F4EFE6] transition"
-                    >
-                      👎 Não útil
-                    </button>
-                  </div>
+                  <ChatRatingButtons onRate={(rating) => rateMessage(i, rating)} />
                 )}
 
                 {msg.sender === 'bot' && msg.rating && (
-                  <div className="mt-2 text-xs text-[#F4EFE6]/50">
-                    {msg.rating === 'helpful' ? '👍 Obrigado!' : '👎 Anotado'}
-                  </div>
+                  <ChatRatingDisplay rating={msg.rating} />
                 )}
 
                 {msg.suggestedVinyls && msg.suggestedVinyls.length > 0 && (
                   <div className="w-full mt-3 grid grid-cols-1 gap-2" data-cy="chatbot-vinyl-cards">
-                    {msg.suggestedVinyls.map(vinyl => (
-                      <div
+                    {msg.suggestedVinyls.map((vinyl) => (
+                      <SuggestedVinylCard
                         key={vinyl.id}
-                        data-cy={`chatbot-vinyl-card-${vinyl.id}`}
-                        className="bg-[#121212] border border-[#4A5844]/30 rounded-xl p-3 flex gap-3 items-center hover:border-[#D97724]/40 transition group"
-                      >
-                        <img
-                          src={vinyl.coverUrl}
-                          alt={vinyl.title}
-                          className="w-12 h-12 rounded-lg object-cover bg-black"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <h5 className="font-serif font-bold text-xs text-[#F4EFE6] truncate leading-tight">{vinyl.title}</h5>
-                          <p className="text-[10px] text-[#F4EFE6]/60 truncate mt-0.5">{vinyl.artist} • {vinyl.genre}</p>
-                          <p className="text-xs text-[#D97724] font-bold mt-1">R$ {vinyl.price.toFixed(2)}</p>
-                        </div>
-                        <button
-                          onClick={() => onAddProductToCart(vinyl)}
-                          className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#D97724]/10 hover:bg-[#D97724] text-[#D97724] hover:text-[#F4EFE6] border border-[#D97724]/20 hover:border-transparent transition cursor-pointer"
-                        >
-                          Adicionar
-                        </button>
-                      </div>
+                        vinyl={vinyl}
+                        onAddToCart={onAddProductToCart}
+                      />
                     ))}
+                  </div>
+                )}
+
+                {loading && i === messages.length - 1 && (
+                  <div className="flex gap-1 justify-start">
+                    <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0s' }} />
+                    <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0.2s' }} />
+                    <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0.4s' }} />
                   </div>
                 )}
               </div>
             ))}
-
-            {loading && (
-              <div className="flex gap-1 justify-start">
-                <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0s' }} />
-                <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0.2s' }} />
-                <div className="w-2 h-2 rounded-full bg-[#F4EFE6]/50 animate-bounce" style={{ animationDelay: '0.4s' }} />
-              </div>
-            )}
-
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="p-4 bg-[#121212] border-t border-[#4A5844]/20 flex gap-2">
-            <input
-              type="text"
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && handleSend()}
-              placeholder="Digite sua dúvida ou estilo musical..."
-              disabled={loading}
-              data-cy="chatbot-input"
-              className="flex-1 bg-[#121212] border border-[#4A5844]/30 rounded-xl px-4 py-2 text-sm text-[#F4EFE6] focus:outline-none focus:border-[#D97724] transition font-sans disabled:opacity-50"
-            />
-            <button
-              onClick={handleSend}
-              disabled={loading}
-              data-cy="chatbot-send"
-              className="bg-[#D97724] hover:bg-[#D97724]/90 text-[#F4EFE6] p-2.5 rounded-xl transition cursor-pointer flex items-center justify-center active:scale-95 disabled:opacity-50"
-            >
-              <svg className="w-5 h-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-              </svg>
-            </button>
-          </div>
-
+          <ChatInput
+            value={input}
+            onChange={setInput}
+            onSend={handleSend}
+            disabled={loading}
+          />
         </div>
       )}
     </div>
