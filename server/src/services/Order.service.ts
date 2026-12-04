@@ -5,6 +5,11 @@ import { CustomerRepository } from "../repositories/Customer.repository.js";
 import { Order } from "../entities/Order.entity.js";
 import { Coupon } from "../entities/Coupon.entity.js";
 import { logTransaction } from "../utils/auditLogger.js";
+import {
+  ORDER_STATUSES,
+  ORDER_STATUS_TRANSITIONS,
+  type OrderStatus,
+} from "../constants/order-status.js";
 
 export interface CreateOrderDTO {
   customerId: string;
@@ -300,11 +305,24 @@ export class OrderService {
     return { order, generatedExchangeCoupon };
   }
 
-  async updateStatus(id: string, newStatus: Order["status"]): Promise<Order> {
+  async updateStatus(id: string, newStatus: OrderStatus): Promise<Order> {
+    if (!newStatus || !ORDER_STATUSES.includes(newStatus)) {
+      throw new Error(
+        `Status inválido: "${newStatus}". Status permitidos: ${ORDER_STATUSES.join(", ")}.`
+      );
+    }
+
     const order = await this.orderRepo.findById(id);
     if (!order) throw new Error("Pedido não encontrado.");
 
     const prev = order.status;
+    const allowedNext = ORDER_STATUS_TRANSITIONS[prev] || [];
+    if (!allowedNext.includes(newStatus)) {
+      throw new Error(
+        `Transição de status inválida: não é possível alterar de "${prev}" para "${newStatus}".`
+      );
+    }
+
     order.status = newStatus;
     const saved = await this.orderRepo.save(order);
 

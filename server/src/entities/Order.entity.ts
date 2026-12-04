@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from "typeorm";
+import type { OrderStatus } from "../constants/order-status.js";
 
 @Entity("orders")
 export class Order {
@@ -41,13 +42,7 @@ export class Order {
   total: number;
 
   @Column({ type: "varchar", length: 50, default: "EM PROCESSAMENTO" })
-  status:
-    | "EM PROCESSAMENTO"
-    | "APROVADA"
-    | "REPROVADA"
-    | "EM TRANSPORTE"
-    | "ENTREGUE"
-    | "CANCELADO";
+  status: OrderStatus;
 
   @Column({ type: "text" })
   paymentDetails: string;

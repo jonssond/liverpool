@@ -19,3 +19,20 @@ Este documento registra as decisões tomadas para resolver ambiguidades de negó
    - Alternativa de recusa: `TROCA SOLICITADA` → (Admin nega) → `TROCA NEGADA`.
 3. **Valor do Cupom de Troca:**
    - O cupom gerado ao registrar o recebimento possui `type: "troca"`, vinculado ao `customerId` do cliente, com valor exato igual à soma de `unitPrice × quantity` dos itens devolvidos (excluindo frete e não utilizando o total integral do pedido).
+
+---
+
+## Item 2 — Status do Pedido Coerentes e Validados
+
+1. **Fonte Única de Status:**
+   - Definida em `server/src/constants/order-status.ts` e espelhada em `client/src/constants/orderStatus.ts`.
+   - Status oficiais: `EM PROCESSAMENTO`, `APROVADA`, `REPROVADA`, `EM TRANSPORTE`, `ENTREGUE`, `CANCELADO`.
+   - Removidos os status legados/órfãos (`EM ABERTO`, `PAGAMENTO REALIZADO`, `EM TRÂNSITO`, `ITEM ENVIADO`, `ITEM RECEBIDO`).
+2. **Transições Permitidas (`OrderService.updateStatus`):**
+   - `EM PROCESSAMENTO` → `APROVADA` | `REPROVADA` | `CANCELADO`
+   - `APROVADA` → `EM TRANSPORTE` | `CANCELADO`
+   - `EM TRANSPORTE` → `ENTREGUE`
+   - Estados terminais (`REPROVADA`, `ENTREGUE`, `CANCELADO`): sem transições posteriores.
+   - Transições fora do mapa retornam HTTP 400 com mensagem explicativa em português.
+3. **Proteção Admin:**
+   - `PATCH /api/orders/:id/status` e `PATCH /api/orders/:id` exigem o middleware `isAdmin` (`ADMIN_TOKEN`).

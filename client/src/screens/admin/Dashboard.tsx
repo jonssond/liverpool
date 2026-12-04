@@ -1,5 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Order } from '../../mockData';
+import {
+  ORDER_STATUSES,
+  ORDER_STATUS_TRANSITIONS,
+} from '../../constants/orderStatus';
 import type { ExchangeRequest } from '../../services/exchangeApi';
 import {
   apiGetExchanges,
@@ -19,15 +23,7 @@ interface DashboardProps {
 }
 
 const ITEMS_PER_PAGE = 10;
-const ALL_STATUSES = [
-  'Todos',
-  'EM ABERTO',
-  'EM PROCESSAMENTO',
-  'PAGAMENTO REALIZADO',
-  'EM TRÂNSITO',
-  'ENTREGUE',
-  'CANCELADO',
-];
+const ALL_STATUSES = ['Todos', ...ORDER_STATUSES];
 
 const EXCHANGE_STATUS_FILTERS = [
   'Todos',
@@ -42,6 +38,7 @@ export default function Dashboard({ orders, onUpdateOrderStatus, onDataChanged }
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
+  const [orderStatusError, setOrderStatusError] = useState<string | null>(null);
 
   const [exchanges, setExchanges] = useState<ExchangeRequest[]>([]);
   const [exchangeStatusFilter, setExchangeStatusFilter] = useState<string>('Todos');
@@ -124,18 +121,16 @@ export default function Dashboard({ orders, onUpdateOrderStatus, onDataChanged }
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginatedOrders = filteredOrders.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-  const getNextAvailableStates = (currentStatus: Order['status']): Order['status'][] => {
-    switch (currentStatus) {
-      case 'EM ABERTO':
-        return ['EM PROCESSAMENTO'];
-      case 'EM PROCESSAMENTO':
-        return ['PAGAMENTO REALIZADO', 'CANCELADO'];
-      case 'PAGAMENTO REALIZADO':
-        return ['EM TRÂNSITO'];
-      case 'EM TRÂNSITO':
-        return ['ENTREGUE'];
-      default:
-        return [];
+  const getNextAvailableStates = (currentStatus: Order['status']): readonly Order['status'][] => {
+    return ORDER_STATUS_TRANSITIONS[currentStatus] || [];
+  };
+
+  const handleOrderStatusClick = async (orderId: string, newStatus: Order['status']) => {
+    setOrderStatusError(null);
+    try {
+      await onUpdateOrderStatus(orderId, newStatus);
+    } catch (err: unknown) {
+      setOrderStatusError(err instanceof Error ? err.message : 'Erro ao atualizar status do pedido.');
     }
   };
 
@@ -184,6 +179,12 @@ export default function Dashboard({ orders, onUpdateOrderStatus, onDataChanged }
       {activeTab === 'orders' && (
         <div className="bg-white/80 border border-faded-olive/20 rounded-3xl p-6 md:p-8 shadow-sm">
           <h3 className="font-serif font-bold text-2xl text-vinyl-black mb-6">Painel de Gerenciamento de Pedidos</h3>
+
+          {orderStatusError && (
+            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium" data-cy="order-status-error">
+              {orderStatusError}
+            </div>
+          )}
 
           <div className="flex flex-col md:flex-row gap-4 justify-between items-end mb-6">
             <div className="relative w-full md:w-80 text-left">
@@ -256,7 +257,7 @@ export default function Dashboard({ orders, onUpdateOrderStatus, onDataChanged }
                             {nextStates.map(nxt => (
                               <Button
                                 key={nxt}
-                                onClick={() => onUpdateOrderStatus(order.id, nxt)}
+                                onClick={() => handleOrderStatusClick(order.id, nxt)}
                                 variant="primary"
                                 size="sm"
                                 className="px-2 py-1 text-[10px]"

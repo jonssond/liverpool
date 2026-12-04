@@ -168,11 +168,15 @@ export default function OrderHistory({
                           Detalhes
                         </Button>
 
-                        {order.status === 'EM PROCESSAMENTO' && (
+                        {(order.status === 'EM PROCESSAMENTO' || order.status === 'APROVADA') && (
                           <Button
-                            onClick={() => {
+                            onClick={async () => {
                               if (confirm('Tem certeza de que deseja cancelar este pedido?')) {
-                                onUpdateOrderStatus(order.id, 'CANCELADO');
+                                try {
+                                  await onUpdateOrderStatus(order.id, 'CANCELADO');
+                                } catch (err: unknown) {
+                                  alert(err instanceof Error ? err.message : 'Erro ao cancelar pedido.');
+                                }
                               }
                             }}
                             variant="danger"

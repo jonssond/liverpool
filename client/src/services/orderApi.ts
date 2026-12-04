@@ -1,6 +1,7 @@
 import type { Order, Coupon } from '../mockData';
 
 const API_BASE = '/api/orders';
+const ADMIN_TOKEN = 'admin-secret-token';
 
 export async function apiGetOrders(): Promise<Order[]> {
   const response = await fetch(API_BASE);
@@ -48,7 +49,10 @@ export async function apiCreateOrder(payload: any): Promise<{ order: Order; gene
 export async function apiUpdateOrderStatus(orderId: string, status: Order['status']): Promise<Order> {
   const response = await fetch(`${API_BASE}/${orderId}/status`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: ADMIN_TOKEN,
+    },
     body: JSON.stringify({ status }),
   });
 

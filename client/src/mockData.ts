@@ -1,3 +1,5 @@
+import type { OrderStatus } from './constants/orderStatus';
+
 function generateMockCPF(seedDigits: string): string {
   const base = seedDigits.padEnd(9, '0').slice(0, 9).split('').map(Number);
   const calcDigit = (digits: number[]) => {
@@ -80,19 +82,7 @@ export interface Order {
   freight: number;
   discount: number;
   total: number;
-  status:
-    | 'EM ABERTO'
-    | 'EM PROCESSAMENTO'
-    | 'PAGAMENTO REALIZADO'
-    | 'EM TRÂNSITO'
-    | 'ENTREGUE'
-    | 'TROCA SOLICITADA'
-    | 'TROCA ACEITA'
-    | 'TROCA NEGADA'
-    | 'ITEM ENVIADO'
-    | 'ITEM RECEBIDO'
-    | 'TROCA PROCESSADA'
-    | 'CANCELADO';
+  status: OrderStatus;
   paymentDetails: string;
   createdAt: string;
 }
@@ -324,7 +314,7 @@ export const INITIAL_ORDERS: Order[] = [
     freight: 15.00,
     discount: 10,
     total: 204.90,
-    status: "EM ABERTO",
+    status: "EM PROCESSAMENTO",
     paymentDetails: "Cupom LIVERPOOL10 (R$ 10) + Cartão Mastercard (8765)",
     createdAt: "2026-08-23 11:20"
   }

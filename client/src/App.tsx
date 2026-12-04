@@ -126,7 +126,7 @@ function AppContent() {
   const [cart, setCart] = useState<{ vinyl: Vinyl; quantity: number }[]>([]);
   const [successModal, setSuccessModal] = useState({ isOpen: false, title: '', message: '' });
 
-  const diogoUser = customers?.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS[0]; 
+  const currentCustomer = customers?.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS.find(c => c.id === selectedCustomerId) || INITIAL_CUSTOMERS[0];
 
   const handleAddToCart = (product: Vinyl, qtyToAdd = 1) => {
     if (product.stock <= 0) {
@@ -186,7 +186,7 @@ function AppContent() {
   }) => {
     try {
       const apiPayload = {
-        customerId: diogoUser.id,
+        customerId: currentCustomer.id,
         items: orderPayload.items.map(it => ({
           vinylId: it.vinyl.id,
           title: it.vinyl.title,
@@ -233,16 +233,11 @@ function AppContent() {
   };
 
   const handleUpdateOrderStatus = async (orderId: string, newStatus: Order['status']) => {
-    try {
-      const updated = await apiUpdateOrderStatus(orderId, newStatus);
-      setOrders(prevOrders =>
-        prevOrders.map(order => (order.id === orderId ? updated : order))
-      );
-      await refreshAllData();
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Erro ao atualizar status do pedido.';
-      alert(message);
-    }
+    const updated = await apiUpdateOrderStatus(orderId, newStatus);
+    setOrders(prevOrders =>
+      prevOrders.map(order => (order.id === orderId ? updated : order))
+    );
+    await refreshAllData();
   };
 
   const handleAddCustomer = (cust: Customer) => {
@@ -385,7 +380,7 @@ function AppContent() {
             element={
               <Cart
                 cartItems={cart}
-                customer={diogoUser}
+                customer={currentCustomer}
                 coupons={coupons}
                 onUpdateQuantity={handleUpdateQuantity}
                 onRemoveItem={handleRemoveItem}
@@ -397,7 +392,7 @@ function AppContent() {
             path="/my-orders" 
             element={
               <OrderHistory 
-                orders={orders.filter(o => o.customerId === diogoUser.id)} 
+                orders={orders.filter(o => o.customerId === currentCustomer.id)} 
                 exchanges={exchanges}
                 onUpdateOrderStatus={handleUpdateOrderStatus} 
                 onExchangeCreated={refreshAllData}

@@ -1,5 +1,6 @@
 import { AppDataSource } from "../database/data-source.js";
 import { Order } from "../entities/Order.entity.js";
+import type { OrderStatus } from "../constants/order-status.js";
 
 export class OrderRepository {
   private repository = AppDataSource.getRepository(Order);
@@ -19,7 +20,7 @@ export class OrderRepository {
 
   async findByCustomerAndStatus(
     customerId: string,
-    status: "EM PROCESSAMENTO" | "APROVADA" | "REPROVADA" | "EM TRANSPORTE" | "ENTREGUE" | "CANCELADO"
+    status: OrderStatus
   ): Promise<Order[]> {
     return this.repository.find({
       where: { customerId, status },
