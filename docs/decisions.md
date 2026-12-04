@@ -36,3 +36,15 @@ Este documento registra as decisões tomadas para resolver ambiguidades de negó
    - Transições fora do mapa retornam HTTP 400 com mensagem explicativa em português.
 3. **Proteção Admin:**
    - `PATCH /api/orders/:id/status` e `PATCH /api/orders/:id` exigem o middleware `isAdmin` (`ADMIN_TOKEN`).
+
+---
+
+## Item 3 — Regra de Valor Mínimo de R$ 10,00 por Cartão (RN0034 / RN0035)
+
+1. **Constante Única e Validador Isolado:**
+   - `MIN_CARD_AMOUNT = 10` definida em `server/src/services/PaymentValidator.ts` (e espelhada em `client/src/screens/customer/Cart.tsx`).
+2. **Interpretação Oficial (alinhada ao roteiro):**
+   - Todo valor atribuído a um cartão de crédito deve ser **≥ R$ 10,00**, inclusive quando há cupons aplicados.
+   - **Única exceção permitida:** quando, após abater os cupons, o saldo restante total a pagar (`remainingToPay`) for `< R$ 10,00` e for pago por **um único cartão** (caso inevitável).
+   - Em qualquer outro caso, o sistema recusa com HTTP 400 e mensagem clara: `RN0034: O valor mínimo por cartão de crédito é R$ 10,00 (cartão X informado: R$ Y).`
+   - No frontend (`Cart.tsx`), a mensagem é exibida inline na tela sem limpar os campos preenchidos, permitindo ao cliente ajustar os valores e concluir.

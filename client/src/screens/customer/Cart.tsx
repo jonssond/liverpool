@@ -1,9 +1,11 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import type { Vinyl, Customer, Coupon, Address, CreditCard } from '../../mockData';
 import Button from '../../components/Button';
 import { Input, Select } from '../../components/Input';
 import { maskCEP, maskCreditCard, maskCVV } from '../../utils/masks';
 import { validateCreditCard, detectCardBrand } from '../../utils/validators';
+
+const MIN_CARD_AMOUNT = 10;
 
 interface CartItem {
   vinyl: Vinyl;
@@ -35,7 +37,7 @@ interface CartProps {
     discount: number;
     total: number;
     surplusExchangeCouponValue: number;
-  }) => void;
+  }) => Promise<void> | void;
 }
 
 export default function Cart({
@@ -92,7 +94,8 @@ export default function Cart({
   const orderGrossTotal = subtotal + freight;
 
   const [selectedCouponCodes, setSelectedCouponCodes] = useState<string[]>([]);
-  const [couponError, setCouponError] = useState<string | null>(null);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [submittingOrder, setSubmittingOrder] = useState(false);
 
   const [selectedCards, setSelectedCards] = useState<{ [cardId: string]: boolean }>({});
   const [cardAmounts, setCardAmounts] = useState<{ [cardId: string]: string }>({});
@@ -106,13 +109,12 @@ export default function Cart({
   });
 
   const couponAnalysis = useMemo(() => {
-    setCouponError(null);
     const chosen = selectedCouponCodes
       .map(code => coupons.find(c => c.code === code))
       .filter((c): c is Coupon => c !== undefined);
 
     const promoCount = chosen.filter(c => c.type === 'promocional').length;
-    let promoError = promoCount > 1 ? 'RN0033: Apenas um cupom promocional pode ser utilizado por compra.' : null;
+    const promoError = promoCount > 1 ? 'RN0033: Apenas um cupom promocional pode ser utilizado por compra.' : null;
 
     let sum = 0;
     let unnecessary = false;
@@ -145,18 +147,10 @@ export default function Cart({
     };
   }, [selectedCouponCodes, coupons, orderGrossTotal]);
 
-  useEffect(() => {
-    if (couponAnalysis.promoError) {
-      setCouponError(couponAnalysis.promoError);
-    } else if (couponAnalysis.unnecessary) {
-      setCouponError(couponAnalysis.unnecessaryMessage);
-    } else {
-      setCouponError(null);
-    }
-  }, [couponAnalysis]);
+  const couponError = couponAnalysis.promoError || (couponAnalysis.unnecessary ? couponAnalysis.unnecessaryMessage : null);
 
   const totalPaidByCards = Object.entries(selectedCards)
-    .filter(([_, isChecked]) => isChecked)
+    .filter(([, isChecked]) => isChecked)
     .reduce((sum, [cardId]) => sum + (parseFloat(cardAmounts[cardId]) || 0), 0);
 
   const cardPaymentDifference = parseFloat((couponAnalysis.remainingToPay - totalPaidByCards).toFixed(2));
@@ -238,14 +232,15 @@ export default function Cart({
   };
 
   // Submit Order Finalization
-  const handleFinishPurchase = () => {
+  const handleFinishPurchase = async () => {
     if (cartItems.length === 0) return;
-    
+    setPaymentError(null);
+
     // Address resolution
     let deliveryAddress: Address | undefined;
     if (showNewAddressForm) {
       if (!newAddress.logradouro || !newAddress.numero || !newAddress.cep || !newAddress.cidade) {
-        alert('Por favor, complete todos os campos do novo endereço (RN0023).');
+        setPaymentError('Por favor, complete todos os campos do novo endereço (RN0023).');
         return;
       }
       deliveryAddress = { ...newAddress, id: `temp-${Date.now()}` };
@@ -254,47 +249,56 @@ export default function Cart({
     }
 
     if (!deliveryAddress) {
-      alert('Selecione um endereço de entrega.');
+      setPaymentError('Selecione um endereço de entrega.');
       return;
     }
 
     // Coupon validations
     if (couponAnalysis.promoError) {
-      alert(couponAnalysis.promoError);
+      setPaymentError(couponAnalysis.promoError);
       return;
     }
     if (couponAnalysis.unnecessary) {
-      alert(couponAnalysis.unnecessaryMessage);
+      setPaymentError(couponAnalysis.unnecessaryMessage);
       return;
     }
 
     // Payment validation
-    const checkedCardList = Object.entries(selectedCards).filter(([_, isChecked]) => isChecked);
-    
+    const checkedCardList = Object.entries(selectedCards).filter(([, isChecked]) => isChecked);
+
     if (couponAnalysis.remainingToPay > 0) {
       if (checkedCardList.length === 0) {
-        alert('Selecione ao menos um cartão de crédito para cobrir o restante do valor.');
+        setPaymentError('Selecione ao menos um cartão de crédito para cobrir o restante do valor.');
         return;
       }
 
       if (Math.abs(cardPaymentDifference) > 0.05) {
-        alert(
+        setPaymentError(
           `O valor distribuído nos cartões (R$ ${totalPaidByCards.toFixed(2)}) não corresponde ao saldo a pagar (R$ ${couponAnalysis.remainingToPay.toFixed(2)}).`
         );
         return;
       }
 
-      const hasCouponsApplied = couponAnalysis.discount > 0;
-      for (const [cId] of checkedCardList) {
+      const isSingleCardInevitableRemainder =
+        couponAnalysis.remainingToPay < MIN_CARD_AMOUNT && checkedCardList.length === 1;
+
+      for (let i = 0; i < checkedCardList.length; i++) {
+        const [cId] = checkedCardList[i];
         const val = parseFloat(cardAmounts[cId]) || 0;
-        if (!hasCouponsApplied && val < 10.0) {
-          alert(`RN0034: Cada cartão de crédito deve ter no mínimo R$ 10,00 quando não houver cupons combinados.`);
+        if (val <= 0) {
+          setPaymentError(`O valor informado no cartão ${i + 1} deve ser positivo.`);
+          return;
+        }
+        if (!isSingleCardInevitableRemainder && val < MIN_CARD_AMOUNT) {
+          setPaymentError(
+            `RN0034: O valor mínimo por cartão de crédito é R$ 10,00 (cartão ${i + 1} informado: R$ ${val.toFixed(2).replace('.', ',')}).`
+          );
           return;
         }
       }
     } else {
       if (checkedCardList.length > 0 && totalPaidByCards > 0) {
-        alert('A compra já foi quitada por cupons. Desmarque os cartões de crédito.');
+        setPaymentError('A compra já foi quitada por cupons. Desmarque os cartões de crédito.');
         return;
       }
     }
@@ -311,19 +315,27 @@ export default function Cart({
       };
     });
 
-    onCheckout({
-      items: cartItems,
-      deliveryAddress,
-      saveAddressToProfile,
-      cards: cardsPayload,
-      saveCardToProfile,
-      selectedCoupons: couponAnalysis.validCoupons,
-      subtotal,
-      freight,
-      discount: couponAnalysis.discount,
-      total: orderGrossTotal,
-      surplusExchangeCouponValue: couponAnalysis.surplusExchangeCouponValue,
-    });
+    setSubmittingOrder(true);
+    try {
+      await onCheckout({
+        items: cartItems,
+        deliveryAddress,
+        saveAddressToProfile,
+        cards: cardsPayload,
+        saveCardToProfile,
+        selectedCoupons: couponAnalysis.validCoupons,
+        subtotal,
+        freight,
+        discount: couponAnalysis.discount,
+        total: orderGrossTotal,
+        surplusExchangeCouponValue: couponAnalysis.surplusExchangeCouponValue,
+      });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Erro ao finalizar pedido.';
+      setPaymentError(message);
+    } finally {
+      setSubmittingOrder(false);
+    }
   };
 
   const addressTypeOptions = [
@@ -684,9 +696,7 @@ export default function Cart({
                       Cartões de Crédito (RN0034)
                     </h4>
                     <span className="text-[10px] text-faded-olive/70 block">
-                      {couponAnalysis.discount > 0
-                        ? 'Exceção RN0035: cupom aplicado permite cartão < R$ 10,00'
-                        : 'Mínimo de R$ 10,00 por cartão'}
+                      Mínimo de R$ 10,00 por cartão (exceção apenas se saldo restante único &lt; R$ 10,00)
                     </span>
                   </div>
                   <button
@@ -845,9 +855,19 @@ export default function Cart({
               </div>
             </div>
 
+            {paymentError && (
+              <div
+                className="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"
+                data-cy="payment-error-banner"
+              >
+                {paymentError}
+              </div>
+            )}
+
             <Button
               onClick={handleFinishPurchase}
               disabled={
+                submittingOrder ||
                 cartItems.length === 0 ||
                 !!couponAnalysis.promoError ||
                 couponAnalysis.unnecessary ||
@@ -857,7 +877,7 @@ export default function Cart({
               className="w-full mt-6"
               data-cy="btn-finish-checkout"
             >
-              Finalizar Compra
+              {submittingOrder ? 'Finalizando...' : 'Finalizar Compra'}
             </Button>
           </div>
         </div>

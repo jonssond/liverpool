@@ -10,6 +10,7 @@ import {
   ORDER_STATUS_TRANSITIONS,
   type OrderStatus,
 } from "../constants/order-status.js";
+import { PaymentValidator } from "./PaymentValidator.js";
 
 export interface CreateOrderDTO {
   customerId: string;
@@ -203,45 +204,11 @@ export class OrderService {
 
     const remainingToPay = parseFloat((orderCost - discount).toFixed(2));
 
-    // Validação de pagamento por Cartão (RN0034, RN0035)
-    let totalCardsPaid = 0;
-    const cardDescriptions: string[] = [];
-
-    if (remainingToPay > 0) {
-      if (!dto.cards || dto.cards.length === 0) {
-        throw new Error(`Resta R$ ${remainingToPay.toFixed(2)} a pagar. Selecione ou informe um cartão de crédito.`);
-      }
-
-      for (const card of dto.cards) {
-        const amt = parseFloat(Number(card.amount).toFixed(2));
-        if (amt <= 0) throw new Error("O valor informado no cartão deve ser positivo.");
-
-        // RN0034 e RN0035:
-        // RN0034: Pagamento com mais de um cartão de crédito, com valor mínimo de R$ 10,00 por cartão.
-        // RN0035: Ao combinar cupons e cartões, considerar sempre o valor máximo dos cupons; apenas nesse caso, é permitido um valor inferior a R$ 10,00 no cartão.
-        const isCombiningWithCoupons = discount > 0;
-        if (!isCombiningWithCoupons && amt < 10.0) {
-          throw new Error("RN0034: O valor mínimo para ser pago com cada cartão de crédito deve ser R$ 10,00.");
-        }
-
-        totalCardsPaid += amt;
-        cardDescriptions.push(`${card.brand} (R$ ${amt.toFixed(2)})`);
-      }
-
-      totalCardsPaid = parseFloat(totalCardsPaid.toFixed(2));
-      if (Math.abs(totalCardsPaid - remainingToPay) > 0.05) {
-        throw new Error(
-          `O total nos cartões (R$ ${totalCardsPaid.toFixed(2)}) não confere com o restante a pagar (R$ ${remainingToPay.toFixed(2)}).`
-        );
-      }
-    } else {
-      if (dto.cards && dto.cards.length > 0) {
-        const hasCardWithAmount = dto.cards.some((c) => Number(c.amount) > 0);
-        if (hasCardWithAmount) {
-          throw new Error("A compra já foi quitada integralmente por cupons. Remova os pagamentos com cartão.");
-        }
-      }
-    }
+    // Validação de pagamento por Cartão (RN0034 / RN0035)
+    const { cardDescriptions } = PaymentValidator.validateCardPayments(
+      remainingToPay,
+      dto.cards
+    );
 
     // Inativa os cupons usados
     for (const c of necessaryCoupons) {
