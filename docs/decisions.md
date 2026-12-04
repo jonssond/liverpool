@@ -63,3 +63,18 @@ Este documento registra as decisões tomadas para resolver ambiguidades de negó
    - Criada a entidade `OrderPayment` (`order_payments`) relacionada a `Order` (`@OneToMany` / `@ManyToOne`) para registrar cada pagamento (`CARTAO` ou `CUPOM`, `cardId`, `last4`, `brand`, `couponCode`, `amount`), mantendo `paymentDetails` como texto de apoio.
 3. **Numeração Segura do Pedido:**
    - `PED-XXX` é gerado via `MAX` numérico dentro da transação, evitando colisões.
+
+---
+
+## Item 5 — Gráfico de Análise de Vendas e Seed Determinístico
+
+1. **Remoção do Seed Aleatório:**
+   - Removido o endpoint `POST /api/analytics/db-seed` e o uso de `test-seed.ts`.
+   - Criado `server/src/database/seed-analytics.ts` com 30 pedidos determinísticos entre `10/11/2025` e `15/03/2026`, referenciando vinis reais do catálogo (`vinylId`, `title`, `artist`, `category = vinyl.genre`, `price`), clientes existentes (`c1`, `c2`) e registros correspondentes em `order_payments`.
+2. **Agregação SQL no PostgreSQL:**
+   - `SalesAnalytics.repository.ts` usa `jsonb_array_elements(o.items)` com `date_trunc('month', o."createdAt")` e `SUM(price * quantity)` diretamente no banco.
+   - Status contabilizados: `APROVADA`, `EM TRANSPORTE`, `ENTREGUE` (`ANALYTICS_ELIGIBLE_STATUSES`). Excluídos: `EM PROCESSAMENTO`, `REPROVADA`, `CANCELADO`.
+   - `getAvailableCategories()` usa `SELECT DISTINCT genre FROM vinyls`.
+3. **Validação de Período e Eixo X:**
+   - Período mínimo: 1 mês (`diffDays >= 27`); máximo: 24 meses.
+   - `SalesAnalytics.tsx` preenche todos os meses do intervalo com `0` para gêneros sem vendas e ordena cronologicamente (`MM/YYYY`).

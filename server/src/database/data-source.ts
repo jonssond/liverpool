@@ -12,6 +12,7 @@ import { CustomerPreference } from "../entities/CustomerPreference.entity.js";
 import { ExchangeRequest } from "../entities/ExchangeRequest.entity.js";
 import { OrderPayment } from "../entities/OrderPayment.entity.js";
 import { seedVinyls } from "./seed-vinyls.js";
+import { seedDeterministicOrders } from "./seed-analytics.js";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -172,112 +173,6 @@ async function seedInitialData() {
   }
 
   await seedVinyls();
-  await seedAnalyticsOrders();
-}
-
-async function seedAnalyticsOrders() {
-  const orderRepo = AppDataSource.getRepository(Order);
-  const count = await orderRepo.count();
-
-  if (count > 0) {
-    console.log("✓ Orders already exist, skipping analytics seed");
-    return;
-  }
-
-  console.log("Seeding analytics orders (jan-nov)...");
-
-  const categories = ["Rock", "Jazz", "Pop", "Electronic", "Classical"];
-  const baseDate = new Date("2026-01-09");
-  const orders: Partial<Order>[] = [];
-
-  const fictionCustomers = [
-    { id: "external-1", name: "Maria Silva" },
-    { id: "external-2", name: "Carlos Santos" },
-    { id: "external-3", name: "Ana Costa" },
-    { id: "external-4", name: "Pedro Oliveira" },
-    { id: "external-5", name: "Julia Ferreira" },
-  ];
-
-  const categoryBasePrice: Record<string, number> = {
-    Rock: 89,
-    Jazz: 95,
-    Pop: 79,
-    Electronic: 85,
-    Classical: 110,
-  };
-
-  for (let monthOffset = 0; monthOffset < 11; monthOffset++) {
-    const monthDate = new Date(baseDate);
-    monthDate.setMonth(monthDate.getMonth() + monthOffset);
-    const daysInMonth = 28;
-
-    for (let catIndex = 0; catIndex < categories.length; catIndex++) {
-      const category = categories[catIndex];
-      const basePrice = categoryBasePrice[category];
-
-      for (let dayOffset = 0; dayOffset < daysInMonth; dayOffset++) {
-        const dayOfMonth = dayOffset + 1;
-        const shouldCreateOrder = Math.random() > 0.4;
-
-        if (!shouldCreateOrder) continue;
-
-        const orderDate = new Date(monthDate);
-        orderDate.setDate(dayOfMonth);
-        orderDate.setHours(Math.floor(Math.random() * 24));
-        orderDate.setMinutes(Math.floor(Math.random() * 60));
-
-        const quantityMultiplier = Math.random() > 0.7 ? 2 : 1;
-        const priceVariation = (Math.random() - 0.5) * 30;
-        const price = Math.round(basePrice + priceVariation);
-        const quantity = quantityMultiplier + (Math.random() > 0.8 ? 1 : 0);
-        const subtotal = price * quantity;
-        const freight = Math.random() > 0.5 ? 20 : 15;
-        const discount = Math.random() > 0.8 ? Math.round(subtotal * 0.1) : 0;
-        const total = subtotal + freight - discount;
-
-        const randomCustomer = fictionCustomers[Math.floor(Math.random() * fictionCustomers.length)];
-
-        const statuses = ["ENTREGUE", "EM PROCESSAMENTO", "CANCELADO"];
-        const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
-
-        const deliveryDate = new Date(orderDate);
-        deliveryDate.setDate(deliveryDate.getDate() + Math.floor(Math.random() * 15) + 5);
-
-        orders.push({
-          id: `analytics-${monthOffset}-${catIndex}-${dayOffset}`,
-          customerId: randomCustomer.id,
-          customerName: randomCustomer.name,
-          items: [
-            {
-              vinylId: `vinyl-${category}`,
-              title: `${category} Vinil`,
-              artist: `Artista ${category}`,
-              category: category,
-              price,
-              quantity,
-            },
-          ],
-          subtotal,
-          freight,
-          discount,
-          total,
-          status: randomStatus as any,
-          paymentDetails: "Cartão de Crédito",
-          deliveryAddress: {
-            logradouro: "Rua Teste",
-            numero: `${Math.floor(Math.random() * 1000)}`,
-            cep: `${Math.floor(Math.random() * 99999).toString().padStart(5, '0')}-${Math.floor(Math.random() * 999).toString().padStart(3, '0')}`,
-            cidade: "São Paulo",
-            estado: "SP",
-          },
-          createdAt: orderDate,
-          updatedAt: deliveryDate,
-        });
-      }
-    }
-  }
-
-  await orderRepo.save(orders);
-  console.log(`✓ ${orders.length} analytics orders seeded (jan-nov)`);
+  await seedDeterministicOrders();
 }
 

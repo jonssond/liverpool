@@ -2,7 +2,11 @@ import "reflect-metadata";
 import { AppDataSource } from "./data-source.js";
 import { Customer } from "../entities/Customer.entity.js";
 import { Coupon } from "../entities/Coupon.entity.js";
+import { Order } from "../entities/Order.entity.js";
 import { seedVinyls } from "./seed-vinyls.js";
+import { seedDeterministicOrders } from "./seed-analytics.js";
+import { SalesAnalyticsRepository } from "../repositories/SalesAnalytics.repository.js";
+import { SalesAnalyticsService } from "../services/SalesAnalytics.service.js";
 
 const command = process.argv[2];
 
@@ -183,11 +187,31 @@ async function seedDatabase() {
     await couponRepo.save(coupons);
     console.log("✓ Default coupons seeded successfully");
 
+    await seedDeterministicOrders();
+
     console.log("\n✓ Database seeded successfully!");
   } catch (error) {
     console.error("Error seeding database:", error);
     throw error;
   }
+}
+
+async function checkAnalytics() {
+  if (!AppDataSource.isInitialized) {
+    await AppDataSource.initialize();
+  }
+  const repo = new SalesAnalyticsRepository(AppDataSource.getRepository(Order));
+  const service = new SalesAnalyticsService(repo);
+  const categories = await service.getAvailableCategories();
+  const result = await service.analyze("2025-11-10", "2026-03-15", categories);
+
+  console.log("=== Análise de Vendas (10/11/2025 a 15/03/2026) ===");
+  console.log("Categorias disponíveis:", categories.join(", "));
+  for (const point of result.data) {
+    console.log(`  ${point.month} | ${point.category.padEnd(12)} | R$ ${point.totalSales.toFixed(2)}`);
+  }
+  const grandTotal = result.data.reduce((s, p) => s + p.totalSales, 0);
+  console.log(`Total geral no período: R$ ${grandTotal.toFixed(2)}`);
 }
 
 async function run() {
@@ -203,12 +227,16 @@ async function run() {
         await dropDatabase();
         await seedDatabase();
         break;
+      case "check-analytics":
+        await checkAnalytics();
+        break;
       default:
         console.log("Usage: npm run db <command>");
         console.log("Commands:");
-        console.log("  npm run db:drop     - Drop the database");
-        console.log("  npm run db:seed     - Seed default users and coupons");
-        console.log("  npm run db:reset    - Drop and seed the database");
+        console.log("  npm run db:drop            - Drop the database");
+        console.log("  npm run db:seed            - Seed default users and coupons");
+        console.log("  npm run db:reset           - Drop and seed the database");
+        console.log("  npm run db:check-analytics - Check analytics totals (10/11/2025 - 15/03/2026)");
         process.exit(0);
     }
     process.exit(0);

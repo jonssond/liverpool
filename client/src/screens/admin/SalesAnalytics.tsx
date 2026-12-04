@@ -45,19 +45,21 @@ export function SalesAnalytics() {
       try {
         const categories = await salesAnalyticsApi.getCategories();
         setAvailableCategories(categories);
-      } catch (err: any) {
-        setError("Erro ao carregar categorias: " + err.message);
+        const defaultSeeded = ['Rock', 'Jazz', 'Pop', 'Electronic', 'Classical'].filter((g) =>
+          categories.includes(g)
+        );
+        setSelectedCategories(defaultSeeded.length > 0 ? defaultSeeded : categories.slice(0, 5));
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Erro desconhecido';
+        setError("Erro ao carregar categorias: " + message);
       }
     };
     loadCategories();
   }, []);
 
   useEffect(() => {
-    const today = new Date();
-    const thirtyDaysAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
-
-    setEndDate(today.toISOString().split("T")[0]);
-    setStartDate(thirtyDaysAgo.toISOString().split("T")[0]);
+    setStartDate("2025-11-10");
+    setEndDate("2026-03-15");
   }, []);
 
   const handleAnalyze = async () => {
@@ -84,40 +86,57 @@ export function SalesAnalytics() {
       const endTime = performance.now();
       setResponseTime(Number((endTime - startTime).toFixed(2)));
 
+      const monthsList: string[] = [];
+      const [sYear, sMonth] = startDate.split("-").map(Number);
+      const [eYear, eMonth] = endDate.split("-").map(Number);
+      if (sYear && sMonth && eYear && eMonth) {
+        let curYear = sYear;
+        let curMonth = sMonth;
+        while (curYear < eYear || (curYear === eYear && curMonth <= eMonth)) {
+          monthsList.push(`${String(curMonth).padStart(2, "0")}/${curYear}`);
+          curMonth++;
+          if (curMonth > 12) {
+            curMonth = 1;
+            curYear++;
+          }
+        }
+      } else {
+        const monthsSet = new Set<string>();
+        result.data.forEach((point: SalesDataPoint) => monthsSet.add(point.month));
+        monthsList.push(
+          ...Array.from(monthsSet).sort((a, b) => {
+            const [am, ay] = a.split("/").map(Number);
+            const [bm, by] = b.split("/").map(Number);
+            return ay * 12 + am - (by * 12 + bm);
+          })
+        );
+      }
+
       const chartData: Array<{
         month: string;
         [key: string]: string | number;
-      }> = [];
-      const monthsSet = new Set<string>();
+      }> = monthsList.map((month) => {
+        const monthData: {
+          month: string;
+          [key: string]: string | number;
+        } = { month };
 
-      result.data.forEach((point: SalesDataPoint) => {
-        monthsSet.add(point.month);
-      });
-
-      Array.from(monthsSet)
-        .sort()
-        .forEach((month) => {
-          const monthData: {
-            month: string;
-            [key: string]: string | number;
-          } = { month };
-
-          selectedCategories.forEach((cat) => {
-            monthData[cat] = 0;
-          });
-
-          result.data.forEach((point: SalesDataPoint) => {
-            if (point.month === month) {
-              monthData[point.category] = point.totalSales;
-            }
-          });
-
-          chartData.push(monthData);
+        selectedCategories.forEach((cat) => {
+          monthData[cat] = 0;
         });
 
+        result.data.forEach((point: SalesDataPoint) => {
+          if (point.month === month) {
+            monthData[point.category] = point.totalSales;
+          }
+        });
+
+        return monthData;
+      });
+
       setData(chartData);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Erro ao analisar vendas");
       setData([]);
     } finally {
       setLoading(false);
@@ -220,6 +239,7 @@ export function SalesAnalytics() {
                 <YAxis
                   label={{ value: "Vendas (R$)", angle: -90, position: "insideLeft" }}
                   stroke="#4A5844"
+                  tickFormatter={(val: number) => `R$ ${val.toLocaleString("pt-BR")}`}
                 />
                 <Tooltip
                   contentStyle={{

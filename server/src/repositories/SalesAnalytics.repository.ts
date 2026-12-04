@@ -1,5 +1,6 @@
 import { Repository } from "typeorm";
 import { Order } from "../entities/Order.entity.js";
+import { ANALYTICS_ELIGIBLE_STATUSES } from "../constants/order-status.js";
 
 export interface SalesDataPoint {
   month: string; // MM/YYYY
@@ -15,67 +16,39 @@ export class SalesAnalyticsRepository {
     endDate: Date,
     categories: string[]
   ): Promise<SalesDataPoint[]> {
-    const orders = await this.ormRepo.find({
-      where: {
-        status: "ENTREGUE",
-      },
-      order: { createdAt: "ASC" },
-    });
+    if (categories.length === 0) return [];
 
-    const result: Map<string, number> = new Map();
-
-    orders.forEach((order) => {
-      if (order.createdAt < startDate || order.createdAt > endDate) {
-        return;
-      }
-
-      order.items.forEach((item) => {
-        if (!categories.includes(item.category)) {
-          return;
-        }
-
-        const month = this.formatMonth(order.createdAt);
-        const key = `${month}|${item.category}`;
-        const itemTotal = item.price * item.quantity;
-
-        result.set(key, (result.get(key) || 0) + itemTotal);
-      });
-    });
-
-    const dataPoints: SalesDataPoint[] = Array.from(result.entries()).map(
-      ([key, totalSales]) => {
-        const [month, category] = key.split("|");
-        return { month, category, totalSales };
-      }
+    const rows = await this.ormRepo.manager.query<
+      Array<{ month: string; category: string; total_sales: string | number }>
+    >(
+      `
+      SELECT
+        TO_CHAR(date_trunc('month', o."createdAt"), 'MM/YYYY') AS month,
+        date_trunc('month', o."createdAt") AS month_date,
+        item->>'category' AS category,
+        SUM(COALESCE((item->>'price')::numeric, 0) * COALESCE((item->>'quantity')::integer, 0)) AS total_sales
+      FROM orders o
+      CROSS JOIN LATERAL jsonb_array_elements(o.items) AS item
+      WHERE o."createdAt" BETWEEN $1 AND $2
+        AND o.status = ANY($3::text[])
+        AND item->>'category' = ANY($4::text[])
+      GROUP BY month_date, item->>'category'
+      ORDER BY month_date ASC, category ASC
+      `,
+      [startDate, endDate, [...ANALYTICS_ELIGIBLE_STATUSES], categories]
     );
 
-    return dataPoints.sort((a, b) => {
-      const monthDiff = this.parseMonth(a.month) - this.parseMonth(b.month);
-      return monthDiff !== 0 ? monthDiff : a.category.localeCompare(b.category);
-    });
+    return rows.map((row) => ({
+      month: row.month,
+      category: row.category,
+      totalSales: parseFloat(Number(row.total_sales).toFixed(2)),
+    }));
   }
 
   async getAvailableCategories(): Promise<string[]> {
-    const orders = await this.ormRepo.find();
-    const categoriesSet = new Set<string>();
-
-    orders.forEach((order) => {
-      order.items.forEach((item) => {
-        categoriesSet.add(item.category);
-      });
-    });
-
-    return Array.from(categoriesSet).sort();
-  }
-
-  private formatMonth(date: Date): string {
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const year = date.getFullYear();
-    return `${month}/${year}`;
-  }
-
-  private parseMonth(monthStr: string): number {
-    const [month, year] = monthStr.split("/");
-    return parseInt(year) * 12 + parseInt(month);
+    const rows = await this.ormRepo.manager.query<Array<{ genre: string }>>(
+      `SELECT DISTINCT genre FROM vinyls WHERE genre IS NOT NULL AND genre <> '' ORDER BY genre ASC`
+    );
+    return rows.map((r) => r.genre);
   }
 }
