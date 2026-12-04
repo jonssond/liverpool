@@ -18,6 +18,33 @@ Removidos todos os comentários explicativos de IA:
 - Mantidos apenas directives funcionais (`@ts-ignore`, `eslint-disable`, etc)
 - tsc e vite build passam sem erros após limpeza
 
+## Parte D — Refatoração de Métodos Gigantes (Completo em 2026-12-04)
+
+### OrderService.create (330 linhas → ~40 linhas orquestração + 10 métodos privados)
+Quebrado em responsabilidades claramente definidas:
+1. **validateCreateDTO** — validações iniciais de entrada
+2. **persistAddressIfRequested** — salva endereço novo no perfil
+3. **persistCardsIfRequested** — salva cartões novos no perfil
+4. **reserveStockAndResolveItems** — lock pessimista, verifica estoque, deduz, precifica
+5. **loadAndValidateCoupons** — busca e valida cupons (RN0033 - cupom único promocional)
+6. **applyCouponsAndCalculateDiscount** — aplica cupons, gera cupom de excedente (RN0036)
+7. **deactivateUsedCoupons** — inativa cupons após validação
+8. **buildPaymentDetails** — formata string de detalhes de pagamento
+9. **generateNextOrderNumber** — gera sequência PED-nnn segura via transaction
+10. **createAndSavePayments** — cria entidades OrderPayment (cupons + cartões)
+
+Método `create()` agora é orquestração clara da transação, mantendo semântica original.
+
+### handleFinishPurchase em Cart.tsx (100 linhas → ~50 linhas + 3 funções)
+Extraídas funções puras de validação:
+1. **getDeliveryAddress** — resolve endereço (novo ou selecionado)
+2. **validateCardPayments** — valida regras de pagamento (RN0034, mínimos, soma)
+3. **buildCardsPayload** — mapeia cartões selecionados para payload API
+
+Fluxo agora: validar → construir → enviar. Mais testável e mantível.
+
+**Compilação:** `tsc` e `vite build` passam sem erros após todas as refatorações.
+
 ---
 
 ## Item 1 — Fluxo de Troca / Devolução
