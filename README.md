@@ -49,7 +49,7 @@ npm run dev
 ```
 
 **Access:**
-- Frontend: http://localhost:5175
+- Frontend: http://localhost:5173
 - Backend API: http://localhost:3001
 
 ---
@@ -113,7 +113,7 @@ DB_NAME=liverpool
 
 # AI (Gemini)
 AI_API_KEY=your-gemini-api-key-here
-AI_MODEL=gemini-3.5-flash
+AI_MODEL=gemini-2.0-flash
 
 # Admin
 ADMIN_TOKEN=admin-secret-token
