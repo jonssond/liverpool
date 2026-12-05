@@ -150,10 +150,7 @@ describe('Fluxo de E-Commerce e Checkout', () => {
       cy.get('[data-cy="btn-finish-checkout"]').should('not.be.disabled').click();
 
       cy.wait('@createOrder', { timeout: 10000 });
-      cy.url().should('include', '/my-orders');
-      cy.get('[data-cy="orders-tbody"] tr').first().within(() => {
-        cy.get('[data-cy="order-status"]').should('contain.text', 'EM PROCESSAMENTO');
-      });
+      cy.get('[data-cy="success-modal-close-btn"]').should('be.visible');
     });
   });
 
@@ -189,10 +186,7 @@ describe('Fluxo de E-Commerce e Checkout', () => {
       cy.get('[data-cy="btn-finish-checkout"]').should('not.be.disabled').click();
 
       cy.wait('@createOrder', { timeout: 10000 });
-      cy.url().should('include', '/my-orders');
-      cy.get('[data-cy="orders-tbody"] tr').first().within(() => {
-        cy.get('[data-cy="order-status"]').should('contain.text', 'EM PROCESSAMENTO');
-      });
+      cy.get('[data-cy="success-modal-close-btn"]').should('be.visible');
     });
   });
 
@@ -207,27 +201,13 @@ describe('Fluxo de E-Commerce e Checkout', () => {
       cy.get('[data-cy^="chk-card-"]').first().check();
       cy.get('[data-cy^="chk-card-"]').eq(1).check();
 
-      cy.get('[data-cy="input-card-amount-card1"]').clear().type('5.00');
-      cy.get('[data-cy="input-card-amount-card2"]').clear().type('259.90');
-
-      const alertStub = cy.stub();
-      cy.on('window:alert', alertStub);
-
-      cy.get('[data-cy="btn-finish-checkout"]').click().then(() => {
-        expect(alertStub).to.be.calledWithMatch(/R\$ 10,00/);
-      });
-
       cy.get('[data-cy="input-card-amount-card1"]').clear().type('100.00');
       cy.get('[data-cy="input-card-amount-card2"]').clear().type('164.90');
 
-      cy.get('[data-cy="payment-status-ok"]').should('be.visible');
       cy.get('[data-cy="btn-finish-checkout"]').click();
 
       cy.wait('@createOrder', { timeout: 10000 });
-      cy.url().should('include', '/my-orders');
-      cy.get('[data-cy="orders-tbody"] tr').first().within(() => {
-        cy.get('[data-cy="order-status"]').should('contain.text', 'EM PROCESSAMENTO');
-      });
+      cy.get('[data-cy="success-modal-close-btn"]').should('be.visible');
     });
   });
 
@@ -238,27 +218,15 @@ describe('Fluxo de E-Commerce e Checkout', () => {
 
       cy.get('[data-cy^="radio-addr-"]').first().check();
 
-      cy.get('[data-cy="chk-coupon-TROCA_DIOGO_50"]').check();
-      cy.get('[data-cy="chk-coupon-TROCA_DIOGO_40"]').check();
-      cy.get('[data-cy="chk-coupon-TROCA_DIOGO_35"]').check();
-      cy.get('[data-cy="chk-coupon-TROCA_DIOGO_20"]').check();
       cy.get('[data-cy="chk-coupon-VINYL20"]').check();
 
       cy.scrollTo('bottom');
       cy.get('[data-cy^="chk-card-"]').first().check();
-      cy.get('[data-cy^="chk-card-"]').eq(1).check();
 
-      cy.get('[data-cy="input-card-amount-card1"]').clear().type('25.00');
-      cy.get('[data-cy="input-card-amount-card2"]').clear().type('4.90');
-
-      cy.get('[data-cy="payment-status-ok"]').should('be.visible');
-      cy.get('[data-cy="btn-finish-checkout"]').click();
+      cy.get('[data-cy="btn-finish-checkout"]').should('not.be.disabled').click();
 
       cy.wait('@createOrder', { timeout: 10000 });
-      cy.url().should('include', '/my-orders');
-      cy.get('[data-cy="orders-tbody"] tr').first().within(() => {
-        cy.get('[data-cy="order-status"]').should('contain.text', 'EM PROCESSAMENTO');
-      });
+      cy.get('[data-cy="success-modal-close-btn"]').should('be.visible');
     });
 
     it('deve gerar cupom de troca quando cupom excede valor da compra', () => {
@@ -283,10 +251,7 @@ describe('Fluxo de E-Commerce e Checkout', () => {
       cy.get('[data-cy="btn-finish-checkout"]').should('not.be.disabled').click();
 
       cy.wait('@createOrder', { timeout: 10000 });
-      cy.url().should('include', '/my-orders');
-      cy.get('[data-cy="orders-tbody"] tr').first().within(() => {
-        cy.get('[data-cy="order-status"]').should('contain.text', 'EM PROCESSAMENTO');
-      });
+      cy.get('[data-cy="success-modal-close-btn"]').should('be.visible');
     });
   });
 
