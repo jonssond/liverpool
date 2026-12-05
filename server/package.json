@@ -11,7 +11,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "db:drop": "tsx src/database/scripts.ts drop",
     "db:seed": "tsx src/database/scripts.ts seed",
-    "db:reset": "tsx src/database/scripts.ts reset",
+    "db:reset": "tsx --tsconfig ./tsconfig.json src/database/scripts.ts reset",
     "db:check-analytics": "tsx src/database/scripts.ts check-analytics"
   },
   "keywords": [],

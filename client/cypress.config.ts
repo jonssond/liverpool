@@ -1,6 +1,7 @@
 import { defineConfig } from 'cypress';
 import { exec } from 'child_process';
 import { promisify } from 'util';
+import path from 'path';
 
 const execAsync = promisify(exec);
 
@@ -15,7 +16,7 @@ export default defineConfig({
         'db:reset': async () => {
           try {
             await execAsync('npm run db:reset --prefix server', {
-              cwd: process.cwd(),
+              cwd: path.resolve(process.cwd(), '..'),
             });
             return true;
           } catch (error) {
@@ -27,7 +28,7 @@ export default defineConfig({
           try {
             await execAsync(
               'NODE_ENV=test npx tsx server/src/database/test-fixtures.ts',
-              { cwd: process.cwd() }
+              { cwd: path.resolve(process.cwd(), '..') }
             );
             return { customerId: 'c-test-cy', orderId: 'PED-9999' };
           } catch (error) {
